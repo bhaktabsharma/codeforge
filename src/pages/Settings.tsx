@@ -64,7 +64,7 @@ export default function Settings() {
       <section aria-labelledby="data-h" className="space-y-4">
         <h2 id="data-h" className="text-lg font-semibold">Your progress</h2>
         <p className="text-sm text-muted">
-          Progress lives in this browser only. There are no accounts and no sync between devices, so export a copy before clearing site data or switching browsers.
+          Progress and your saved code live in this browser only. Exports include completed lessons and activity, not saved code. There are no accounts and no sync between devices, so export a copy before clearing site data or switching browsers.
         </p>
         <p className="text-sm">Storage: <strong className="font-medium">{status === 'loading' ? 'checking' : ready ? 'available' : 'unavailable'}</strong>. {ready && <>{snapshot.lessons.length} completed lessons saved.</>}</p>
         <div className="flex flex-wrap gap-2">
@@ -85,7 +85,7 @@ export default function Settings() {
         This file contains {pendingImport?.lessons.length ?? 0} completed lessons. Importing replaces the progress currently saved in this browser.
       </ConfirmDialog>
       <ConfirmDialog open={confirmReset} danger title="Reset all progress?" confirmLabel="Reset progress" onConfirm={doReset} onCancel={() => setConfirmReset(false)}>
-        This permanently deletes your completed lessons and activity from this browser. Export first if you might want them back.
+        This permanently deletes your completed lessons, activity and saved code from this browser. Export first if you might want them back.
       </ConfirmDialog>
     </div>
   );

@@ -1,0 +1,65 @@
+{
+  "id": "python.beginner.c01.l03",
+  "title": "Reading error messages",
+  "minutes": 15,
+  "xp": 15,
+  "description": "Run a broken program, read what Python tells you, and repair it.",
+  "objectives": [
+    "Find the error type, message and line in a traceback",
+    "Fix a NameError",
+    "Treat errors as information"
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "When Python cannot continue it prints a **traceback**. Read it from the **bottom**: the last line names the error."
+    },
+    {
+      "type": "output",
+      "text": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(totl)\nNameError: name 'totl' is not defined"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Error type** (`NameError`): the kind of problem.",
+        "**Message**: what went wrong.",
+        "**Line number**: where Python noticed it."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The reported line is where Python noticed the problem. The cause can be on an earlier line."
+    }
+  ],
+  "steps": [
+    "Press **Run**. This program fails on purpose.",
+    "Read the last line of the error, then the line number.",
+    "Fix the one mistake so both messages print.",
+    "Press **Check answer**."
+  ],
+  "starter": "print(\"Starting the report\")\nmesage = \"All systems ready\"\nprint(message)\n",
+  "expected": "Starting the report\nAll systems ready",
+  "mistakes": [
+    "Replacing the variable with the text itself. That hides the mistake instead of fixing it.",
+    "Reading only the first line of a traceback. The summary is at the bottom."
+  ],
+  "hints": [
+    "A NameError means Python met a name it does not know. Where should that name have been created?",
+    "Compare the name created on line 2 with the name used on line 3, letter by letter.",
+    "If you create `colour = \"red\"` and then print `color`, you get a NameError. Make both spellings identical."
+  ],
+  "solution": "print(\"Starting the report\")\nmessage = \"All systems ready\"\nprint(message)\n",
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Prints both messages",
+      "equals": "Starting the report\nAll systems ready"
+    },
+    {
+      "type": "source",
+      "label": "Still prints the variable",
+      "pattern": "print\\(\\s*mess?age\\s*\\)",
+      "message": "Print the variable rather than retyping its text."
+    }
+  ]
+}

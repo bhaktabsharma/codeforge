@@ -1,0 +1,64 @@
+// Browser smoke test of the production build. Run `npm run build` first.
+// Setup once: npx playwright-core install chromium   (or set CHROMIUM_PATH to an existing binary)
+import { preview } from 'vite';
+import { chromium } from 'playwright-core';
+
+const server = await preview({ preview: { port: 4173, strictPort: true } });
+const BASE = 'http://localhost:4173/codeforge/';
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox', '--no-zygote', '--single-process'] } : {});
+const page = await browser.newPage({ viewport: { width: 1366, height: 800 } });
+const problems = [];
+page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+page.on('console', (m) => { if (m.type() === 'error') problems.push(`console error: ${m.text()}`); });
+page.on('request', (r) => { if (/^https?:/.test(r.url()) && !r.url().startsWith('http://localhost:4173')) problems.push(`third-party request: ${r.url()}`); });
+
+const output = page.locator('[aria-label="Program output"]');
+const run = () => page.getByRole('button', { name: 'Run', exact: true }).click();
+const editorReady = () => page.locator('.monaco-editor .view-lines').waitFor({ timeout: 30_000 });
+const type = async (code) => {
+  await page.locator('.monaco-editor .view-lines').click();
+  await page.keyboard.press('Control+A');
+  await page.keyboard.press('Delete');
+  await page.keyboard.insertText(code);
+};
+const open = async (lesson) => { await page.goto(`${BASE}#/learn/python.beginner.c01.${lesson}`); await editorReady(); };
+const pass = async (code) => {
+  await type(code);
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await page.getByText('Lesson passed.').waitFor({ timeout: 60_000 });
+};
+const step = async (name, fn) => { await fn(); console.log('ok', name); };
+
+try {
+  await step('editor and Python load', async () => { await open('l01'); await run(); await output.filter({ hasText: 'Hello, world!' }).waitFor({ timeout: 90_000 }); });
+  await step('lesson 1 passes', () => pass('print("Hello, CODEFORGE!")\nprint("I wrote this myself.")'));
+  await step('progress survives a reload', async () => { await page.reload(); await page.getByText('Completed', { exact: true }).waitFor(); });
+  await step('lesson 2 passes', async () => { await open('l02'); await pass('print("1. Plan it")\nprint("2. Write it")\nprint("3. Test it")'); });
+  await step('error is explained and marked', async () => {
+    await open('l03'); await run();
+    await page.getByRole('heading', { name: /NameError.*line 3/ }).waitFor({ timeout: 60_000 });
+    await page.locator('.squiggly-error').first().waitFor();
+  });
+  await step('infinite loop is stopped', async () => { await type('while True:\n    pass'); await run(); await page.getByRole('heading', { name: 'The program ran too long' }).waitFor({ timeout: 60_000 }); });
+  await step('Ctrl+Enter works after the editor is recreated', async () => {
+    await page.goto(`${BASE}#/dashboard`); await open('l01');
+    await type('print("shortcut")'); await page.keyboard.press('Control+Enter');
+    await output.filter({ hasText: 'shortcut' }).waitFor({ timeout: 90_000 });
+  });
+  await step('no sideways scrolling on a phone', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const hash of ['', '#/dashboard', '#/languages', '#/languages/python', '#/learn/python.beginner.c01.l01', '#/settings']) {
+      await page.goto(BASE + hash); await page.waitForTimeout(500);
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (width > 390) throw new Error(`${hash || 'landing'} is ${width}px wide`);
+    }
+  });
+  if (problems.length) throw new Error([...new Set(problems)].join('\n'));
+  console.log('All browser checks passed.');
+} catch (error) {
+  console.error(error.message, problems.join('\n'));
+  process.exitCode = 1;
+} finally {
+  await browser.close();
+  await server.close();
+}

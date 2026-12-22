@@ -1,0 +1,66 @@
+{
+  "id": "python.beginner.c01.l02",
+  "title": "How Python code runs",
+  "minutes": 10,
+  "xp": 10,
+  "description": "Python runs your lines from top to bottom. Put a program back into the right order.",
+  "objectives": [
+    "Explain what an interpreter does",
+    "Predict output from the order of the lines",
+    "Reorder instructions to change behaviour"
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "Python is run by an **interpreter**: a program that reads your code and performs it."
+    },
+    {
+      "type": "p",
+      "text": "Instructions run **from top to bottom**, and each finishes before the next begins. Changing the order changes what happens."
+    },
+    {
+      "type": "code",
+      "text": "print(\"Boil water\")\nprint(\"Add tea\")"
+    },
+    {
+      "type": "output",
+      "text": "Boil water\nAdd tea"
+    },
+    {
+      "type": "note",
+      "text": "Python first reads the whole file. If any line has a syntax error, none of the program runs."
+    }
+  ],
+  "steps": [
+    "Read the starter program and predict its output.",
+    "Press **Run** and compare with your prediction.",
+    "Move the lines so the output counts 1, 2, 3.",
+    "Press **Check answer**."
+  ],
+  "starter": "print(\"3. Test it\")\nprint(\"1. Plan it\")\nprint(\"2. Write it\")\n",
+  "expected": "1. Plan it\n2. Write it\n3. Test it",
+  "mistakes": [
+    "Editing the numbers inside the strings instead of moving the lines.",
+    "Adding spaces before a line. Indentation has a meaning, so these lines must start at the left edge."
+  ],
+  "hints": [
+    "What decides which message appears first?",
+    "The line that prints `1. Plan it` needs to be the first line of the program.",
+    "To swap two instructions, cut one whole line and paste it above the other, so `print(\"first\")` sits above `print(\"second\")`."
+  ],
+  "solution": "print(\"1. Plan it\")\nprint(\"2. Write it\")\nprint(\"3. Test it\")\n",
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Prints the steps in order",
+      "equals": "1. Plan it\n2. Write it\n3. Test it"
+    },
+    {
+      "type": "source",
+      "label": "Uses three separate print lines",
+      "pattern": "^print\\(",
+      "min": 3,
+      "message": "Keep one print() per step rather than one combined message."
+    }
+  ]
+}

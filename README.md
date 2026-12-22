@@ -9,7 +9,7 @@ A free, open-source, browser-based platform for learning programming and then cy
 
 ## Status: early development
 
-Milestone 01 (foundation) is the current build. **No lessons are published yet.** The app shell, the full language catalogue, progress storage and the roadmap work. The lesson engine, editor and runtimes do not exist yet.
+Milestone 02 (learning engine) is the current build. You can write, run and check Python in the browser. **Three Python lessons are published**; everything else in the catalogue is still an outline.
 
 All 30 planned languages and technologies are listed on the site with an honest status:
 
@@ -19,20 +19,20 @@ All 30 planned languages and technologies are listed on the site with an honest 
 | In development | Some lessons or part of the runtime exist. |
 | Planned | Only the outline exists. |
 
-Today: 0 available, 0 in development, 30 planned. Status is computed from the repository contents, so it cannot drift from the code (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+Today: 0 available, 1 in development (Python), 29 planned. Status is computed from the repository contents, so it cannot drift from the code (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
 | Milestone | Scope | State |
 | --- | --- | --- |
 | 01 | Foundation: shell, catalogue, roadmap, local progress | Built |
-| 02 | Lesson engine, Monaco editor, execution abstraction | Not started |
-| 03 | Python, HTML, CSS beginner curricula | Not started |
+| 02 | Lesson engine, Monaco editor, Python runtime | Built |
+| 03 | Python, HTML, CSS beginner curricula | Started: 3 Python lessons |
 | 04 | Practice engine, projects, achievements | Not started |
 | 05 | Optional AI assistant (bring your own key, local models, hosted) | Not started |
 | 06 | Language expansion | Not started |
 | 07 | Cybersecurity academy | Not started |
 | 08 | Hardening and release | Not started |
 
-Screenshots will be added once the interface is reviewed in a real browser.
+The interface has been checked in headless Chromium (desktop and phone widths). Firefox and Safari have not been tested. Screenshots are not yet added.
 
 ## Develop
 
@@ -41,15 +41,25 @@ Requires Node.js 22 or later.
 ```bash
 npm install
 npm run dev        # http://localhost:5173/codeforge/
-npm test           # unit and component tests
+npm test           # unit, component and real-Python tests
 npm run typecheck
 npm run build      # production build into dist/
 npm run preview    # serve the production build
+npx playwright-core install chromium   # once
+npm run e2e        # browser test of the production build
 ```
 
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which type-checks, tests, builds and publishes to GitHub Pages. One-time setup: **Settings > Pages > Source: GitHub Actions**. Build for another host with `VITE_BASE=/ npm run build`.
+
+## Adding a lesson
+
+Add `curriculum/<language>/<level>/chapter-NN/lesson-NN.json`. The path must match an id in the outline (`src/data/outlines.ts`) and the title must match too. `npm test` validates the file, checks that your `solution` passes and that the `starter` does not. See the existing files for the format.
+
+## Downloads
+
+A lesson page loads the editor (about 4 MB) and, for Python, the runtime (about 13 MB) on first use, both from this site. Sizes are uncompressed.
 
 ## Privacy
 

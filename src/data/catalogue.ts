@@ -1,5 +1,6 @@
 import { LANGUAGES, type Language } from './languages';
 import { buildLevels, type PlannedLevel } from './outlines';
+import { PUBLISHED_LESSON_IDS } from '../curriculum/loader';
 
 export type LanguageStatus = 'available' | 'in-development' | 'planned';
 export type RuntimeState = 'none' | 'partial' | 'tested';
@@ -20,14 +21,13 @@ export const RUNTIME_STATE_LABELS: Record<RuntimeState, string> = {
   tested: 'Implemented and tested',
 };
 
-/**
- * Ids of lessons whose content is published in the repository. Update this only when real lesson
- * files exist (Milestone 3 onward). Status is derived from it, so it cannot drift from the content.
- */
-export const PUBLISHED_LESSON_IDS: ReadonlySet<string> = new Set<string>();
+export { PUBLISHED_LESSON_IDS };
 
-/** Runtime adapter state per language id. Anything not listed is "none". */
-export const RUNTIME_STATES: Readonly<Record<string, RuntimeState>> = {};
+/**
+ * Runtime adapter state per language id; anything not listed is "none".
+ * Python is "partial": verified in Node and Chromium; Firefox and Safari are not tested yet.
+ */
+export const RUNTIME_STATES: Readonly<Record<string, RuntimeState>> = { python: 'partial' };
 
 export function deriveStatus(totalLessons: number, publishedLessons: number, runtime: RuntimeState): LanguageStatus {
   if (publishedLessons === 0 && runtime === 'none') return 'planned';

@@ -1,0 +1,63 @@
+{
+  "id": "python.beginner.c01.l01",
+  "title": "Set up and run your first Python program",
+  "minutes": 10,
+  "xp": 10,
+  "description": "Use print() to make Python show text, then write two lines of output yourself.",
+  "objectives": [
+    "Run a Python program in the browser",
+    "Display text with print()",
+    "Write text as a string, inside quotes"
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A **program** is a list of instructions. Python reads your file and carries them out one at a time."
+    },
+    {
+      "type": "p",
+      "text": "`print()` displays whatever you put between its parentheses. Text must be wrapped in quotes. Quoted text is called a **string**."
+    },
+    {
+      "type": "code",
+      "text": "print(\"Good morning\")"
+    },
+    {
+      "type": "output",
+      "text": "Good morning"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`print` is the name of the instruction.",
+        "The parentheses hold what you want to show.",
+        "The quotes mark where the text starts and ends."
+      ]
+    }
+  ],
+  "steps": [
+    "Press **Run** to see what the starter program does.",
+    "Change the message to `Hello, CODEFORGE!`",
+    "Add a second `print()` line that says `I wrote this myself.`",
+    "Press **Check answer**."
+  ],
+  "starter": "# Lines that start with # are comments. Python ignores them.\nprint(\"Hello, world!\")\n",
+  "expected": "Hello, CODEFORGE!\nI wrote this myself.",
+  "mistakes": [
+    "Leaving out a quote, or starting with one kind of quote and ending with another.",
+    "Writing `Print` with a capital P. Upper and lower case are different in Python."
+  ],
+  "hints": [
+    "Each line of output needs its own instruction. What marks something as text?",
+    "The text between the quotes is shown exactly as typed, so capitals, the comma and the exclamation mark all count.",
+    "`print(\"Tea is ready.\")` shows Tea is ready. Use that shape twice, once per required line."
+  ],
+  "solution": "print(\"Hello, CODEFORGE!\")\nprint(\"I wrote this myself.\")\n",
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Prints the two lines exactly",
+      "equals": "Hello, CODEFORGE!\nI wrote this myself."
+    }
+  ]
+}

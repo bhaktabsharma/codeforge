@@ -12,6 +12,10 @@ import { useProgress } from '../lib/progress-context';
 
 function crumbs(pathname: string): { label: string; to?: string }[] {
   const seg = pathname.split('/').filter(Boolean);
+  if (seg[0] === 'learn') {
+    const language = getLanguage(seg[1]?.split('.')[0]);
+    return [{ label: 'Explore languages', to: '/languages' }, ...(language ? [{ label: language.name, to: `/languages/${language.id}` }] : []), { label: 'Lesson', to: undefined }];
+  }
   const item = NAV.find((n) => n.path === `/${seg[0]}`);
   if (!item) return [{ label: 'Page not found' }];
   const list = [{ label: item.label, to: seg.length > 1 ? item.path : undefined }];
@@ -45,6 +49,7 @@ export default function AppShell() {
   }, []);
 
   const trail = crumbs(pathname);
+  const workspace = pathname.startsWith('/learn/');
 
   return (
     <div className="flex min-h-dvh">
@@ -91,19 +96,19 @@ export default function AppShell() {
           </button>
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1 text-sm">
             <ol className="flex items-center gap-2 truncate">
-              <li className="text-muted"><Link to="/dashboard" className="hover:text-fg">CODEFORGE</Link></li>
+              <li className="hidden text-muted sm:block"><Link to="/dashboard" className="hover:text-fg">CODEFORGE</Link></li>
               {trail.map((c, i) => (
-                <li key={c.label} className="flex items-center gap-2 truncate">
-                  <span className="text-muted" aria-hidden="true">/</span>
+                <li key={c.label} className={`items-center gap-2 truncate ${i === trail.length - 1 ? 'flex' : 'hidden sm:flex'}`}>
+                  <span className="hidden text-muted sm:inline" aria-hidden="true">/</span>
                   {c.to ? <Link to={c.to} className="text-muted hover:text-fg">{c.label}</Link> : <span aria-current={i === trail.length - 1 ? 'page' : undefined} className="truncate">{c.label}</span>}
                 </li>
               ))}
             </ol>
           </nav>
-          <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Search and jump to"
+          <button type="button" onClick={() => setPaletteOpen(true)}
             className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:text-fg">
             <Search className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Search</span>
+            <span className="sr-only sm:not-sr-only">Search</span>
             <kbd className="hidden rounded border border-line px-1.5 font-mono text-[0.7rem] lg:inline">Ctrl K</kbd>
           </button>
           <button type="button" onClick={() => update({ theme: theme === 'dark' ? 'light' : 'dark' })} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
@@ -119,7 +124,7 @@ export default function AppShell() {
           </div>
         )}
 
-        <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-8">
+        <main id="main" ref={mainRef} tabIndex={-1} className={workspace ? 'min-w-0 flex-1 outline-none' : 'mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-8'}>
           <motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
             <Outlet />
           </motion.div>

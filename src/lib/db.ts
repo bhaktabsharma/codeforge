@@ -1,7 +1,8 @@
 export const DB_NAME = 'codeforge';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 export const STORE_LESSONS = 'lessons';
 export const STORE_ACTIVITY = 'activity';
+export const STORE_DRAFTS = 'drafts';
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
@@ -26,6 +27,9 @@ export function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(STORE_ACTIVITY)) {
         db.createObjectStore(STORE_ACTIVITY, { keyPath: 'id', autoIncrement: true });
+      }
+      if (!db.objectStoreNames.contains(STORE_DRAFTS)) {
+        db.createObjectStore(STORE_DRAFTS, { keyPath: 'lessonId' });
       }
     };
     req.onsuccess = () => {

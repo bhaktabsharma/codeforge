@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (unreleased): Milestone 02, learning engine
+
+- Lesson workspace: Monaco editor (plain-editor fallback), resizable console and lesson panel, mobile tabs, autosaved code.
+- Python runs in the browser with Pyodide in a module worker, served from this site. Time and output limits; stop button.
+- Answer checking by output, input/output, function calls and source patterns, with hidden tests.
+- Error explanations, three levels of hints, solution only on request, sequential unlocking.
+- First three Python lessons (chapter "Getting started").
+- Browser smoke test (`npm run e2e`) in CI.
+
+Not included: code formatting, multiple files and tabs, autocomplete beyond the editor's word suggestions, visualizations, other language runtimes.
+
 ## 0.1.0 (unreleased): Milestone 01, foundation
 
 - App shell: sidebar, breadcrumbs, command palette (Ctrl+K), light and dark themes, reduced-motion support, toasts.

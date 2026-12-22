@@ -3,5 +3,5 @@
 Report vulnerabilities through GitHub's private vulnerability reporting (Security tab > Report a vulnerability). Please don't open a public issue for a security problem.
 
 - No secrets belong in this repository. `.env` files are git-ignored; `.env.example` holds placeholder names only.
-- Learner code is untrusted input. Execution runtimes (milestone 2 onward) will run in browser workers or sandboxed iframes, which reduce risk but are not treated as complete isolation.
+- Learner code runs in a web worker on the site's own origin. A worker cannot touch the page, and network and storage APIs are removed after Python loads, but this is **not a security boundary**: determined code can get them back and reach the progress database. Do not run code you do not trust. Isolating the runtime in an opaque-origin frame is planned before the first release.
 - Progress data stays in the learner's browser. Imported files are validated and size-limited before use.

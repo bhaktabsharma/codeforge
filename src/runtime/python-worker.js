@@ -1,0 +1,35 @@
+// Python runner. Loaded as the source of a module worker, so it must stay plain JavaScript
+// with no static imports. Tests run this same file inside a Node worker thread.
+var pyodide = null;
+var BLOCKED = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'indexedDB', 'caches', 'Worker', 'SharedWorker', 'BroadcastChannel'];
+
+self.onmessage = async function (e) {
+  var m = e.data;
+  if (m.type === 'init') {
+    try {
+      var mod = await import(m.moduleUrl);
+      pyodide = await mod.loadPyodide({ indexURL: m.indexURL });
+      pyodide.runPython(m.harness);
+      // Best-effort restriction after loading. This is a speed bump, not a security boundary.
+      BLOCKED.forEach(function (name) {
+        try { Object.defineProperty(self, name, { value: undefined, configurable: true, writable: true }); } catch (_) {}
+      });
+      self.postMessage({ type: 'ready' });
+    } catch (err) {
+      self.postMessage({ type: 'init-error', message: 'Python could not be loaded: ' + String((err && err.message) || err) });
+    }
+    return;
+  }
+  if (m.type !== 'run') return;
+  var emit = function (stream, text) { self.postMessage({ type: 'out', id: m.id, stream: stream, text: text }); };
+  var run;
+  try {
+    run = pyodide.globals.get('cf_run');
+    var result = JSON.parse(run(m.code, m.filename, JSON.stringify(m.stdin), emit, JSON.stringify(m.calls)));
+    self.postMessage({ type: 'done', id: m.id, ok: result.ok, error: result.error, callResults: result.callResults });
+  } catch (err) {
+    self.postMessage({ type: 'done', id: m.id, ok: false, error: { name: 'RuntimeFailure', message: String((err && err.message) || err).slice(0, 2000) } });
+  } finally {
+    if (run && run.destroy) run.destroy();
+  }
+};

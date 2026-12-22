@@ -4,10 +4,15 @@ import { useProgress } from '../lib/progress-context';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { CATALOGUE, statusCounts } from '../data/catalogue';
 import { getLanguage } from '../data/languages';
+import { getEntry } from '../data/catalogue';
+import { publishedOrder } from '../curriculum/progression';
 
 export default function Dashboard() {
   useDocumentTitle('Dashboard');
-  const { stats, status } = useProgress();
+  const { stats, status, snapshot } = useProgress();
+  const python = publishedOrder(getEntry('python')!);
+  const completed = new Set(snapshot.lessons.map((l) => l.lessonId));
+  const next = python.find((l) => !completed.has(l.id));
   const loading = status === 'loading';
   const n = (v: number) => (loading ? '\u2014' : String(v));
   const counts = statusCounts();
@@ -22,8 +27,8 @@ export default function Dashboard() {
       </header>
 
       <p className="rounded-lg border border-dashed border-line px-4 py-3 text-sm text-muted">
-        No lessons are published yet, so these numbers start at zero. {counts.planned} of {CATALOGUE.length} learning paths are planned and {counts['in-development']} are in development.
-        The first lessons (Python, HTML, CSS) arrive in milestone 3. <Link to="/languages" className="underline hover:text-fg">Browse the outlines</Link>.
+        {python.length} Python lessons are open so far. {counts.planned} of {CATALOGUE.length} learning paths are still planned.
+        {' '}<Link to="/languages" className="underline hover:text-fg">Browse the outlines</Link>.
       </p>
 
       <dl className="grid grid-cols-2 gap-y-6 border-y border-line py-6 lg:grid-cols-4" aria-busy={loading}>
@@ -50,8 +55,12 @@ export default function Dashboard() {
 
         <section aria-labelledby="path-h">
           <h2 id="path-h" className="text-lg font-semibold">Active learning path</h2>
-          <p className="mt-3 text-sm text-muted">You haven&rsquo;t started a path yet. Python is first in line, followed by HTML and CSS.</p>
-          <Link to="/languages/python" className="mt-3 inline-block rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium hover:bg-surface2">View the Python outline</Link>
+          <p className="mt-3 text-sm text-muted">
+            {!next ? 'You have completed every published Python lesson. More arrive in milestone 3.' : completed.size ? `Next in Python: ${next.title}` : 'Start with Python. HTML and CSS follow in milestone 3.'}
+          </p>
+          <Link to={next ? `/learn/${next.id}` : '/languages/python'} className="mt-3 inline-block rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium hover:bg-surface2">
+            {!next ? 'View the Python path' : completed.size ? 'Continue learning' : 'Start the first lesson'}
+          </Link>
         </section>
 
         <section aria-labelledby="recent-h">

@@ -5,15 +5,22 @@ import { PUBLISHED_LESSON_IDS, RUNTIME_STATE_LABELS, STATUS_DESCRIPTIONS, getEnt
 import { EXECUTION_LABELS, TIERS, WAVE_LABELS } from '../data/languages';
 import { LEVEL_LABELS } from '../data/outlines';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
+import { useProgress } from '../lib/progress-context';
+import { isUnlocked, publishedOrder } from '../curriculum/progression';
 
 export default function LanguageDetail() {
   const { languageId } = useParams();
   const entry = getEntry(languageId);
   useDocumentTitle(entry?.language.name ?? 'Language not found');
+  const { snapshot, status: storage } = useProgress();
   if (!entry) return <NotFound title="Language not found" message="There is no learning path with this address." linkTo="/languages" linkLabel="See all languages" />;
 
   const { language: l, status } = entry;
   const tier = TIERS.find((t) => t.id === l.tier)?.label;
+  const order = publishedOrder(entry);
+  const completed = new Set(snapshot.lessons.map((x) => x.lessonId));
+  const open = (id: string) => storage === 'unavailable' || isUnlocked(order, id, completed);
+  const nextLesson = order.find((x) => !completed.has(x.id));
 
   return (
     <article className="space-y-10">
@@ -23,6 +30,11 @@ export default function LanguageDetail() {
           <StatusBadge status={status} />
         </div>
         <p className="mt-2 max-w-2xl text-muted">{l.blurb}</p>
+        {order.length > 0 && (
+          <Link to={`/learn/${(nextLesson ?? order[0]).id}`} className="mt-4 inline-block rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-onaccent">
+            {!nextLesson ? 'Review the first lesson' : completed.size ? 'Continue learning' : 'Start learning'}
+          </Link>
+        )}
       </header>
 
       <section aria-labelledby="state-h" className={`rounded-lg border p-5 ${status === 'planned' ? 'border-dashed border-line' : 'border-line bg-surface'}`}>
@@ -62,7 +74,9 @@ export default function LanguageDetail() {
                         {c.lessons.map((ls, li) => (
                           <li key={ls.id} className="flex items-center justify-between gap-3 py-1.5">
                             <span><span className="mr-2 font-mono text-muted">{i + 1}.{li + 1}</span>{ls.title}</span>
-                            <span className="text-xs text-muted">{PUBLISHED_LESSON_IDS.has(ls.id) ? 'Published' : 'Planned'}</span>
+                            {!PUBLISHED_LESSON_IDS.has(ls.id) ? <span className="text-xs text-muted">Planned</span>
+                              : open(ls.id) ? <Link to={`/learn/${ls.id}`} className="shrink-0 text-xs font-medium text-accent underline">{completed.has(ls.id) ? 'Completed, review' : 'Open lesson'}</Link>
+                              : <span className="shrink-0 text-xs text-muted">Locked</span>}
                           </li>
                         ))}
                       </ol>

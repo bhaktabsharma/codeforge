@@ -1,25 +1,19 @@
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
 import { afterEach } from 'vitest';
-import { cleanup } from '@testing-library/react';
 
-afterEach(() => {
-  cleanup();
-  localStorage.clear();
-});
-
-if (!window.matchMedia) {
-  window.matchMedia = (query: string) =>
+// Some tests run in the Node environment, where there is no window or DOM.
+if (typeof window !== 'undefined') {
+  const { cleanup } = await import('@testing-library/react');
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+  });
+  window.matchMedia ??= (query: string) =>
     ({
-      matches: false,
-      media: query,
-      onchange: null,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-      dispatchEvent: () => false,
+      matches: false, media: query, onchange: null,
+      addEventListener: () => {}, removeEventListener: () => {},
+      addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
     }) as MediaQueryList;
+  window.scrollTo = () => {};
 }
-
-window.scrollTo = () => {};

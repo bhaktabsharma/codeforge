@@ -1,4 +1,4 @@
-import { openDb, reqP, txDone, STORE_ACTIVITY, STORE_LESSONS } from './db';
+import { openDb, reqP, txDone, STORE_ACTIVITY, STORE_DRAFTS, STORE_LESSONS } from './db';
 
 export interface LessonRecord {
   lessonId: string;
@@ -66,9 +66,10 @@ export async function loadProgress(): Promise<ProgressSnapshot> {
 
 export async function resetProgress(): Promise<void> {
   const db = await openDb();
-  const tx = db.transaction([STORE_LESSONS, STORE_ACTIVITY], 'readwrite');
+  const tx = db.transaction([STORE_LESSONS, STORE_ACTIVITY, STORE_DRAFTS], 'readwrite');
   tx.objectStore(STORE_LESSONS).clear();
   tx.objectStore(STORE_ACTIVITY).clear();
+  tx.objectStore(STORE_DRAFTS).clear();
   await txDone(tx);
 }
 
