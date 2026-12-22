@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes, Providers } from './App';
@@ -74,15 +74,19 @@ describe('public pages', () => {
 
   it('settings exposes progress export, import and reset', async () => {
     renderAt('/settings');
-    expect(await screen.findByRole('button', { name: 'Export progress' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Import progress' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Reset progress' })).toBeEnabled();
+    // Buttons stay disabled until IndexedDB has loaded, so wait for that rather than racing it.
+    for (const name of ['Export progress', 'Import progress', 'Reset progress']) {
+      const button = await screen.findByRole('button', { name });
+      await waitFor(() => expect(button).toBeEnabled());
+    }
   });
 
   it('reset asks for confirmation before deleting', async () => {
     const user = userEvent.setup();
     renderAt('/settings');
-    await user.click(await screen.findByRole('button', { name: 'Reset progress' }));
+    const reset = await screen.findByRole('button', { name: 'Reset progress' });
+    await waitFor(() => expect(reset).toBeEnabled());
+    await user.click(reset);
     const dialog = screen.getByRole('alertdialog', { name: /reset all progress/i });
     await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByRole('alertdialog')).toBeNull();
