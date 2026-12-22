@@ -1,0 +1,5 @@
+export const APP_NAME = 'CODEFORGE';
+export const TAGLINE = 'Learn by building. Master by doing.';
+export const REPO_URL = 'https://github.com/bhaktabsharma/codeforge';
+export const VERSION = '0.1.0';
+export const CURRENT_MILESTONE = 1;

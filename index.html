@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="CODEFORGE is a free, open-source, browser-based platform for learning programming and cybersecurity by writing real code." />
+    <meta name="theme-color" content="#0b0e14" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>CODEFORGE</title>
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('codeforge:prefs') || '{}');
+          var t = p.theme || 'dark';
+          if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+          if (p.motion === 'reduce' || p.motion === 'full') document.documentElement.dataset.motion = p.motion;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
