@@ -1,0 +1,11 @@
+name = "codeforge-ai"
+main = "ai-proxy.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+AI_ENABLED = "false"
+AI_ALLOWED_ORIGIN = "https://bhaktabsharma.github.io"
+AI_BASE_URL = ""
+AI_MODEL = ""
+AI_DAILY_QUOTA_PER_CLIENT = "30"
+# Never put the key here. Run: npx wrangler secret put AI_API_KEY

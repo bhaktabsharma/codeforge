@@ -13,6 +13,7 @@ import type { Lesson as LessonData } from '../curriculum/types';
 import { evaluate, type CheckOutcome } from '../engine/evaluate';
 import { buildDocument, evaluateWeb } from '../engine/web';
 import { Preview } from '../components/Preview';
+import { AiTutor } from '../components/AiTutor';
 import { RuntimeContext } from '../runtime/context';
 import type { RunResult } from '../runtime/types';
 import { loadDraft, saveDraft } from '../lib/drafts';
@@ -206,6 +207,7 @@ function Lesson({ id }: { id: string }) {
         <aside aria-label="Lesson instructions" style={{ '--side': `${sideWidth}px` } as React.CSSProperties}
           className={`${tab === 'lesson' ? 'block' : 'hidden'} w-full overflow-y-auto md:block md:w-[var(--side)] md:max-w-[55%] md:shrink-0`}>
           <LessonPanel lesson={lesson} chapterTitle={ref.chapterTitle} completed={completed.has(id)} />
+          <AiTutor task={`${lesson.title}. ${lesson.steps.join(' ')}`} language={task!.language} code={code} error={run?.error ? `${run.error.name}: ${run.error.message}` : undefined} />
         </aside>
       </div>
       <ConfirmDialog open={confirmReset} title="Reset your code?" confirmLabel="Reset code" danger onCancel={() => setConfirmReset(false)}

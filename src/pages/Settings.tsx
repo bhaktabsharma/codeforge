@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent } from 'react';
+import { AiSettingsForm } from '../components/AiSettingsForm';
 import { Segmented } from '../components/Segmented';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { usePrefs, type MotionPref, type ThemePref } from '../lib/prefs';
@@ -75,10 +76,11 @@ export default function Settings() {
         </div>
       </section>
 
+      <AiSettingsForm />
+
       <section aria-labelledby="about-h" className="space-y-2 text-sm">
         <h2 id="about-h" className="text-lg font-semibold">About</h2>
         <p className="text-muted">CODEFORGE version {VERSION}. Open source under the MIT license. <a className="underline hover:text-fg" href={REPO_URL}>Source code</a></p>
-        <p className="text-muted">AI help is not built yet. When it arrives it will be optional, and the core lessons will never need an account or an API key.</p>
       </section>
 
       <ConfirmDialog open={pendingImport !== null} title="Replace your progress?" confirmLabel="Replace progress" onConfirm={doImport} onCancel={() => setPendingImport(null)}>
