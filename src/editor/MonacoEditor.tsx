@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react';
 import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
+import HtmlWorker from 'monaco-editor/language/html/html.worker?worker';
+import CssWorker from 'monaco-editor/language/css/css.worker?worker';
 import type { EditorProps } from '../components/CodeEditor';
 
-self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
+self.MonacoEnvironment = {
+  getWorker: (_id, label) => (label === 'html' ? new HtmlWorker() : label === 'css' ? new CssWorker() : new EditorWorker()),
+};
 monaco.editor.defineTheme('codeforge-dark', { base: 'vs-dark', inherit: true, rules: [], colors: { 'editor.background': '#10141c' } });
 monaco.editor.defineTheme('codeforge-light', { base: 'vs', inherit: true, rules: [], colors: { 'editor.background': '#ffffff' } });
 
-export default function MonacoEditor({ value, onChange, onRun, theme, errorLine, errorMessage }: EditorProps) {
+export default function MonacoEditor({ value, onChange, onRun, theme, errorLine, errorMessage, language }: EditorProps) {
   const host = useRef<HTMLDivElement>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const handlers = useRef({ onChange, onRun });
@@ -15,8 +19,8 @@ export default function MonacoEditor({ value, onChange, onRun, theme, errorLine,
 
   useEffect(() => {
     const ed = monaco.editor.create(host.current!, {
-      value, language: 'python', automaticLayout: true, minimap: { enabled: false }, wordWrap: 'on', fontSize: 14, tabSize: 4, insertSpaces: true,
-      fontFamily: '"JetBrains Mono Variable", ui-monospace, monospace', scrollBeyondLastLine: false, ariaLabel: 'Python code editor',
+      value, language, automaticLayout: true, minimap: { enabled: false }, wordWrap: 'on', fontSize: 14, tabSize: language === 'python' ? 4 : 2, insertSpaces: true,
+      fontFamily: '"JetBrains Mono Variable", ui-monospace, monospace', scrollBeyondLastLine: false, ariaLabel: `${language.toUpperCase()} code editor`,
     });
     // addAction is scoped to this editor and disposable. addCommand is global and outlives the editor.
     const action = ed.addAction({ id: 'codeforge.run', label: 'Run code', keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter], run: () => handlers.current.onRun() });

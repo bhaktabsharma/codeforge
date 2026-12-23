@@ -1,0 +1,53 @@
+{
+  "id": "html.beginner.c04.l03",
+  "title": "Selects, checkboxes and radios",
+  "description": "Offer choices.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Offer choices."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`<select>` offers a drop-down of `<option>`s. A checkbox is on or off. Radio buttons sharing one `name` allow only one choice."
+    },
+    {
+      "type": "code",
+      "text": "<label><input type=\"radio\" name=\"size\" value=\"s\"> Small</label>"
+    }
+  ],
+  "steps": [
+    "Add a `city` drop-down with three options.",
+    "Add a `news` checkbox and two `plan` radio buttons."
+  ],
+  "starter": "<form>\n</form>\n",
+  "solution": "<form>\n  <select name=\"city\">\n    <option>Kolkata</option>\n    <option>Pune</option>\n    <option>Delhi</option>\n  </select>\n  <label><input type=\"checkbox\" name=\"news\"> News</label>\n  <label><input type=\"radio\" name=\"plan\" value=\"a\"> Basic</label>\n  <label><input type=\"radio\" name=\"plan\" value=\"b\"> Plus</label>\n</form>\n",
+  "mistakes": [
+    "Giving each radio a different name, so both can be selected."
+  ],
+  "hints": [
+    "The drop-down has its own element.",
+    "Radios in one group share a `name`.",
+    "Wrapping an input in a `label` also labels it."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "City drop-down with three options",
+      "selector": "select[name=\"city\"] > option",
+      "min": 3
+    },
+    {
+      "type": "dom",
+      "label": "News checkbox",
+      "selector": "input[type=\"checkbox\"][name=\"news\"]"
+    },
+    {
+      "type": "dom",
+      "label": "Two plan radios",
+      "selector": "input[type=\"radio\"][name=\"plan\"]",
+      "min": 2
+    }
+  ]
+}

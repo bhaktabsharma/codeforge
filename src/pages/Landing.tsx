@@ -50,14 +50,14 @@ export default function Landing() {
             <p className="mt-8 max-w-xl rounded-lg border border-dashed border-line px-4 py-3 text-sm text-muted">
               <strong className="font-semibold text-fg">Early development.</strong>{' '}
               {counts.available} of {CATALOGUE.length} learning paths are available, {counts['in-development']} are in development and {counts.planned} are planned.
-              The first Python lessons are open. <Link to="/learn/python.beginner.c01.l01" className="font-medium text-fg underline">Try the first one</Link>.
+              Python, HTML and CSS beginner lessons are open. <Link to="/learn/python.beginner.c01.l01" className="font-medium text-fg underline">Try the first one</Link>.
             </p>
           </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8" aria-labelledby="loop-h">
           <h2 id="loop-h" className="text-2xl font-semibold tracking-tight">Every lesson follows the same loop</h2>
-          <p className="mt-2 max-w-2xl text-muted">You write the code. The platform explains, checks and nudges. Python runs in your browser today; other languages follow.</p>
+          <p className="mt-2 max-w-2xl text-muted">You write the code. The platform explains, checks and nudges. Python, HTML and CSS work in your browser today.</p>
           <ol className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
             {LOOP.map(([name, text], i) => (
               <li key={name} className="flex gap-4 border-t border-line pt-4">

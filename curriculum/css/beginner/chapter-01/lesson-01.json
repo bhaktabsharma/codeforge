@@ -1,0 +1,58 @@
+{
+  "id": "css.beginner.c01.l01",
+  "title": "Selectors",
+  "description": "Pick which elements a rule styles.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Pick which elements a rule styles."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A **rule** is a selector and declarations. `p` matches a tag, `.name` a class and `#name` an id."
+    },
+    {
+      "type": "code",
+      "text": "p { color: green; }\n.tip { font-weight: bold; }"
+    }
+  ],
+  "steps": [
+    "Colour the `h1` teal.",
+    "Make `.note` italic and `#lead` bold."
+  ],
+  "starter": "/* Write your rules here */\n",
+  "solution": "h1 { color: teal; }\n.note { font-style: italic; }\n#lead { font-weight: bold; }\n",
+  "mistakes": [
+    "Forgetting the dot before a class name."
+  ],
+  "hints": [
+    "You need three rules.",
+    "Use `h1`, `.note` and `#lead` as selectors.",
+    "`h2 { color: red; }` colours every `h2`."
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Heading is teal",
+      "selector": "h1",
+      "property": "color",
+      "equals": "rgb(0, 128, 128)"
+    },
+    {
+      "type": "style",
+      "label": "Note is italic",
+      "selector": ".note",
+      "property": "font-style",
+      "equals": "italic"
+    },
+    {
+      "type": "style",
+      "label": "Lead is bold",
+      "selector": "#lead",
+      "property": "font-weight",
+      "equals": "700"
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<h1>Menu</h1>\n<p class=\"note\">Fresh today</p>\n<p id=\"lead\">Open now</p>\n</body>\n</html>"
+}

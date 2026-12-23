@@ -4,9 +4,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 
-const curriculum = new URL('../curriculum/python/beginner/', import.meta.url);
-const lessons = readdirSync(curriculum).sort().flatMap((chapter) => readdirSync(new URL(`${chapter}/`, curriculum)).sort()
-  .map((file) => JSON.parse(readFileSync(new URL(`${chapter}/${file}`, curriculum), 'utf8'))));
+const read = (language) => {
+  const root = new URL(`../curriculum/${language}/beginner/`, import.meta.url);
+  return readdirSync(root).sort().flatMap((chapter) => readdirSync(new URL(`${chapter}/`, root)).sort()
+    .map((file) => JSON.parse(readFileSync(new URL(`${chapter}/${file}`, root), 'utf8'))));
+};
+const lessons = ['python', 'html', 'css'].flatMap(read);
 
 const server = await preview({ preview: { port: 4173, strictPort: true } });
 const BASE = 'http://localhost:4173/codeforge/';
@@ -60,6 +63,12 @@ try {
       await page.goto(`${BASE}#/learn/${lesson.id}`);
       await page.getByRole('heading', { level: 1, name: lesson.title }).waitFor();
       await editorReady();
+      if (!lesson.id.startsWith('python.')) {
+        // Style checks only run in a real browser, so confirm here that the untouched starter fails.
+        await page.getByRole('button', { name: 'Check answer' }).click();
+        await page.getByText('Not yet:').first().waitFor();
+        if (await page.getByText('Lesson passed.').isVisible()) throw new Error(`${lesson.id}: the starter passes`);
+      }
       await pass(lesson.solution).catch(async (error) => {
         throw new Error(`${lesson.id}: ${await page.locator('[aria-label=Console]').innerText()}\n${error.message}`);
       });
@@ -67,7 +76,7 @@ try {
   });
   await step('no sideways scrolling on a phone', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const hash of ['', '#/dashboard', '#/languages', '#/languages/python', '#/learn/python.beginner.c01.l01', '#/settings']) {
+    for (const hash of ['', '#/dashboard', '#/languages', '#/languages/python', '#/learn/python.beginner.c01.l01', '#/learn/css.beginner.c01.l01', '#/settings']) {
       await page.goto(BASE + hash); await page.waitForTimeout(500);
       const width = await page.evaluate(() => document.documentElement.scrollWidth);
       if (width > 390) throw new Error(`${hash || 'landing'} is ${width}px wide`);

@@ -39,8 +39,8 @@ describe('language catalogue', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('presents only Python as in development, and nothing as available', () => {
-    expect(statusCounts()).toEqual({ available: 0, 'in-development': 1, planned: 29 });
+  it('presents Python, HTML and CSS as in development, and nothing as available', () => {
+    expect(statusCounts()).toEqual({ available: 0, 'in-development': 3, planned: 27 });
   });
 });
 

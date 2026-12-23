@@ -12,7 +12,7 @@ export default function Roadmap() {
           Seven levels take you from how a computer runs a program to complete projects. The cybersecurity academy builds on the programming levels before it.
           Each language also has its own beginner, intermediate and advanced outline on <Link to="/languages" className="underline hover:text-fg">its learning-path page</Link>.
         </p>
-        <p className="mt-3 text-sm text-muted">These levels describe the planned journey. Only the first Python lessons are published, so levels do not show progress yet.</p>
+        <p className="mt-3 text-sm text-muted">These levels describe the planned journey. Lessons are published per language, so these levels do not show progress yet.</p>
       </header>
       <ol className="divide-y divide-line rounded-lg border border-line">
         {ROADMAP.map((lv) => (

@@ -1,0 +1,50 @@
+{
+  "id": "css.beginner.c03.l02",
+  "title": "Colors and backgrounds",
+  "description": "Choose readable colour pairs.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Choose readable colour pairs."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "Colours can be names or hex codes such as `#0e7490`. Keep strong **contrast** between text and background."
+    },
+    {
+      "type": "code",
+      "text": ".chip { background-color: #111111; color: white; }"
+    }
+  ],
+  "steps": [
+    "Give `.banner` the background `#0e7490` and white text."
+  ],
+  "starter": ".banner {\n  padding: 16px;\n}\n",
+  "solution": ".banner {\n  padding: 16px;\n  background-color: #0e7490;\n  color: white;\n}\n",
+  "mistakes": [
+    "Light grey text on white, which is hard to read."
+  ],
+  "hints": [
+    "Background and text use different properties.",
+    "`background-color` and `color`.",
+    "`color: #ffffff;` is also white."
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Background is teal blue",
+      "selector": ".banner",
+      "property": "background-color",
+      "equals": "rgb(14, 116, 144)"
+    },
+    {
+      "type": "style",
+      "label": "Text is white",
+      "selector": ".banner",
+      "property": "color",
+      "equals": "rgb(255, 255, 255)"
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<div class=\"banner\">Welcome</div>\n</body>\n</html>"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "css.beginner.c01.l02",
+  "title": "Specificity and the cascade",
+  "description": "Decide which rule wins.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Decide which rule wins."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "When rules disagree the more **specific** selector wins: id beats class, and class beats tag. Equal rules are won by the later one."
+    },
+    {
+      "type": "code",
+      "text": "p { color: blue; }\n.warn { color: orange; }"
+    }
+  ],
+  "steps": [
+    "Without changing the two rules given, make only the `top` paragraph red."
+  ],
+  "starter": "p { color: blue; }\n.warn { color: orange; }\n",
+  "solution": "p { color: blue; }\n.warn { color: orange; }\n#top { color: red; }\n",
+  "mistakes": [
+    "Reaching for `!important` instead of a more specific selector."
+  ],
+  "hints": [
+    "Which selector type beats a class?",
+    "Add a rule that uses the id.",
+    "`#menu { ... }` outranks `.item { ... }`."
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Top paragraph is red",
+      "selector": "#top",
+      "property": "color",
+      "equals": "rgb(255, 0, 0)"
+    },
+    {
+      "type": "style",
+      "label": "The other stays blue",
+      "selector": ".plain",
+      "property": "color",
+      "equals": "rgb(0, 0, 255)"
+    },
+    {
+      "type": "source",
+      "label": "Uses the id selector",
+      "pattern": "#top\\s*\\{",
+      "min": 1,
+      "message": "Write a rule for #top."
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<p class=\"warn\" id=\"top\">Important</p>\n<p class=\"plain\">Ordinary</p>\n</body>\n</html>"
+}

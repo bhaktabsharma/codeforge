@@ -1,7 +1,7 @@
 {
   "name": "codeforge",
   "private": true,
-  "version": "0.2.2",
+  "version": "0.3.0",
   "type": "module",
   "description": "Free, open-source, browser-based platform for learning programming and cybersecurity by writing real code.",
   "license": "MIT",
@@ -31,6 +31,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

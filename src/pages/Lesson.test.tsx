@@ -94,6 +94,20 @@ describe('lesson workspace with real Python', () => {
     expect(await screen.findByLabelText('Program output', {}, { timeout: 15_000 })).toHaveTextContent('Hello');
   }, 30_000);
 
+  it('checks an HTML lesson and shows a live preview', async () => {
+    const user = userEvent.setup();
+    open('html.beginner.c01.l01');
+    await screen.findByText(/full editor could not load/i);
+    const box = screen.getByRole('textbox', { name: 'HTML code editor' });
+    expect(screen.queryByRole('button', { name: 'Run' })).toBeNull();
+    expect(screen.getByTitle('Live preview')).toHaveAttribute('sandbox', '');
+    await user.clear(box);
+    await user.type(box, '<p>Hello, web!</p>');
+    await user.click(screen.getByRole('button', { name: 'Check answer' }));
+    expect(await screen.findByText('Lesson passed.')).toBeInTheDocument();
+    await waitFor(async () => expect((await loadProgress()).lessons[0]).toMatchObject({ languageId: 'html' }));
+  });
+
   it('rejects unpublished lessons', async () => {
     open('python.intermediate.c01.l01');
     expect(await screen.findByRole('heading', { name: 'Lesson not found' })).toBeInTheDocument();

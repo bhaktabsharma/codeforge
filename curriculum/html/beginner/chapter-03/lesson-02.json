@@ -1,0 +1,52 @@
+{
+  "id": "html.beginner.c03.l02",
+  "title": "Audio and video",
+  "description": "Embed media with controls and a fallback.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Embed media with controls and a fallback."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`<audio>` and `<video>` hold `<source>` elements. `controls` shows the play button. Text inside is shown only by browsers that cannot play it. No media files are provided here, so the players stay silent."
+    },
+    {
+      "type": "code",
+      "text": "<audio controls>\n  <source src=\"hi.mp3\" type=\"audio/mpeg\">\n  Your browser does not support audio.\n</audio>"
+    }
+  ],
+  "steps": [
+    "Add an audio player for `song.mp3` with the fallback text `Your browser does not support audio.`",
+    "Add a video player of width 240 for `clip.mp4`."
+  ],
+  "starter": "<h2>Media</h2>\n",
+  "solution": "<h2>Media</h2>\n<audio controls>\n  <source src=\"song.mp3\" type=\"audio/mpeg\">\n  Your browser does not support audio.\n</audio>\n<video controls width=\"240\">\n  <source src=\"clip.mp4\" type=\"video/mp4\">\n</video>\n",
+  "mistakes": [
+    "Forgetting `controls`, which hides the player."
+  ],
+  "hints": [
+    "Each player wraps a `source` element.",
+    "The video type is `video/mp4`.",
+    "Copy the shape of the example for both elements."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Audio with controls",
+      "selector": "audio[controls] > source[src=\"song.mp3\"][type=\"audio/mpeg\"]"
+    },
+    {
+      "type": "dom",
+      "label": "Fallback text",
+      "selector": "audio",
+      "text": "does not support"
+    },
+    {
+      "type": "dom",
+      "label": "Video, 240 wide",
+      "selector": "video[controls][width=\"240\"] > source[src=\"clip.mp4\"]"
+    }
+  ]
+}

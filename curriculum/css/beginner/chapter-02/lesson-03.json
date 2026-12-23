@@ -1,0 +1,58 @@
+{
+  "id": "css.beginner.c02.l03",
+  "title": "Display types",
+  "description": "Change how elements sit on the page.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Change how elements sit on the page."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A `block` element takes a full line, `inline` flows with text, `inline-block` flows but accepts sizes, and `none` removes it."
+    },
+    {
+      "type": "code",
+      "text": "li { display: inline-block; }"
+    }
+  ],
+  "steps": [
+    "Make the navigation links `inline-block` with 8px padding.",
+    "Hide the `.secret` paragraph."
+  ],
+  "starter": "nav a {\n}\n",
+  "solution": "nav a {\n  display: inline-block;\n  padding: 8px;\n}\n.secret {\n  display: none;\n}\n",
+  "mistakes": [
+    "Using `visibility: hidden`, which keeps the space."
+  ],
+  "hints": [
+    "The `display` property does both jobs.",
+    "Use `inline-block` and `none`.",
+    "`.ad { display: none; }`"
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Links are inline-block",
+      "selector": "nav a",
+      "property": "display",
+      "equals": "inline-block"
+    },
+    {
+      "type": "style",
+      "label": "Links have padding",
+      "selector": "nav a",
+      "property": "padding-top",
+      "equals": "8px"
+    },
+    {
+      "type": "style",
+      "label": "Secret is hidden",
+      "selector": ".secret",
+      "property": "display",
+      "equals": "none"
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Docs</a></nav>\n<p class=\"secret\">Hidden</p>\n</body>\n</html>"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "html.beginner.c03.l03",
+  "title": "Tables",
+  "description": "Present data in rows and columns.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Present data in rows and columns."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A `<table>` has rows `<tr>`. Header cells are `<th>`, data cells `<td>`, and `<caption>` names the table."
+    },
+    {
+      "type": "code",
+      "text": "<table>\n  <tr><th>Day</th></tr>\n  <tr><td>Monday</td></tr>\n</table>"
+    }
+  ],
+  "steps": [
+    "Make a table captioned `Scores` with the headers Name and Score.",
+    "Add two rows of data."
+  ],
+  "starter": "<h2>Results</h2>\n",
+  "solution": "<table>\n  <caption>Scores</caption>\n  <tr><th>Name</th><th>Score</th></tr>\n  <tr><td>Asha</td><td>81</td></tr>\n  <tr><td>Ravi</td><td>92</td></tr>\n</table>\n",
+  "mistakes": [
+    "Using tables to lay out a page. They are for data."
+  ],
+  "hints": [
+    "Start with the caption, then one `tr` per row.",
+    "The first row uses `th`, the rest use `td`.",
+    "Each row needs two cells."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Captioned Scores",
+      "selector": "caption",
+      "text": "Scores"
+    },
+    {
+      "type": "dom",
+      "label": "Two header cells",
+      "selector": "th",
+      "min": 2
+    },
+    {
+      "type": "dom",
+      "label": "Three rows",
+      "selector": "table tr",
+      "min": 3
+    },
+    {
+      "type": "dom",
+      "label": "Four data cells",
+      "selector": "td",
+      "min": 4
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "html.beginner.c02.l01",
+  "title": "Headings and paragraphs",
+  "description": "Organize text with headings and paragraphs.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Organize text with headings and paragraphs."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`<h1>` is the main heading and a page normally has one. `<h2>` starts a section under it."
+    },
+    {
+      "type": "code",
+      "text": "<h1>Garden</h1>\n<h2>Roses</h2>\n<p>Water weekly.</p>"
+    }
+  ],
+  "steps": [
+    "Make `Recipes` the main heading and `Tea` a section heading.",
+    "Make each of the last two lines a paragraph."
+  ],
+  "starter": "Recipes\nTea\nBoil water.\nAdd leaves.\n",
+  "solution": "<h1>Recipes</h1>\n<h2>Tea</h2>\n<p>Boil water.</p>\n<p>Add leaves.</p>\n",
+  "mistakes": [
+    "Choosing a heading level for its size rather than its meaning."
+  ],
+  "hints": [
+    "Which line names the whole page?",
+    "Use `h1` once, then `h2`.",
+    "Each sentence gets its own `<p>` pair."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Exactly one main heading",
+      "selector": "h1",
+      "text": "Recipes",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "type": "dom",
+      "label": "Section heading Tea",
+      "selector": "h2",
+      "text": "Tea"
+    },
+    {
+      "type": "dom",
+      "label": "Two paragraphs",
+      "selector": "p",
+      "min": 2
+    }
+  ]
+}

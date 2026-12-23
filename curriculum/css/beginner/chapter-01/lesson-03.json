@@ -1,0 +1,58 @@
+{
+  "id": "css.beginner.c01.l03",
+  "title": "Inheritance",
+  "description": "Let children take styles from their parent.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Let children take styles from their parent."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "Text properties such as `color` and `font-family` pass down to children. Links are an exception for colour: use `color: inherit`."
+    },
+    {
+      "type": "code",
+      "text": "body { color: gray; }\na { color: inherit; }"
+    }
+  ],
+  "steps": [
+    "Colour everything inside `.card` indigo with one rule on the card.",
+    "Make the link follow the same colour."
+  ],
+  "starter": ".card {\n}\n",
+  "solution": ".card { color: indigo; }\n.card a { color: inherit; }\n",
+  "mistakes": [
+    "Repeating the same colour on every child."
+  ],
+  "hints": [
+    "Set the colour once on the parent.",
+    "Links need `color: inherit`.",
+    "`nav { color: green; } nav a { color: inherit; }`"
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Card is indigo",
+      "selector": ".card",
+      "property": "color",
+      "equals": "rgb(75, 0, 130)"
+    },
+    {
+      "type": "style",
+      "label": "Paragraph inherits",
+      "selector": ".card p",
+      "property": "color",
+      "equals": "rgb(75, 0, 130)"
+    },
+    {
+      "type": "style",
+      "label": "Link inherits",
+      "selector": ".card a",
+      "property": "color",
+      "equals": "rgb(75, 0, 130)"
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<div class=\"card\">\n  <h2>Title</h2>\n  <p>Text</p>\n  <a href=\"#\">More</a>\n</div>\n</body>\n</html>"
+}

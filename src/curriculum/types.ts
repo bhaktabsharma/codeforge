@@ -6,6 +6,8 @@ export type Check =
   | { type: 'stdout'; label: string; equals: string; hidden?: boolean }
   | { type: 'io'; label: string; stdin: string[]; equals: string; hidden?: boolean }
   | { type: 'call'; label: string; fn: string; args: unknown[]; expect: unknown; tolerance?: number; hidden?: boolean }
+  | { type: 'dom'; label: string; selector: string; text?: string; min?: number; max?: number; hidden?: boolean }
+  | { type: 'style'; label: string; selector: string; property: string; equals: string; hidden?: boolean }
   | { type: 'source'; label: string; pattern: string; min?: number; message: string; hidden?: boolean };
 
 export interface Lesson {
@@ -18,6 +20,8 @@ export interface Lesson {
   concepts: Block[];
   steps: string[];
   starter: string;
+  /** CSS lessons: the fixed page the learner's styles are applied to. */
+  html?: string;
   expected?: string;
   stdin?: string[];
   mistakes: string[];

@@ -1,0 +1,52 @@
+{
+  "id": "html.beginner.c02.l02",
+  "title": "Links and navigation",
+  "description": "Link to other pages and to parts of the same page.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Link to other pages and to parts of the same page."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`<a href=\"...\">` creates a link. `href=\"#name\"` jumps to the element whose `id` is `name`. `<nav>` groups navigation links."
+    },
+    {
+      "type": "code",
+      "text": "<a href=\"#end\">Go to the end</a>\n<p id=\"end\">The end</p>"
+    }
+  ],
+  "steps": [
+    "Link `Example` to `https://example.com`.",
+    "Link `Contact` to the heading below, and give that heading the id `contact`."
+  ],
+  "starter": "<nav>\n  Example\n  Contact\n</nav>\n<h2>Contact</h2>\n",
+  "solution": "<nav>\n  <a href=\"https://example.com\">Example</a>\n  <a href=\"#contact\">Contact</a>\n</nav>\n<h2 id=\"contact\">Contact</h2>\n",
+  "mistakes": [
+    "Writing `#` in the id. It belongs only in the `href`."
+  ],
+  "hints": [
+    "A link needs a destination.",
+    "The same-page link is `#` followed by the id.",
+    "`<a href=\"#faq\">FAQ</a>` pairs with `id=\"faq\"`."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "External link",
+      "selector": "nav a[href=\"https://example.com\"]",
+      "text": "Example"
+    },
+    {
+      "type": "dom",
+      "label": "Same-page link",
+      "selector": "nav a[href=\"#contact\"]"
+    },
+    {
+      "type": "dom",
+      "label": "Target has the id",
+      "selector": "h2#contact"
+    }
+  ]
+}

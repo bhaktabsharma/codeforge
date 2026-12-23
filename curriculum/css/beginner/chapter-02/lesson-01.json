@@ -1,0 +1,64 @@
+{
+  "id": "css.beginner.c02.l01",
+  "title": "Margin, border and padding",
+  "description": "Control the space in and around a box.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Control the space in and around a box."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "From the inside out a box has content, **padding**, **border** and **margin**."
+    },
+    {
+      "type": "code",
+      "text": ".tag { padding: 4px; border: 1px solid gray; margin: 8px; }"
+    }
+  ],
+  "steps": [
+    "Give `.box` 16px padding, a 2px solid black border and a 24px margin."
+  ],
+  "starter": ".box {\n}\n",
+  "solution": ".box {\n  padding: 16px;\n  border: 2px solid black;\n  margin: 24px;\n}\n",
+  "mistakes": [
+    "Leaving out the border style, so no border appears."
+  ],
+  "hints": [
+    "Three declarations are enough.",
+    "`border` takes width, style and colour.",
+    "`padding: 10px;` applies to all four sides."
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Padding 16px",
+      "selector": ".box",
+      "property": "padding-top",
+      "equals": "16px"
+    },
+    {
+      "type": "style",
+      "label": "Border is 2px",
+      "selector": ".box",
+      "property": "border-top-width",
+      "equals": "2px"
+    },
+    {
+      "type": "style",
+      "label": "Border is solid",
+      "selector": ".box",
+      "property": "border-top-style",
+      "equals": "solid"
+    },
+    {
+      "type": "style",
+      "label": "Margin 24px",
+      "selector": ".box",
+      "property": "margin-left",
+      "equals": "24px"
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<div class=\"box\">Box</div>\n</body>\n</html>"
+}

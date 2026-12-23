@@ -1,0 +1,55 @@
+{
+  "id": "html.beginner.c02.l03",
+  "title": "Lists",
+  "description": "Group related items.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Group related items."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`<ul>` is a list where order does not matter and `<ol>` is numbered. Each item is an `<li>`."
+    },
+    {
+      "type": "code",
+      "text": "<ul>\n  <li>Salt</li>\n  <li>Rice</li>\n</ul>"
+    }
+  ],
+  "steps": [
+    "Make a bulleted list of at least three tools.",
+    "Make a numbered list of at least two steps."
+  ],
+  "starter": "<h2>Tools</h2>\n\n<h2>Steps</h2>\n",
+  "solution": "<h2>Tools</h2>\n<ul>\n  <li>Saw</li>\n  <li>Drill</li>\n  <li>Tape</li>\n</ul>\n<h2>Steps</h2>\n<ol>\n  <li>Measure</li>\n  <li>Cut</li>\n</ol>\n",
+  "mistakes": [
+    "Placing text directly in `<ul>` without `<li>`."
+  ],
+  "hints": [
+    "Which list type shows numbers?",
+    "Items always go inside `<li>`.",
+    "The example shows one list. Use `ol` the same way."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Three bulleted items",
+      "selector": "ul > li",
+      "min": 3
+    },
+    {
+      "type": "dom",
+      "label": "Two numbered items",
+      "selector": "ol > li",
+      "min": 2
+    },
+    {
+      "type": "source",
+      "label": "The lists are closed",
+      "pattern": "</(ul|ol)>",
+      "min": 2,
+      "message": "Close both lists."
+    }
+  ]
+}

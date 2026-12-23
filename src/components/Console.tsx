@@ -19,7 +19,7 @@ export function Console({ busy, run, outcomes, onClear }: {
         <p role="status" className="font-medium">{status}{run && !busy && run.durationMs > 0 && <span className="ml-2 text-muted">{Math.round(run.durationMs)} ms</span>}</p>
         <button type="button" onClick={onClear} disabled={!run && !outcomes} className="rounded px-2 py-0.5 text-muted hover:text-fg disabled:opacity-40">Clear</button>
       </div>
-      <div className="min-h-0 flex-1 space-y-3 overflow-auto p-3 text-sm">
+      <div tabIndex={0} aria-label="Console output" className="min-h-0 flex-1 space-y-3 overflow-auto p-3 text-sm" role="region">
         {!run && !outcomes && <p className="text-muted">Output appears here when you run your code.</p>}
         {run?.message && <p className="text-danger">{run.message}</p>}
         {run && run.stdout && <pre aria-label="Program output" className="whitespace-pre-wrap font-mono">{run.stdout}</pre>}
@@ -37,17 +37,21 @@ export function Console({ busy, run, outcomes, onClear }: {
             </dl>
           </div>
         )}
-        {outcomes && (
-          <ul aria-label="Check results" className="space-y-2">
-            {outcomes.map((o) => (
-              <li key={o.label} className="flex gap-2">
-                {o.passed ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" /> : <CircleX className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden="true" />}
-                <div><p><span className="font-medium">{o.passed ? 'Passed' : 'Not yet'}:</span> {o.label}</p>{o.detail && <pre className="mt-1 whitespace-pre-wrap font-mono text-xs text-muted">{o.detail}</pre>}</div>
-              </li>
-            ))}
-          </ul>
-        )}
+        {outcomes && <CheckList outcomes={outcomes} />}
       </div>
     </section>
+  );
+}
+
+export function CheckList({ outcomes }: { outcomes: CheckOutcome[] }) {
+  return (
+    <ul aria-label="Check results" className="space-y-2">
+      {outcomes.map((o) => (
+        <li key={o.label} className="flex gap-2">
+          {o.passed ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden="true" /> : <CircleX className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden="true" />}
+          <div><p><span className="font-medium">{o.passed ? 'Passed' : 'Not yet'}:</span> {o.label}</p>{o.detail && <pre className="mt-1 whitespace-pre-wrap font-mono text-xs text-muted">{o.detail}</pre>}</div>
+        </li>
+      ))}
+    </ul>
   );
 }

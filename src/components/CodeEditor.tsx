@@ -1,6 +1,10 @@
 import { Component, Suspense, lazy, type ReactNode } from 'react';
 
+export type EditorLanguage = 'python' | 'html' | 'css';
+const NAMES: Record<EditorLanguage, string> = { python: 'Python', html: 'HTML', css: 'CSS' };
+
 export interface EditorProps {
+  language: EditorLanguage;
   value: string;
   theme: 'dark' | 'light';
   errorLine?: number;
@@ -11,11 +15,11 @@ export interface EditorProps {
 
 const Monaco = lazy(() => import('../editor/MonacoEditor'));
 
-function PlainEditor({ value, onChange, onRun, note }: EditorProps & { note: string }) {
+function PlainEditor({ value, onChange, onRun, note, language }: EditorProps & { note: string }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <p className="px-3 py-1 text-xs text-muted">{note}</p>
-      <textarea aria-label="Python code editor" value={value} spellCheck={false} autoCapitalize="off" autoCorrect="off"
+      <textarea aria-label={`${NAMES[language]} code editor`} value={value} spellCheck={false} autoCapitalize="off" autoCorrect="off"
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onRun(); } }}
         className="min-h-0 flex-1 resize-none bg-surface p-3 font-mono text-sm leading-6 outline-none" />

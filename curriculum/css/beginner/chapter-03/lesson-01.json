@@ -1,0 +1,58 @@
+{
+  "id": "css.beginner.c03.l01",
+  "title": "Typography",
+  "description": "Make text comfortable to read.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Make text comfortable to read."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`font-size`, `line-height` and `text-align` shape text. A unitless line height multiplies the font size."
+    },
+    {
+      "type": "code",
+      "text": "h2 { font-size: 24px; }\np { line-height: 1.6; }"
+    }
+  ],
+  "steps": [
+    "Make `h1` 32px and centred.",
+    "Give paragraphs a line height of 1.5."
+  ],
+  "starter": "h1 {\n}\n",
+  "solution": "h1 {\n  font-size: 32px;\n  text-align: center;\n}\np {\n  line-height: 1.5;\n}\n",
+  "mistakes": [
+    "Giving line height in pixels, so it does not scale."
+  ],
+  "hints": [
+    "Two rules, one per element.",
+    "Write `line-height: 1.5` without a unit.",
+    "`text-align: right;`"
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Heading is 32px",
+      "selector": "h1",
+      "property": "font-size",
+      "equals": "32px"
+    },
+    {
+      "type": "style",
+      "label": "Heading is centred",
+      "selector": "h1",
+      "property": "text-align",
+      "equals": "center"
+    },
+    {
+      "type": "style",
+      "label": "Line height is 1.5",
+      "selector": "p",
+      "property": "line-height",
+      "equals": "24px"
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<h1>Journal</h1>\n<p>Reading should be easy.</p>\n</body>\n</html>"
+}

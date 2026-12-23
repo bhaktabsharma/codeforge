@@ -1,4 +1,4 @@
-# Architecture (milestone 02)
+# Architecture (milestone 03)
 
 CODEFORGE is a static single-page app (React, TypeScript, Vite, Tailwind). The same repository produces the public site; GitHub Actions rebuilds and deploys it on every push to `main`, so the repo and https://bhaktabsharma.github.io/codeforge/ cannot describe different products.
 
@@ -41,6 +41,10 @@ Lesson JSON --parseLesson--> workspace --code--> WorkerRuntime --postMessage--> 
 - Tests run the same worker script and Pyodide version in Node threads; `npm run e2e` covers the real browser.
 - **Hidden tests are not secret.** Lesson files are public in a static site; "hidden" only means the UI does not show them.
 
+## HTML and CSS lessons
+
+`src/engine/web.ts`. Structure checks parse the code with `DOMParser`. Style checks render it in a hidden frame with `sandbox="allow-same-origin"` and **no** `allow-scripts`, then read computed styles. The visible preview uses `sandbox=""`. A content security policy in both blocks network loads. Style checks need a real browser, so `npm run e2e` is what verifies CSS lessons.
+
 ## Not built yet
 
-Further curriculum (M3), practice engine (M4), AI assistant (M5), other runtimes (M6), cybersecurity academy (M7), release hardening (M8). Code formatting, multi-file lessons and concept visualizations are also outstanding.
+Intermediate and advanced curriculum, practice engine (M4), AI assistant (M5), other runtimes (M6), cybersecurity academy (M7), release hardening (M8). Code formatting, multi-file lessons and concept visualizations are also outstanding.

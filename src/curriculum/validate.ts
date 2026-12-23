@@ -12,6 +12,8 @@ function checkProblem(c: unknown): string | null {
   if (c.type === 'stdout') return typeof c.equals === 'string' ? null : 'stdout needs "equals"';
   if (c.type === 'io') return typeof c.equals === 'string' && Array.isArray(c.stdin) ? null : 'io needs "stdin" and "equals"';
   if (c.type === 'call') return typeof c.fn === 'string' && /^[A-Za-z_]\w*$/.test(c.fn) && Array.isArray(c.args) && 'expect' in c ? null : 'call needs "fn", "args" and "expect"';
+  if (c.type === 'dom') return isText(c.selector) ? null : 'dom needs "selector"';
+  if (c.type === 'style') return isText(c.selector) && isText(c.property) && isText(c.equals) ? null : 'style needs "selector", "property" and "equals"';
   if (c.type === 'source') {
     if (!isText(c.pattern) || !isText(c.message)) return 'source needs "pattern" and "message"';
     try { new RegExp(c.pattern); } catch { return 'source has an invalid pattern'; }
@@ -36,6 +38,7 @@ export function parseLesson(raw: unknown): Lesson {
   need(isTextList(raw.hints, 3) && (raw.hints as unknown[]).length === 3, 'hints must have exactly three levels');
   need(Array.isArray(raw.concepts) && raw.concepts.length > 0 && raw.concepts.every((b) =>
     isObj(b) && (b.type === 'list' ? isTextList(b.items) : ['p', 'note', 'code', 'output'].includes(String(b.type)) && isText(b.text))), 'concepts must be a non-empty list of valid blocks');
+  if (String(raw.id).startsWith('css.')) need(typeof raw.html === 'string' && raw.html.includes('</head>'), 'CSS lessons need an "html" page with a </head>');
   if (!Array.isArray(raw.checks) || raw.checks.length === 0) problems.push('checks: a lesson needs at least one check');
   else raw.checks.forEach((c, i) => { const p = checkProblem(c); if (p) problems.push(`checks[${i}] ${p}`); });
 

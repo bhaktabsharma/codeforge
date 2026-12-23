@@ -1,0 +1,51 @@
+{
+  "id": "html.beginner.c03.l01",
+  "title": "Images",
+  "description": "Show a picture and describe it.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Show a picture and describe it."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`<img>` has no closing tag. `src` is the file and `alt` describes the picture for people who cannot see it. A file named `sample.svg` is available here."
+    },
+    {
+      "type": "code",
+      "text": "<img src=\"sample.svg\" alt=\"A white circle\" width=\"60\">"
+    }
+  ],
+  "steps": [
+    "Add the image `sample.svg`.",
+    "Describe it in `alt` and set its width to 120."
+  ],
+  "starter": "<h2>Logo</h2>\n",
+  "solution": "<h2>Logo</h2>\n<img src=\"sample.svg\" alt=\"A white circle on a teal card\" width=\"120\">\n",
+  "mistakes": [
+    "Leaving `alt` empty for a picture that carries meaning."
+  ],
+  "hints": [
+    "Three attributes are needed.",
+    "They are `src`, `alt` and `width`.",
+    "`<img src=\"cat.png\" alt=\"A sleeping cat\">`"
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Shows sample.svg",
+      "selector": "img[src=\"sample.svg\"]"
+    },
+    {
+      "type": "dom",
+      "label": "Has a description",
+      "selector": "img[alt]:not([alt=\"\"])"
+    },
+    {
+      "type": "dom",
+      "label": "Width is 120",
+      "selector": "img[width=\"120\"]"
+    }
+  ]
+}

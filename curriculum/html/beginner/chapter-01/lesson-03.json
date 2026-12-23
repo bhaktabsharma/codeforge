@@ -1,0 +1,59 @@
+{
+  "id": "html.beginner.c01.l03",
+  "title": "Your first page",
+  "description": "Build a complete HTML document.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Build a complete HTML document."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A full page starts with `<!DOCTYPE html>`. `<head>` holds information about the page, such as its title. `<body>` holds what you see."
+    },
+    {
+      "type": "code",
+      "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Demo</title></head>\n<body><h1>Hi</h1></body>\n</html>"
+    }
+  ],
+  "steps": [
+    "Add the doctype, `<html lang=\"en\">`, a head and a body.",
+    "Set the title to `My first page` and keep the heading in the body."
+  ],
+  "starter": "<h1>About me</h1>\n",
+  "solution": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>My first page</title>\n</head>\n<body>\n  <h1>About me</h1>\n</body>\n</html>\n",
+  "mistakes": [
+    "Putting visible content inside `<head>`."
+  ],
+  "hints": [
+    "There are two main sections inside `<html>`.",
+    "The `<title>` goes in the head.",
+    "Follow the order of the example and change the text."
+  ],
+  "checks": [
+    {
+      "type": "source",
+      "label": "Starts with the doctype",
+      "pattern": "<!(DOCTYPE|doctype) html>",
+      "min": 1,
+      "message": "Add <!DOCTYPE html> on the first line."
+    },
+    {
+      "type": "dom",
+      "label": "Declares the language",
+      "selector": "html[lang]"
+    },
+    {
+      "type": "dom",
+      "label": "Has the title",
+      "selector": "head title",
+      "text": "My first page"
+    },
+    {
+      "type": "dom",
+      "label": "Heading is in the body",
+      "selector": "body h1"
+    }
+  ]
+}

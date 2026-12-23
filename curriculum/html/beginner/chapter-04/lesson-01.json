@@ -1,0 +1,51 @@
+{
+  "id": "html.beginner.c04.l01",
+  "title": "Inputs and labels",
+  "description": "Collect information with labelled fields.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Collect information with labelled fields."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`<input>` is a field. A `<label for=\"x\">` names the field with `id=\"x\"`, so clicking the label focuses it and screen readers announce it."
+    },
+    {
+      "type": "code",
+      "text": "<label for=\"age\">Age</label>\n<input type=\"number\" id=\"age\" name=\"age\">"
+    }
+  ],
+  "steps": [
+    "Add a labelled text field with id `name`.",
+    "Add a labelled email field with id and name `email`."
+  ],
+  "starter": "<form>\n</form>\n",
+  "solution": "<form>\n  <label for=\"name\">Name</label>\n  <input type=\"text\" id=\"name\" name=\"name\">\n  <label for=\"email\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\">\n</form>\n",
+  "mistakes": [
+    "Using a placeholder instead of a label."
+  ],
+  "hints": [
+    "`for` and `id` must match.",
+    "The email field has `type=\"email\"`.",
+    "Repeat the example pair twice."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Name field and label",
+      "selector": "label[for=\"name\"] ~ input#name[name]"
+    },
+    {
+      "type": "dom",
+      "label": "Email field",
+      "selector": "input[type=\"email\"]#email[name=\"email\"]"
+    },
+    {
+      "type": "dom",
+      "label": "Email label",
+      "selector": "label[for=\"email\"]"
+    }
+  ]
+}

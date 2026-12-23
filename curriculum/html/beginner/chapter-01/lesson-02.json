@@ -1,0 +1,46 @@
+{
+  "id": "html.beginner.c01.l02",
+  "title": "Elements, attributes and structure",
+  "description": "Add extra information to elements with attributes.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Add extra information to elements with attributes."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "An **attribute** goes inside the opening tag as `name=\"value\"`. An `id` names one element; a `class` can be shared."
+    },
+    {
+      "type": "code",
+      "text": "<p id=\"first\" class=\"big\">Hi</p>"
+    }
+  ],
+  "steps": [
+    "Give the paragraph the id `intro`.",
+    "Add a second paragraph with the class `note`."
+  ],
+  "starter": "<p>Welcome</p>\n",
+  "solution": "<p id=\"intro\">Welcome</p>\n<p class=\"note\">Read this first.</p>\n",
+  "mistakes": [
+    "Putting the attribute in the closing tag."
+  ],
+  "hints": [
+    "Attributes live in the opening tag.",
+    "Write `id=\"intro\"` after the `p`.",
+    "`<div id=\"top\" class=\"box\">` has two attributes."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Paragraph with id intro",
+      "selector": "p#intro"
+    },
+    {
+      "type": "dom",
+      "label": "Paragraph with class note",
+      "selector": "p.note"
+    }
+  ]
+}

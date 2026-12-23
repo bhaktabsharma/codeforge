@@ -1,0 +1,58 @@
+{
+  "id": "css.beginner.c02.l02",
+  "title": "Sizing",
+  "description": "Set widths that stay predictable.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Set widths that stay predictable."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "With `box-sizing: border-box`, `width` includes padding and border. `max-width: 100%` stops a box spilling out of a narrow screen."
+    },
+    {
+      "type": "code",
+      "text": ".panel { box-sizing: border-box; width: 300px; }"
+    }
+  ],
+  "steps": [
+    "Make `.box` 200px wide including its padding.",
+    "Never let it exceed its container."
+  ],
+  "starter": ".box {\n  padding: 20px;\n}\n",
+  "solution": ".box {\n  padding: 20px;\n  box-sizing: border-box;\n  width: 200px;\n  max-width: 100%;\n}\n",
+  "mistakes": [
+    "Adding padding to a fixed width without `border-box`."
+  ],
+  "hints": [
+    "One property changes what width measures.",
+    "Set `box-sizing`, `width` and `max-width`.",
+    "`box-sizing: border-box;`"
+  ],
+  "checks": [
+    {
+      "type": "style",
+      "label": "Width includes padding",
+      "selector": ".box",
+      "property": "box-sizing",
+      "equals": "border-box"
+    },
+    {
+      "type": "style",
+      "label": "200px wide",
+      "selector": ".box",
+      "property": "width",
+      "equals": "200px"
+    },
+    {
+      "type": "style",
+      "label": "Limited to the container",
+      "selector": ".box",
+      "property": "max-width",
+      "equals": "100%"
+    }
+  ],
+  "html": "<html>\n<head></head>\n<body>\n<div class=\"box\">Sized box</div>\n</body>\n</html>"
+}

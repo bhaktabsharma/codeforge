@@ -12,6 +12,8 @@ import { isUnlocked, publishedOrder } from '../curriculum/progression';
 import type { Lesson as LessonData } from '../curriculum/types';
 import { getEntry } from '../data/catalogue';
 import { evaluate, type CheckOutcome } from '../engine/evaluate';
+import { buildDocument, evaluateWeb } from '../engine/web';
+import { Preview } from '../components/Preview';
 import { RuntimeContext } from '../runtime/context';
 import type { RunResult } from '../runtime/types';
 import { loadDraft, saveDraft } from '../lib/drafts';
@@ -36,6 +38,8 @@ function Lesson({ id }: { id: string }) {
   const { theme } = usePrefs();
   const toast = useToast();
   const getRuntime = useContext(RuntimeContext);
+  const language = entry?.language.id === 'html' || entry?.language.id === 'css' ? entry.language.id : 'python';
+  const web = language !== 'python';
 
   const [lesson, setLesson] = useState<LessonData | null>(null);
   const [loadError, setLoadError] = useState('');
@@ -51,7 +55,7 @@ function Lesson({ id }: { id: string }) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [tab, setTab] = useState<'lesson' | 'code'>('lesson');
   const [sideWidth, setSideWidth] = useState(420);
-  const [consoleHeight, setConsoleHeight] = useState(240);
+  const [consoleHeight, setConsoleHeight] = useState(web ? 380 : 240);
   const attempts = useRef(0);
   const unsaved = useRef<string | null>(null);
   const alive = useRef(true);
@@ -75,15 +79,15 @@ function Lesson({ id }: { id: string }) {
         if (alive.current) setLoadError((err as Error).message);
       }
     })();
-    const runtime = getRuntime();
+    const runtime = web ? null : getRuntime();
     // Start loading Python while the learner reads. Failures are reported on the first run.
-    runtime.initialize().catch(() => {});
+    runtime?.initialize().catch(() => {});
     return () => {
       alive.current = false;
-      runtime.cancel();
+      runtime?.cancel();
       if (unsaved.current !== null) void saveDraft(id, unsaved.current).catch(() => {});
     };
-  }, [id, getRuntime]);
+  }, [id, getRuntime, web]);
 
   useEffect(() => {
     if (unsaved.current === null) return;
@@ -115,11 +119,11 @@ function Lesson({ id }: { id: string }) {
     updateCode(value);
     if (run?.error) setRun({ ...run, error: { ...run.error, line: undefined } });
   };
-  const start = () => { setBusy(getRuntime().state === 'ready' ? 'running' : 'loading'); setTab('code'); setRun(null); setOutcomes(null); };
+  const start = () => { setBusy(web || getRuntime().state === 'ready' ? 'running' : 'loading'); setTab('code'); setRun(null); setOutcomes(null); };
   const done = () => { if (alive.current) setBusy(null); };
 
   const onRun = async () => {
-    if (busy) return;
+    if (busy || web) return;
     start();
     try {
       const result = await getRuntime().run({ code: codeRef.current, stdin: stdin ? stdin.split('\n') : [] });
@@ -132,9 +136,9 @@ function Lesson({ id }: { id: string }) {
     start();
     attempts.current += 1;
     try {
-      const result = await evaluate(getRuntime(), lesson, codeRef.current);
+      const result = web ? await evaluateWeb(lesson, codeRef.current) : await evaluate(getRuntime(), lesson, codeRef.current);
       if (!alive.current) return;
-      setRun(result.run);
+      if (result.run) setRun(result.run);
       setOutcomes(result.outcomes);
       if (!result.passed) return;
       setPassed(true);
@@ -145,6 +149,8 @@ function Lesson({ id }: { id: string }) {
       } catch {
         toast('You passed, but progress could not be saved in this browser.', 'error');
       }
+    } catch (err) {
+      toast((err as Error).message, 'error');
     } finally { done(); }
   };
 
@@ -160,18 +166,24 @@ function Lesson({ id }: { id: string }) {
       <div className="flex min-h-0 flex-1">
         <div className={`${tab === 'code' ? 'flex' : 'hidden'} min-w-0 flex-1 flex-col md:flex`}>
           <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
-            <span className="mr-auto hidden font-mono text-xs text-muted sm:inline">main.py</span>
+            <span className="mr-auto hidden font-mono text-xs text-muted sm:inline">{{ python: 'main.py', html: 'index.html', css: 'styles.css' }[language]}</span>
             <button type="button" className={button} onClick={() => setConfirmReset(true)} disabled={busy !== null}><RotateCcw className="size-4" aria-hidden="true" />Reset</button>
-            {busy ? <button type="button" className={button} onClick={() => getRuntime().terminate()}><Square className="size-4" aria-hidden="true" />Stop</button>
+            {web ? null : busy ? <button type="button" className={button} onClick={() => getRuntime().terminate()}><Square className="size-4" aria-hidden="true" />Stop</button>
               : <button type="button" className={button} onClick={onRun} title="Ctrl+Enter"><Play className="size-4" aria-hidden="true" />Run</button>}
             <button type="button" onClick={onCheck} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-onaccent disabled:opacity-50">
               <CircleCheck className="size-4" aria-hidden="true" />Check answer
             </button>
           </div>
           <div className="min-h-0 flex-1">
-            <CodeEditor value={code} theme={theme} onChange={edit} onRun={onRun} errorLine={run?.error?.line} errorMessage={run?.error?.message} />
+            <CodeEditor language={language} value={code} theme={theme} onChange={edit} onRun={onRun} errorLine={run?.error?.line} errorMessage={run?.error?.message} />
           </div>
-          {code.includes('input(') && (
+          {lesson.html && (
+            <details className="border-t border-line px-3 py-1.5 text-xs">
+              <summary className="cursor-pointer text-muted">index.html (read only): the page your styles apply to</summary>
+              <pre tabIndex={0} aria-label="Page HTML" className="mt-1 max-h-32 overflow-auto font-mono">{lesson.html}</pre>
+            </details>
+          )}
+          {!web && code.includes('input(') && (
             <label className="block border-t border-line px-3 py-2 text-xs text-muted">Program input, one line per input() call
               <textarea value={stdin} onChange={(e) => setStdin(e.target.value)} rows={2} className="mt-1 block w-full rounded border border-line bg-surface p-2 font-mono text-fg" />
             </label>
@@ -183,9 +195,10 @@ function Lesson({ id }: { id: string }) {
                 : <Link to={`/languages/${entry!.language.id}`} className="underline">That is every published lesson so far. Back to the path</Link>}
             </p>
           )}
-          <Splitter axis="y" label="Resize console" value={consoleHeight} min={120} max={520} onChange={setConsoleHeight} />
+          <Splitter axis="y" label={web ? 'Resize preview' : 'Resize console'} value={consoleHeight} min={120} max={520} onChange={setConsoleHeight} />
           <div style={{ height: consoleHeight }} className="max-h-[55%] shrink-0">
-            <Console busy={busy} run={run} outcomes={outcomes} onClear={() => { setRun(null); setOutcomes(null); }} />
+            {web ? <Preview html={buildDocument(code, lesson)} outcomes={outcomes} />
+              : <Console busy={busy} run={run} outcomes={outcomes} onClear={() => { setRun(null); setOutcomes(null); }} />}
           </div>
         </div>
         <Splitter axis="x" label="Resize lesson panel" value={sideWidth} min={300} max={720} onChange={setSideWidth} className="hidden md:block" />

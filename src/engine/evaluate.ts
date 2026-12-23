@@ -7,8 +7,10 @@ export interface Evaluation { passed: boolean; run: RunResult; outcomes: CheckOu
 export const normalizeOutput = (s: string) => s.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n+$/, '');
 const diff = (expected: string, got: string) => `Expected:\n${normalizeOutput(expected)}\n\nYour output:\n${normalizeOutput(got) || '(nothing)'}`;
 
-function sourceCheck(check: Extract<Check, { type: 'source' }>, code: string): boolean {
-  const withoutComments = code.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n');
+const COMMENTS = { python: /^\s*#.*$/gm, html: /<!--[\s\S]*?-->/g, css: /\/\*[\s\S]*?\*\//g };
+
+export function sourceCheck(check: Extract<Check, { type: 'source' }>, code: string, kind: keyof typeof COMMENTS = 'python'): boolean {
+  const withoutComments = code.replace(COMMENTS[kind], '');
   return (withoutComments.match(new RegExp(check.pattern, 'gm')) ?? []).length >= (check.min ?? 1);
 }
 
@@ -29,7 +31,7 @@ export async function evaluate(runtime: RuntimeAdapter, lesson: Pick<Lesson, 'ch
     else if (check.type === 'call') {
       const r = run.callResults?.find((c) => c.index === index);
       add(r?.passed === true, r?.error ?? `${check.fn}(${check.args.map((a) => JSON.stringify(a)).join(', ')}) should return ${JSON.stringify(check.expect)}, not ${JSON.stringify(r?.actual)}.`);
-    } else {
+    } else if (check.type === 'io') {
       const io = await runtime.run({ code, stdin: check.stdin });
       add(io.status === 'ok' && normalizeOutput(io.stdout) === normalizeOutput(check.equals), `With input ${JSON.stringify(check.stdin)}.\n${diff(check.equals, io.stdout)}`);
     }

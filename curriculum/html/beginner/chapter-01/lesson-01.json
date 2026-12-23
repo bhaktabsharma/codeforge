@@ -1,0 +1,49 @@
+{
+  "id": "html.beginner.c01.l01",
+  "title": "What HTML is",
+  "description": "Mark up text so the browser knows what it is.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Mark up text so the browser knows what it is."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "**HTML** describes the structure of a page. An **element** is an opening tag, some content and a closing tag. `<p>` marks a paragraph."
+    },
+    {
+      "type": "code",
+      "text": "<p>This is a paragraph.</p>"
+    }
+  ],
+  "steps": [
+    "Turn the text into a paragraph element.",
+    "Watch the preview, then press **Check answer**."
+  ],
+  "starter": "Hello, web!\n",
+  "solution": "<p>Hello, web!</p>\n",
+  "mistakes": [
+    "Leaving out the `/` in the closing tag."
+  ],
+  "hints": [
+    "A paragraph has its own pair of tags.",
+    "Put `<p>` before the text and a closing tag after it.",
+    "`<em>Hi</em>` wraps text in the same way."
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "A paragraph says Hello, web!",
+      "selector": "p",
+      "text": "Hello, web!"
+    },
+    {
+      "type": "source",
+      "label": "The paragraph is closed",
+      "pattern": "</p>",
+      "min": 1,
+      "message": "Add the closing </p> tag."
+    }
+  ]
+}

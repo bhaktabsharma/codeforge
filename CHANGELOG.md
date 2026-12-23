@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (unreleased): Milestone 03, HTML and CSS
+
+- Twelve HTML and nine CSS beginner lessons, with a live preview.
+- Checks on page structure and computed styles. Learner pages run no scripts and load nothing from the network.
+- Editor support for HTML and CSS.
+
 ## 0.2.2 (unreleased): Python beginner level
 
 - Thirteen lessons: loops, functions, collections, files and errors (chapters 4 to 7). The beginner level now has all 23 lessons.

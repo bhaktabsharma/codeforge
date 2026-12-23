@@ -1,0 +1,52 @@
+{
+  "id": "html.beginner.c04.l02",
+  "title": "Buttons and submission",
+  "description": "Describe where a form sends its data.",
+  "minutes": 10,
+  "xp": 10,
+  "objectives": [
+    "Describe where a form sends its data."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A form's `action` is the address that receives it and `method` is how it is sent. A `type=\"submit\"` button sends it. Submission is switched off in this preview."
+    },
+    {
+      "type": "code",
+      "text": "<form action=\"/search\" method=\"get\">\n  <input name=\"q\">\n  <button type=\"submit\">Go</button>\n</form>"
+    }
+  ],
+  "steps": [
+    "Send the form to `/subscribe` with the `post` method.",
+    "Add a submit button that says `Subscribe`."
+  ],
+  "starter": "<form>\n  <input name=\"email\" type=\"email\">\n</form>\n",
+  "solution": "<form action=\"/subscribe\" method=\"post\">\n  <input name=\"email\" type=\"email\">\n  <button type=\"submit\">Subscribe</button>\n</form>\n",
+  "mistakes": [
+    "Leaving out `name`, so the field is not sent."
+  ],
+  "hints": [
+    "Both settings are attributes of `form`.",
+    "The button goes inside the form.",
+    "`<button type=\"submit\">Send</button>`"
+  ],
+  "checks": [
+    {
+      "type": "dom",
+      "label": "Sends to /subscribe by post",
+      "selector": "form[action=\"/subscribe\"][method=\"post\"]"
+    },
+    {
+      "type": "dom",
+      "label": "Submit button",
+      "selector": "form button[type=\"submit\"]",
+      "text": "Subscribe"
+    },
+    {
+      "type": "dom",
+      "label": "Field has a name",
+      "selector": "form input[name]"
+    }
+  ]
+}

@@ -27,7 +27,7 @@ export default function Dashboard() {
       </header>
 
       <p className="rounded-lg border border-dashed border-line px-4 py-3 text-sm text-muted">
-        {python.length} Python lessons are open so far. {counts.planned} of {CATALOGUE.length} learning paths are still planned.
+        The Python, HTML and CSS beginner levels are open. {counts.planned} of {CATALOGUE.length} learning paths are still planned.
         {' '}<Link to="/languages" className="underline hover:text-fg">Browse the outlines</Link>.
       </p>
 
@@ -56,7 +56,7 @@ export default function Dashboard() {
         <section aria-labelledby="path-h">
           <h2 id="path-h" className="text-lg font-semibold">Active learning path</h2>
           <p className="mt-3 text-sm text-muted">
-            {!next ? 'You have completed every published Python lesson. More levels are planned.' : completed.size ? `Next in Python: ${next.title}` : 'Start with Python. HTML and CSS follow in milestone 3.'}
+            {!next ? 'You have completed every published Python lesson. More levels are planned.' : completed.size ? `Next in Python: ${next.title}` : 'Start with Python here, or open the HTML and CSS paths from Explore languages.'}
           </p>
           <Link to={next ? `/learn/${next.id}` : '/languages/python'} className="mt-3 inline-block rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium hover:bg-surface2">
             {!next ? 'View the Python path' : completed.size ? 'Continue learning' : 'Start the first lesson'}
