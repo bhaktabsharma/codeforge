@@ -1,0 +1,75 @@
+{
+  "id": "python.beginner.c07.l03",
+  "title": "Debugging a small program",
+  "description": "Find and fix several bugs in one function.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Find and fix several bugs in one function."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "Debug in small steps: find an input that fails, work out what you expected, print values along the way, then change **one** thing and test again."
+    },
+    {
+      "type": "code",
+      "text": "total = 0\nfor n in [1, 2]:\n    total = total + n\n    print(\"so far\", total)"
+    },
+    {
+      "type": "output",
+      "text": "so far 1\nso far 3"
+    }
+  ],
+  "steps": [
+    "`average(numbers)` should return the mean, or `0` for an empty list.",
+    "It has more than one bug. Fix them all."
+  ],
+  "starter": "def average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total = total + numbers[i]\n    return total // len(numbers)\n\nprint(average([10, 20, 30]))\n",
+  "solution": "def average(numbers):\n    if not numbers:\n        return 0\n    total = 0\n    for number in numbers:\n        total = total + number\n    return total / len(numbers)\n\nprint(average([10, 20, 30]))\n",
+  "expected": "20.0",
+  "mistakes": [
+    "Fixing the printed example only and not testing other lists."
+  ],
+  "hints": [
+    "Check which items the loop actually visits.",
+    "One bug skips an item, one rounds down, and one crashes on `[]`.",
+    "Positions start at 0, and `/` keeps the fraction."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "Mean of three",
+      "fn": "average",
+      "args": [
+        [
+          10,
+          20,
+          30
+        ]
+      ],
+      "expect": 20
+    },
+    {
+      "type": "call",
+      "label": "Keeps fractions",
+      "fn": "average",
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expect": 1.5
+    },
+    {
+      "type": "call",
+      "label": "Empty list",
+      "fn": "average",
+      "args": [
+        []
+      ],
+      "expect": 0
+    }
+  ]
+}

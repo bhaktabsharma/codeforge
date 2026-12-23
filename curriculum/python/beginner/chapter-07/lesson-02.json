@@ -1,0 +1,97 @@
+{
+  "id": "python.beginner.c07.l02",
+  "title": "Handling errors",
+  "description": "Recover from expected problems with try and except.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Recover from expected problems with try and except."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "Code in `try` runs until something fails. A matching `except` block then runs instead of the program stopping. Name the error you expect."
+    },
+    {
+      "type": "code",
+      "text": "try:\n    int(\"x\")\nexcept ValueError:\n    print(\"Not a number\")"
+    },
+    {
+      "type": "output",
+      "text": "Not a number"
+    }
+  ],
+  "steps": [
+    "Make `safe_divide(a, b)` return `a / b`, or `None` when `b` is zero.",
+    "Make `to_number(text)` return the whole number, or `0` when the text is not a number."
+  ],
+  "starter": "def safe_divide(a, b):\n    return a / b\n\ndef to_number(text):\n    return int(text)\n\nprint(safe_divide(10, 2))\nprint(to_number(\"12\"))\n",
+  "solution": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\ndef to_number(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\nprint(safe_divide(10, 2))\nprint(to_number(\"12\"))\n",
+  "expected": "5.0\n12",
+  "mistakes": [
+    "A bare `except:` that hides unrelated mistakes."
+  ],
+  "hints": [
+    "Which error does each failing operation raise?",
+    "Catch `ZeroDivisionError` in one and `ValueError` in the other.",
+    "Return the fallback value inside the `except` block."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "10 / 2",
+      "fn": "safe_divide",
+      "args": [
+        10,
+        2
+      ],
+      "expect": 5
+    },
+    {
+      "type": "call",
+      "label": "Divide by zero",
+      "fn": "safe_divide",
+      "args": [
+        1,
+        0
+      ],
+      "expect": null
+    },
+    {
+      "type": "call",
+      "label": "Reads 12",
+      "fn": "to_number",
+      "args": [
+        "12"
+      ],
+      "expect": 12
+    },
+    {
+      "type": "call",
+      "label": "Rejects words",
+      "fn": "to_number",
+      "args": [
+        "twelve"
+      ],
+      "expect": 0
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "safe_divide",
+      "args": [
+        0,
+        5
+      ],
+      "expect": 0,
+      "hidden": true
+    },
+    {
+      "type": "source",
+      "label": "Uses try and except",
+      "pattern": "^\\s*except\\s+\\w+",
+      "min": 2,
+      "message": "Catch the specific error."
+    }
+  ]
+}

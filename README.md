@@ -9,7 +9,7 @@ A free, open-source, browser-based platform for learning programming and then cy
 
 ## Status: early development
 
-Milestone 02 (learning engine) is the current build. You can write, run and check Python in the browser. **Ten Python lessons are published** (chapters 1 to 3); everything else in the catalogue is still an outline.
+Milestone 02 (learning engine) is the current build. You can write, run and check Python in the browser. **The Python beginner level is published** (23 lessons in 7 chapters); everything else in the catalogue is still an outline.
 
 All 30 planned languages and technologies are listed on the site with an honest status:
 
@@ -25,7 +25,7 @@ Today: 0 available, 1 in development (Python), 29 planned. Status is computed fr
 | --- | --- | --- |
 | 01 | Foundation: shell, catalogue, roadmap, local progress | Built |
 | 02 | Lesson engine, Monaco editor, Python runtime | Built |
-| 03 | Python, HTML, CSS beginner curricula | Started: 10 Python lessons |
+| 03 | Python, HTML, CSS beginner curricula | Started: Python beginner done; HTML and CSS pending |
 | 04 | Practice engine, projects, achievements | Not started |
 | 05 | Optional AI assistant (bring your own key, local models, hosted) | Not started |
 | 06 | Language expansion | Not started |

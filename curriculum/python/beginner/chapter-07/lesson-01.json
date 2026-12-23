@@ -1,0 +1,83 @@
+{
+  "id": "python.beginner.c07.l01",
+  "title": "Reading and writing files",
+  "description": "Save text to a file and read it back.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Save text to a file and read it back."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`open(name, \"w\")` writes a file and `open(name)` reads it. `with` closes the file for you. Here files live in a temporary space inside the browser, not on your computer."
+    },
+    {
+      "type": "code",
+      "text": "with open(\"n.txt\", \"w\") as f:\n    f.write(\"hi\\n\")\nwith open(\"n.txt\") as f:\n    print(f.read())"
+    },
+    {
+      "type": "output",
+      "text": "hi"
+    }
+  ],
+  "steps": [
+    "Make `save_and_count(items)` write each item on its own line to `items.txt`.",
+    "Then read the file and return how many lines it has."
+  ],
+  "starter": "def save_and_count(items):\n    return 0\n\nprint(save_and_count([\"pen\", \"book\"]))\n",
+  "solution": "def save_and_count(items):\n    with open(\"items.txt\", \"w\") as f:\n        for item in items:\n            f.write(item + \"\\n\")\n    with open(\"items.txt\") as f:\n        return len(f.readlines())\n\nprint(save_and_count([\"pen\", \"book\"]))\n",
+  "expected": "2",
+  "mistakes": [
+    "Forgetting the newline, so everything lands on one line."
+  ],
+  "hints": [
+    "Write first, then open the file again to read.",
+    "Add `\"\\n\"` after each item.",
+    "`f.readlines()` returns a list with one entry per line."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "Two items",
+      "fn": "save_and_count",
+      "args": [
+        [
+          "pen",
+          "book"
+        ]
+      ],
+      "expect": 2
+    },
+    {
+      "type": "call",
+      "label": "No items",
+      "fn": "save_and_count",
+      "args": [
+        []
+      ],
+      "expect": 0
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "save_and_count",
+      "args": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "expect": 3,
+      "hidden": true
+    },
+    {
+      "type": "source",
+      "label": "Writes and reads a file",
+      "pattern": "open\\(",
+      "min": 2,
+      "message": "Use open() to write and again to read."
+    }
+  ]
+}

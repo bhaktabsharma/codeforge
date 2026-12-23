@@ -1,0 +1,61 @@
+{
+  "id": "python.beginner.c05.l01",
+  "title": "Defining and calling functions",
+  "description": "Name a block of code and reuse it.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Name a block of code and reuse it."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`def` creates a function. The indented body runs only when you **call** the function by writing its name followed by brackets."
+    },
+    {
+      "type": "code",
+      "text": "def line():\n    print(\"-----\")\n\nline()"
+    },
+    {
+      "type": "output",
+      "text": "-----"
+    }
+  ],
+  "steps": [
+    "Define `greet()` that prints `Welcome!`",
+    "Call it twice."
+  ],
+  "starter": "print(\"Welcome!\")\n",
+  "solution": "def greet():\n    print(\"Welcome!\")\n\ngreet()\ngreet()\n",
+  "expected": "Welcome!\nWelcome!",
+  "mistakes": [
+    "Defining a function and never calling it.",
+    "Leaving out the brackets when calling."
+  ],
+  "hints": [
+    "Defining and running are two separate steps.",
+    "Put the print inside `def greet():`, then call below it without indentation.",
+    "`def bye():` followed by `bye()` runs the body once."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Prints Welcome! twice",
+      "equals": "Welcome!\nWelcome!"
+    },
+    {
+      "type": "source",
+      "label": "Defines greet",
+      "pattern": "^def greet\\(\\s*\\)\\s*:",
+      "min": 1,
+      "message": "Define a function named greet."
+    },
+    {
+      "type": "source",
+      "label": "Calls greet twice",
+      "pattern": "^greet\\(\\)",
+      "min": 2,
+      "message": "Call greet() twice."
+    }
+  ]
+}

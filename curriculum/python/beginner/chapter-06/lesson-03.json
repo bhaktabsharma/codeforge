@@ -1,0 +1,75 @@
+{
+  "id": "python.beginner.c06.l03",
+  "title": "Key-value collections",
+  "description": "Look values up by name with dictionaries.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Look values up by name with dictionaries."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A **dictionary** maps keys to values. `d.get(key, 0)` reads a value, or gives 0 when the key is missing."
+    },
+    {
+      "type": "code",
+      "text": "stock = {\"pen\": 2}\nstock[\"pen\"] = stock.get(\"pen\", 0) + 1\nprint(stock)"
+    },
+    {
+      "type": "output",
+      "text": "{'pen': 3}"
+    }
+  ],
+  "steps": [
+    "Make `word_count(sentence)` return how often each word appears. Ignore capital letters."
+  ],
+  "starter": "def word_count(sentence):\n    return {}\n\nprint(word_count(\"to be or not to be\"))\n",
+  "solution": "def word_count(sentence):\n    counts = {}\n    for word in sentence.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\nprint(word_count(\"to be or not to be\"))\n",
+  "expected": "{'to': 2, 'be': 2, 'or': 1, 'not': 1}",
+  "mistakes": [
+    "Reading `counts[word]` before the key exists, which raises KeyError."
+  ],
+  "hints": [
+    "What should happen the first time a word is seen?",
+    "Use `.get(word, 0) + 1`.",
+    "Lower the sentence before splitting it."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "Counts words",
+      "fn": "word_count",
+      "args": [
+        "to be or not to be"
+      ],
+      "expect": {
+        "to": 2,
+        "be": 2,
+        "or": 1,
+        "not": 1
+      }
+    },
+    {
+      "type": "call",
+      "label": "Empty sentence",
+      "fn": "word_count",
+      "args": [
+        ""
+      ],
+      "expect": {}
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "word_count",
+      "args": [
+        "A a"
+      ],
+      "expect": {
+        "a": 2
+      },
+      "hidden": true
+    }
+  ]
+}

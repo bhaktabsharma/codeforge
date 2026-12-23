@@ -1,0 +1,68 @@
+{
+  "id": "python.beginner.c06.l01",
+  "title": "Working with strings",
+  "description": "Split, index and change the case of text.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Split, index and change the case of text."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "Text has positions starting at 0, so `word[0]` is its first letter. `.split()` breaks a sentence into words and `.upper()` makes capitals."
+    },
+    {
+      "type": "code",
+      "text": "word = \"code\"\nprint(word[0].upper())\nprint(\"a b\".split())"
+    },
+    {
+      "type": "output",
+      "text": "C\n['a', 'b']"
+    }
+  ],
+  "steps": [
+    "Make `initials(full_name)` return the first letter of every word, in capitals."
+  ],
+  "starter": "def initials(full_name):\n    return full_name\n\nprint(initials(\"asha rani das\"))\n",
+  "solution": "def initials(full_name):\n    result = \"\"\n    for word in full_name.split():\n        result = result + word[0].upper()\n    return result\n\nprint(initials(\"asha rani das\"))\n",
+  "expected": "ARD",
+  "mistakes": [
+    "Returning inside the loop, which stops after the first word."
+  ],
+  "hints": [
+    "Handle one word at a time.",
+    "Loop over `full_name.split()` and add `word[0].upper()` to a result string.",
+    "Start with `result = \"\"` and return it after the loop."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "Three words",
+      "fn": "initials",
+      "args": [
+        "asha rani das"
+      ],
+      "expect": "ARD"
+    },
+    {
+      "type": "call",
+      "label": "Two words",
+      "fn": "initials",
+      "args": [
+        "grace hopper"
+      ],
+      "expect": "GH"
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "initials",
+      "args": [
+        "linus"
+      ],
+      "expect": "L",
+      "hidden": true
+    }
+  ]
+}

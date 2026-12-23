@@ -1,12 +1,17 @@
 // Browser smoke test of the production build. Run `npm run build` first.
 // Setup once: npx playwright-core install chromium   (or set CHROMIUM_PATH to an existing binary)
+import { readFileSync, readdirSync } from 'node:fs';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
+
+const curriculum = new URL('../curriculum/python/beginner/', import.meta.url);
+const lessons = readdirSync(curriculum).sort().flatMap((chapter) => readdirSync(new URL(`${chapter}/`, curriculum)).sort()
+  .map((file) => JSON.parse(readFileSync(new URL(`${chapter}/${file}`, curriculum), 'utf8'))));
 
 const server = await preview({ preview: { port: 4173, strictPort: true } });
 const BASE = 'http://localhost:4173/codeforge/';
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox', '--no-zygote', '--single-process'] } : {});
-const page = await browser.newPage({ viewport: { width: 1366, height: 800 } });
+const page = await browser.newPage({ viewport: { width: 1366, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] });
 const problems = [];
 page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
 page.on('console', (m) => { if (m.type() === 'error') problems.push(`console error: ${m.text()}`); });
@@ -19,7 +24,12 @@ const type = async (code) => {
   await page.locator('.monaco-editor .view-lines').click();
   await page.keyboard.press('Control+A');
   await page.keyboard.press('Delete');
-  await page.keyboard.insertText(code);
+  // Paste rather than insert: inserted text is treated as typing, so Monaco would auto-indent it again.
+  await page.evaluate((text) => navigator.clipboard.writeText(text), code);
+  await page.keyboard.press('Control+V');
+  // Pasting is asynchronous, so wait for the last line to arrive before going on.
+  const last = code.trimEnd().split('\n').at(-1).trim();
+  await page.waitForFunction((text) => document.querySelector('.view-lines')?.textContent.replaceAll('\u00a0', ' ').includes(text), last);
 };
 const open = async (lesson) => { await page.goto(`${BASE}#/learn/python.beginner.c01.${lesson}`); await editorReady(); };
 const pass = async (code) => {
@@ -44,6 +54,16 @@ try {
     await page.goto(`${BASE}#/dashboard`); await open('l01');
     await type('print("shortcut")'); await page.keyboard.press('Control+Enter');
     await output.filter({ hasText: 'shortcut' }).waitFor({ timeout: 90_000 });
+  });
+  await step(`all ${lessons.length} lessons pass in order`, async () => {
+    for (const lesson of lessons) {
+      await page.goto(`${BASE}#/learn/${lesson.id}`);
+      await page.getByRole('heading', { level: 1, name: lesson.title }).waitFor();
+      await editorReady();
+      await pass(lesson.solution).catch(async (error) => {
+        throw new Error(`${lesson.id}: ${await page.locator('[aria-label=Console]').innerText()}\n${error.message}`);
+      });
+    }
   });
   await step('no sideways scrolling on a phone', async () => {
     await page.setViewportSize({ width: 390, height: 844 });

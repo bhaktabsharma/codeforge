@@ -1,0 +1,73 @@
+{
+  "id": "python.beginner.c04.l03",
+  "title": "Loop control and nested loops",
+  "description": "Put loops inside loops and control when they stop.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Put loops inside loops and control when they stop."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A loop inside a loop runs completely for **each** turn of the outer one. `break` leaves a loop early and `continue` skips to the next turn. `print(x, end=\"\")` stays on the same line."
+    },
+    {
+      "type": "code",
+      "text": "for row in range(2):\n    for col in range(3):\n        print(\"#\", end=\"\")\n    print()"
+    },
+    {
+      "type": "output",
+      "text": "###\n###"
+    }
+  ],
+  "steps": [
+    "The input is a height.",
+    "Draw a triangle: the first row has one `*`, the second two, and so on. Use a loop inside a loop."
+  ],
+  "starter": "height = int(input())\nfor row in range(1, height + 1):\n    print(\"*\")\n",
+  "solution": "height = int(input())\nfor row in range(1, height + 1):\n    for column in range(row):\n        print(\"*\", end=\"\")\n    print()\n",
+  "expected": "*\n**\n***",
+  "mistakes": [
+    "Forgetting the empty `print()` that ends each row."
+  ],
+  "hints": [
+    "How many stars does row number `row` need?",
+    "The inner loop should run `row` times.",
+    "Print each star with `end=\"\"`, then call `print()` once after the inner loop."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Height 3",
+      "equals": "*\n**\n***"
+    },
+    {
+      "type": "io",
+      "label": "Height 1",
+      "stdin": [
+        "1"
+      ],
+      "equals": "*"
+    },
+    {
+      "type": "io",
+      "label": "edge",
+      "stdin": [
+        "5"
+      ],
+      "equals": "*\n**\n***\n****\n*****",
+      "hidden": true
+    },
+    {
+      "type": "source",
+      "label": "Uses a loop inside a loop",
+      "pattern": "^\\s+for\\b",
+      "min": 1,
+      "message": "Add an inner for loop."
+    }
+  ],
+  "stdin": [
+    "3"
+  ]
+}

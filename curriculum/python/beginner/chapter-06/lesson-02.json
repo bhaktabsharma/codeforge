@@ -1,0 +1,81 @@
+{
+  "id": "python.beginner.c06.l02",
+  "title": "Arrays and lists",
+  "description": "Keep many values in order.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Keep many values in order."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A **list** holds values in order, written in square brackets. `.append()` adds to the end and `len()` counts the items."
+    },
+    {
+      "type": "code",
+      "text": "items = [3, 1]\nitems.append(2)\nprint(items, len(items))"
+    },
+    {
+      "type": "output",
+      "text": "[3, 1, 2] 3"
+    }
+  ],
+  "steps": [
+    "Make `passing_marks(marks)` return a new list of the marks that are 40 or more, in the same order."
+  ],
+  "starter": "def passing_marks(marks):\n    return marks\n\nprint(passing_marks([55, 30, 40, 12]))\n",
+  "solution": "def passing_marks(marks):\n    passed = []\n    for mark in marks:\n        if mark >= 40:\n            passed.append(mark)\n    return passed\n\nprint(passing_marks([55, 30, 40, 12]))\n",
+  "expected": "[55, 40]",
+  "mistakes": [
+    "Removing items from a list while looping over it."
+  ],
+  "hints": [
+    "Build a new list rather than editing the old one.",
+    "Start with `passed = []` and append inside an `if`.",
+    "`result.append(x)` adds `x` to `result`."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "Keeps passes",
+      "fn": "passing_marks",
+      "args": [
+        [
+          55,
+          30,
+          40,
+          12
+        ]
+      ],
+      "expect": [
+        55,
+        40
+      ]
+    },
+    {
+      "type": "call",
+      "label": "Empty list",
+      "fn": "passing_marks",
+      "args": [
+        []
+      ],
+      "expect": []
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "passing_marks",
+      "args": [
+        [
+          39,
+          41
+        ]
+      ],
+      "expect": [
+        41
+      ],
+      "hidden": true
+    }
+  ]
+}

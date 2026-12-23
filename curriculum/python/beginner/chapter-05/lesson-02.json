@@ -1,0 +1,103 @@
+{
+  "id": "python.beginner.c05.l02",
+  "title": "Parameters and return values",
+  "description": "Pass values into functions and get results back.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Pass values into functions and get results back."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "**Parameters** receive the values you pass in. `return` hands a result back to the caller. Printing shows a value; returning lets the program **use** it."
+    },
+    {
+      "type": "code",
+      "text": "def double(n):\n    return n * 2\n\nprint(double(4) + 1)"
+    },
+    {
+      "type": "output",
+      "text": "9"
+    }
+  ],
+  "steps": [
+    "Make `area(width, height)` return the area of a rectangle.",
+    "Make `bigger(a, b)` return the larger of two numbers."
+  ],
+  "starter": "def area(width, height):\n    pass\n\ndef bigger(a, b):\n    pass\n\nprint(area(3, 4))\nprint(bigger(2, 9))\n",
+  "solution": "def area(width, height):\n    return width * height\n\ndef bigger(a, b):\n    if a > b:\n        return a\n    return b\n\nprint(area(3, 4))\nprint(bigger(2, 9))\n",
+  "expected": "12\n9",
+  "mistakes": [
+    "Using `print` inside the function instead of `return`."
+  ],
+  "hints": [
+    "The checker looks at what your functions give back.",
+    "Replace each `pass` with a `return` line.",
+    "`def add(a, b): return a + b` hands the sum to the caller."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "area(3, 4) is 12",
+      "fn": "area",
+      "args": [
+        3,
+        4
+      ],
+      "expect": 12
+    },
+    {
+      "type": "call",
+      "label": "area(10, 1) is 10",
+      "fn": "area",
+      "args": [
+        10,
+        1
+      ],
+      "expect": 10
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "area",
+      "args": [
+        0,
+        5
+      ],
+      "expect": 0,
+      "hidden": true
+    },
+    {
+      "type": "call",
+      "label": "bigger(2, 9) is 9",
+      "fn": "bigger",
+      "args": [
+        2,
+        9
+      ],
+      "expect": 9
+    },
+    {
+      "type": "call",
+      "label": "bigger(7, 7) is 7",
+      "fn": "bigger",
+      "args": [
+        7,
+        7
+      ],
+      "expect": 7
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "bigger",
+      "args": [
+        -1,
+        -5
+      ],
+      "expect": -1,
+      "hidden": true
+    }
+  ]
+}

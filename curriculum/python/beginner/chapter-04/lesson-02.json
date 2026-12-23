@@ -1,0 +1,82 @@
+{
+  "id": "python.beginner.c04.l02",
+  "title": "Condition-controlled loops",
+  "description": "Repeat until a condition changes with while.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Repeat until a condition changes with while."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A `while` loop repeats **as long as** its condition is true. Something inside the loop must eventually make it false, or it never ends."
+    },
+    {
+      "type": "code",
+      "text": "fuel = 3\nwhile fuel > 0:\n    print(fuel)\n    fuel = fuel - 1"
+    },
+    {
+      "type": "output",
+      "text": "3\n2\n1"
+    }
+  ],
+  "steps": [
+    "The input is a savings target.",
+    "You save 150 each week. Print how many weeks it takes to reach the target."
+  ],
+  "starter": "target = int(input())\ntotal = 0\nweeks = 0\nprint(weeks)\n",
+  "solution": "target = int(input())\ntotal = 0\nweeks = 0\nwhile total < target:\n    total = total + 150\n    weeks = weeks + 1\nprint(weeks)\n",
+  "expected": "4",
+  "mistakes": [
+    "Forgetting to change `total`, so the loop never ends.",
+    "Using `<=`, which saves one week too many."
+  ],
+  "hints": [
+    "When should saving stop?",
+    "Loop while `total` is still below `target`, updating both counters.",
+    "`while count < 3:` with `count = count + 1` inside runs three times from 0."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "500 takes 4 weeks",
+      "equals": "4"
+    },
+    {
+      "type": "io",
+      "label": "150 takes 1",
+      "stdin": [
+        "150"
+      ],
+      "equals": "1"
+    },
+    {
+      "type": "io",
+      "label": "151 takes 2",
+      "stdin": [
+        "151"
+      ],
+      "equals": "2"
+    },
+    {
+      "type": "io",
+      "label": "edge",
+      "stdin": [
+        "0"
+      ],
+      "equals": "0",
+      "hidden": true
+    },
+    {
+      "type": "source",
+      "label": "Uses a while loop",
+      "pattern": "^\\s*while\\b",
+      "min": 1,
+      "message": "Use a while loop."
+    }
+  ],
+  "stdin": [
+    "500"
+  ]
+}

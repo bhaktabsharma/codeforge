@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes, Providers } from './App';
 import { LANGUAGES } from './data/languages';
 import { NAV } from './data/nav';
+import { recordLessonCompletion, resetProgress } from './lib/progress';
 
 const renderAt = (path: string) =>
   render(<MemoryRouter initialEntries={[path]}><Providers><AppRoutes /></Providers></MemoryRouter>);
@@ -72,6 +73,13 @@ describe('public pages', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Your learning' })).toBeInTheDocument();
     expect(await screen.findAllByText('0')).not.toHaveLength(0);
     expect(screen.getByText(/lessons you complete will be listed here/i)).toBeInTheDocument();
+  });
+
+  it('dashboard counts a chapter once all of its lessons are completed', async () => {
+    for (const n of [1, 2, 3]) await recordLessonCompletion({ lessonId: `python.beginner.c01.l0${n}`, languageId: 'python', chapterId: 'python.beginner.c01', xp: 10 });
+    renderAt('/dashboard');
+    await waitFor(() => expect(screen.getByText('Chapters completed').nextElementSibling).toHaveTextContent('1'));
+    await resetProgress();
   });
 
   it('settings exposes progress export, import and reset', async () => {

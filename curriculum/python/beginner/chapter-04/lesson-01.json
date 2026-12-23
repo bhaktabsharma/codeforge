@@ -1,0 +1,74 @@
+{
+  "id": "python.beginner.c04.l01",
+  "title": "Counting loops",
+  "description": "Repeat work a known number of times with for and range.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Repeat work a known number of times with for and range."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A `for` loop runs its indented block once for each value. `range(1, 4)` gives 1, 2, 3: the end value is **not** included."
+    },
+    {
+      "type": "code",
+      "text": "for i in range(1, 4):\n    print(\"Lap\", i)"
+    },
+    {
+      "type": "output",
+      "text": "Lap 1\nLap 2\nLap 3"
+    }
+  ],
+  "steps": [
+    "The input is a number `n`.",
+    "Print the numbers 1 to `n`, one per line, then `Done`."
+  ],
+  "starter": "n = int(input())\nprint(1)\n",
+  "solution": "n = int(input())\nfor number in range(1, n + 1):\n    print(number)\nprint(\"Done\")\n",
+  "expected": "1\n2\n3\n4\n5\nDone",
+  "mistakes": [
+    "Using `range(n)`, which starts at 0.",
+    "Indenting the `Done` line so it repeats."
+  ],
+  "hints": [
+    "Which two numbers should `range` start and stop at?",
+    "The stop value must be `n + 1`.",
+    "`range(2, 6)` produces 2, 3, 4, 5."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Counts to 5",
+      "equals": "1\n2\n3\n4\n5\nDone"
+    },
+    {
+      "type": "io",
+      "label": "Counts to 2",
+      "stdin": [
+        "2"
+      ],
+      "equals": "1\n2\nDone"
+    },
+    {
+      "type": "io",
+      "label": "edge",
+      "stdin": [
+        "7"
+      ],
+      "equals": "1\n2\n3\n4\n5\n6\n7\nDone",
+      "hidden": true
+    },
+    {
+      "type": "source",
+      "label": "Uses a for loop",
+      "pattern": "^\\s*for\\b",
+      "min": 1,
+      "message": "Repeat with a for loop."
+    }
+  ],
+  "stdin": [
+    "5"
+  ]
+}

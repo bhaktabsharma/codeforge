@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (unreleased): Python beginner level
+
+- Thirteen lessons: loops, functions, collections, files and errors (chapters 4 to 7). The beginner level now has all 23 lessons.
+- Fixed: the dashboard's completed-chapter count stayed at zero.
+- The browser test now solves every published Python lesson.
+
 ## 0.2.1 (unreleased): Python chapters 2 and 3
 
 - Seven lessons: variables, data types, type conversion, input and output, operators, conditionals, combining conditions.

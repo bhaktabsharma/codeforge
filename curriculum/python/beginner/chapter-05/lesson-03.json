@@ -1,0 +1,67 @@
+{
+  "id": "python.beginner.c05.l03",
+  "title": "Scope and lifetime",
+  "description": "Understand which variables a function can see.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Understand which variables a function can see."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A variable assigned inside a function is **local**: it exists only while that call runs. Pass values in and `return` results out instead of relying on variables outside."
+    },
+    {
+      "type": "code",
+      "text": "def make():\n    secret = 1\n    return secret\n\nprint(make())"
+    },
+    {
+      "type": "output",
+      "text": "1"
+    }
+  ],
+  "steps": [
+    "Run the program and read the error.",
+    "Fix `add_points` so the new total reaches the rest of the program."
+  ],
+  "starter": "def add_points(total, points):\n    total = total + points\n\ntotal = 0\ntotal = add_points(total, 5)\ntotal = add_points(total, 10)\nprint(total)\n",
+  "solution": "def add_points(total, points):\n    return total + points\n\ntotal = 0\ntotal = add_points(total, 5)\ntotal = add_points(total, 10)\nprint(total)\n",
+  "expected": "15",
+  "mistakes": [
+    "Expecting a change to a local variable to affect the outer one."
+  ],
+  "hints": [
+    "What does a function give back if it has no `return`?",
+    "The new total is lost when the call ends. Return it.",
+    "A function without `return` gives back `None`."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Prints 15",
+      "equals": "15"
+    },
+    {
+      "type": "call",
+      "label": "add_points(5, 10) is 15",
+      "fn": "add_points",
+      "args": [
+        5,
+        10
+      ],
+      "expect": 15
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "add_points",
+      "args": [
+        0,
+        0
+      ],
+      "expect": 0,
+      "hidden": true
+    }
+  ]
+}

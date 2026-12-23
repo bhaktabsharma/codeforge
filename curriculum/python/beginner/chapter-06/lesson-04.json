@@ -1,0 +1,76 @@
+{
+  "id": "python.beginner.c06.l04",
+  "title": "Iterating over collections",
+  "description": "Walk through a dictionary to find an answer.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Walk through a dictionary to find an answer."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`.items()` gives each key with its value, so a loop can compare them and remember the best one so far."
+    },
+    {
+      "type": "code",
+      "text": "ages = {\"A\": 5}\nfor name, age in ages.items():\n    print(name, age)"
+    },
+    {
+      "type": "output",
+      "text": "A 5"
+    }
+  ],
+  "steps": [
+    "`scores` maps names to scores. Make `top_student(scores)` return the name with the highest score."
+  ],
+  "starter": "def top_student(scores):\n    return \"\"\n\nprint(top_student({\"Asha\": 81, \"Ravi\": 92}))\n",
+  "solution": "def top_student(scores):\n    best = None\n    for name, score in scores.items():\n        if best is None or score > scores[best]:\n            best = name\n    return best\n\nprint(top_student({\"Asha\": 81, \"Ravi\": 92}))\n",
+  "expected": "Ravi",
+  "mistakes": [
+    "Starting the best score at 0, which fails when all scores are negative."
+  ],
+  "hints": [
+    "Remember the best name seen so far.",
+    "Start with `best = None` and replace it when a higher score appears.",
+    "Compare `score` with `scores[best]`."
+  ],
+  "checks": [
+    {
+      "type": "call",
+      "label": "Finds Ravi",
+      "fn": "top_student",
+      "args": [
+        {
+          "Asha": 81,
+          "Ravi": 92
+        }
+      ],
+      "expect": "Ravi"
+    },
+    {
+      "type": "call",
+      "label": "One student",
+      "fn": "top_student",
+      "args": [
+        {
+          "Mina": 50
+        }
+      ],
+      "expect": "Mina"
+    },
+    {
+      "type": "call",
+      "label": "edge",
+      "fn": "top_student",
+      "args": [
+        {
+          "a": -3,
+          "b": -1
+        }
+      ],
+      "expect": "b",
+      "hidden": true
+    }
+  ]
+}
