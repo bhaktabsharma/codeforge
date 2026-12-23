@@ -7,10 +7,9 @@ import { Console } from '../components/Console';
 import { LessonPanel } from '../components/LessonPanel';
 import { Splitter } from '../components/Splitter';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { loadLesson, PUBLISHED_LESSON_IDS } from '../curriculum/loader';
-import { isUnlocked, publishedOrder } from '../curriculum/progression';
+import { isUnlocked } from '../curriculum/progression';
+import { loadTask, taskContext } from '../curriculum/tasks';
 import type { Lesson as LessonData } from '../curriculum/types';
-import { getEntry } from '../data/catalogue';
 import { evaluate, type CheckOutcome } from '../engine/evaluate';
 import { buildDocument, evaluateWeb } from '../engine/web';
 import { Preview } from '../components/Preview';
@@ -31,14 +30,14 @@ export default function LessonRoute() {
 const button = 'inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface2 disabled:opacity-50';
 
 function Lesson({ id }: { id: string }) {
-  const entry = getEntry(id.split('.')[0]);
-  const order = entry ? publishedOrder(entry) : [];
+  const task = taskContext(id);
+  const order = task?.order ?? [];
   const index = order.findIndex((l) => l.id === id);
   const { status, snapshot, refresh } = useProgress();
   const { theme } = usePrefs();
   const toast = useToast();
   const getRuntime = useContext(RuntimeContext);
-  const language = entry?.language.id === 'html' || entry?.language.id === 'css' ? entry.language.id : 'python';
+  const language = task?.language === 'html' || task?.language === 'css' ? task.language : 'python';
   const web = language !== 'python';
 
   const [lesson, setLesson] = useState<LessonData | null>(null);
@@ -62,14 +61,15 @@ function Lesson({ id }: { id: string }) {
 
   const completed = new Set(snapshot.lessons.map((l) => l.lessonId));
   const ref = order[index];
+  const exists = task !== undefined;
   useDocumentTitle(ref?.title ?? 'Lesson not found');
 
   useEffect(() => {
     alive.current = true;
-    if (!PUBLISHED_LESSON_IDS.has(id)) return;
+    if (!exists) return;
     (async () => {
       try {
-        const data = await loadLesson(id);
+        const data = await loadTask(id);
         const draft = await loadDraft(id).catch(() => undefined);
         if (!alive.current) return;
         updateCode(draft ?? data.starter);
@@ -87,7 +87,7 @@ function Lesson({ id }: { id: string }) {
       runtime?.cancel();
       if (unsaved.current !== null) void saveDraft(id, unsaved.current).catch(() => {});
     };
-  }, [id, getRuntime, web]);
+  }, [id, getRuntime, web, exists]);
 
   useEffect(() => {
     if (unsaved.current === null) return;
@@ -102,7 +102,7 @@ function Lesson({ id }: { id: string }) {
   if (index < 0) return <div className="p-8"><NotFound title="Lesson not found" message="This lesson has not been published yet." linkTo="/languages" linkLabel="See all languages" /></div>;
   if (status === 'loading') return <p className="p-8 text-muted">Loading your progress</p>;
   // Without storage, completions cannot be remembered, so locking would trap the learner.
-  if (status === 'ready' && !isUnlocked(order, id, completed)) {
+  if (status === 'ready' && task!.sequential && !isUnlocked(order, id, completed)) {
     return (
       <div className="space-y-3 p-8">
         <h1 className="text-2xl font-semibold">This lesson is locked</h1>
@@ -128,6 +128,7 @@ function Lesson({ id }: { id: string }) {
     try {
       const result = await getRuntime().run({ code: codeRef.current, stdin: stdin ? stdin.split('\n') : [] });
       if (alive.current) setRun(result);
+      if (result.status === 'ok') await recordLessonCompletion({ lessonId: 'event.first-run', languageId: language, chapterId: 'event', xp: 0 }).then((first) => (first ? refresh() : undefined)).catch(() => {});
     } finally { done(); }
   };
 
@@ -143,7 +144,7 @@ function Lesson({ id }: { id: string }) {
       if (!result.passed) return;
       setPassed(true);
       try {
-        const first = await recordLessonCompletion({ lessonId: id, languageId: entry!.language.id, chapterId: ref.chapterId, xp: lesson.xp, attempts: attempts.current });
+        const first = await recordLessonCompletion({ lessonId: id, languageId: task!.language, chapterId: ref.chapterId, xp: lesson.xp, attempts: attempts.current });
         await refresh();
         toast(first ? `Lesson complete. +${lesson.xp} XP` : 'Correct. You had already completed this lesson.', 'success');
       } catch {
@@ -192,7 +193,7 @@ function Lesson({ id }: { id: string }) {
             <p className="flex flex-wrap items-center gap-3 border-t border-ok/40 bg-ok/10 px-3 py-2 text-sm">
               <strong>Lesson passed.</strong>
               {next ? <Link to={`/learn/${next.id}`} className="underline">Next: {next.title}</Link>
-                : <Link to={`/languages/${entry!.language.id}`} className="underline">That is every published lesson so far. Back to the path</Link>}
+                : <Link to={task!.back.to} className="underline">That is the last one here. Back to {task!.back.label}</Link>}
             </p>
           )}
           <Splitter axis="y" label={web ? 'Resize preview' : 'Resize console'} value={consoleHeight} min={120} max={520} onChange={setConsoleHeight} />

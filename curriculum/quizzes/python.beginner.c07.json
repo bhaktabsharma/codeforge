@@ -1,0 +1,40 @@
+{
+ "id": "python.beginner.c07",
+ "language": "python",
+ "title": "Files and errors",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "Which mode overwrites a file?",
+   "options": [
+    "\"w\"",
+    "\"r\"",
+    "\"a\""
+   ],
+   "answer": [
+    0
+   ],
+   "why": "\"a\" appends."
+  },
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "try:\n    int(\"x\")\nexcept ValueError:\n    print(\"bad\")",
+   "answer": "bad",
+   "why": "The except block handles it."
+  },
+  {
+   "type": "choice",
+   "prompt": "Why name the exception?",
+   "options": [
+    "So unrelated bugs are not hidden",
+    "It is faster",
+    "Python requires it"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "A bare except swallows everything."
+  }
+ ]
+}

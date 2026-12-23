@@ -2,7 +2,7 @@ import type { Lesson } from './types';
 
 export class LessonError extends Error {}
 
-const ID = /^[a-z][a-z0-9-]*\.(beginner|intermediate|advanced)\.c\d{2}\.l\d{2}$/;
+const ID = /^[a-z][a-z0-9-]*\.(beginner|intermediate|advanced)\.c\d{2}\.l\d{2}$|^(project|challenge|security)\.[a-z0-9-]+\.\d+$/;
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 const isTextList = (v: unknown, min = 1) => Array.isArray(v) && v.length >= min && v.every(isText);
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);

@@ -1,0 +1,36 @@
+{
+ "id": "python.beginner.c01",
+ "language": "python",
+ "title": "Getting started",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "What does an interpreter do?",
+   "options": [
+    "Runs your code",
+    "Draws the screen",
+    "Stores files"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It reads and performs instructions."
+  },
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "print(\"a\")\nprint(\"b\")",
+   "answer": "a\nb",
+   "why": "Lines run top to bottom."
+  },
+  {
+   "type": "fill",
+   "prompt": "The function that displays text is ___",
+   "answer": [
+    "print",
+    "print()"
+   ],
+   "why": "print() writes to the console."
+  }
+ ]
+}

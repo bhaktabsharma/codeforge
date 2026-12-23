@@ -11,6 +11,10 @@ import ComingSoon from './pages/ComingSoon';
 import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
 import Lesson from './pages/Lesson';
+import Practice from './pages/Practice';
+import Quiz from './pages/Quiz';
+import Projects from './pages/Projects';
+import Achievements from './pages/Achievements';
 import { NAV } from './data/nav';
 import { PrefsProvider, usePrefs } from './lib/prefs';
 import { ProgressProvider } from './lib/progress-context';
@@ -44,6 +48,10 @@ export function AppRoutes() {
         <Route path="languages/:languageId" element={<LanguageDetail />} />
         <Route path="roadmap" element={<Roadmap />} />
         <Route path="learn/:lessonId" element={<Lesson />} />
+        <Route path="practice" element={<Practice />} />
+        <Route path="practice/quiz/:quizId" element={<Quiz />} />
+        <Route path="projects" element={<Projects />} />
+        <Route path="achievements" element={<Achievements />} />
         {NAV.filter((n) => n.milestone).map((n) => <Route key={n.path} path={n.path.slice(1)} element={<ComingSoon path={n.path} />} />)}
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />

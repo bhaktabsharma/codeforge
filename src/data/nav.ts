@@ -17,24 +17,8 @@ export const NAV: NavItem[] = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/languages', label: 'Explore languages', icon: Braces },
   { path: '/roadmap', label: 'Learning roadmap', icon: RouteIcon },
-  {
-    path: '/practice', label: 'Practice arena', icon: Dumbbell, milestone: 4,
-    planned: [
-      'Multiple-choice, fill-in-the-blank and predict-the-output questions',
-      'Find-the-error, debugging and write-from-scratch challenges',
-      'Public and hidden test cases with attempt tracking',
-      'Explanations for every answer, and retakes',
-    ],
-  },
-  {
-    path: '/projects', label: 'Project workshop', icon: Hammer, milestone: 4,
-    planned: [
-      'Guided projects with milestones, starter files and tests',
-      'An independent build mode for each project',
-      'Beginner, intermediate and advanced project tracks',
-      'A final assessment and extension challenges per project',
-    ],
-  },
+  { path: '/practice', label: 'Practice arena', icon: Dumbbell },
+  { path: '/projects', label: 'Project workshop', icon: Hammer },
   {
     path: '/security', label: 'Cybersecurity academy', icon: ShieldCheck, milestone: 7,
     planned: [
@@ -52,13 +36,7 @@ export const NAV: NavItem[] = [
       'Guides for contributing lessons and curricula',
     ],
   },
-  {
-    path: '/achievements', label: 'Achievements', icon: Trophy, milestone: 4,
-    planned: [
-      'Badges for real milestones: first run, first debugging challenge, first chapter, first project',
-      'Streak and path achievements tied to completed work',
-    ],
-  },
+  { path: '/achievements', label: 'Achievements', icon: Trophy },
   { path: '/settings', label: 'Settings', icon: Settings },
 ];
 

@@ -1,0 +1,42 @@
+{
+ "id": "html.beginner.c03",
+ "language": "html",
+ "title": "Media and tables",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "Why write alt text?",
+   "options": [
+    "So people who cannot see the image get its meaning",
+    "To resize it",
+    "To cache it"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Screen readers read it."
+  },
+  {
+   "type": "fill",
+   "prompt": "A table header cell is the ___ element",
+   "answer": [
+    "th",
+    "<th>"
+   ],
+   "why": "td holds data."
+  },
+  {
+   "type": "choice",
+   "prompt": "Which attribute shows player buttons?",
+   "options": [
+    "controls",
+    "autoplay",
+    "src"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Without it there is no interface."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "html.beginner.c04",
+ "language": "html",
+ "title": "Forms",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "What connects a label to a field?",
+   "options": [
+    "for matching the id",
+    "name matching the class",
+    "order only"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "for=\"x\" and id=\"x\"."
+  },
+  {
+   "type": "fill",
+   "prompt": "A field is sent only if it has a ___ attribute",
+   "answer": [
+    "name"
+   ],
+   "why": "The name becomes the key."
+  },
+  {
+   "type": "choice",
+   "prompt": "Radios allow one choice when they share",
+   "options": [
+    "name",
+    "id",
+    "value"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Same name, one group."
+  }
+ ]
+}

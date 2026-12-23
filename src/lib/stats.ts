@@ -1,5 +1,8 @@
 import type { ActivityRecord, ProgressSnapshot } from './progress';
 
+/** Quizzes, project steps, challenges and events are stored beside lessons but are not lessons. */
+export const isLesson = (id: string) => !/^(quiz|project|challenge|event)\./.test(id);
+
 export interface DayBucket { key: string; label: string; xp: number; count: number }
 export interface Stats {
   totalXp: number;
@@ -51,7 +54,7 @@ export function computeStats(
     totalXp += l.xp;
     const b = (byLanguage[l.languageId] ??= { lessons: 0, xp: 0 });
     b.lessons++; b.xp += l.xp;
-    doneByChapter[l.chapterId] = (doneByChapter[l.chapterId] ?? 0) + 1;
+    if (isLesson(l.lessonId)) doneByChapter[l.chapterId] = (doneByChapter[l.chapterId] ?? 0) + 1;
   }
   const completedChapters = Object.entries(chapterLessonCounts)
     .filter(([id, total]) => total > 0 && (doneByChapter[id] ?? 0) >= total).length;
@@ -63,5 +66,5 @@ export function computeStats(
     week.push({ key, label: d.toLocaleDateString('en', { weekday: 'short' }), xp: items.reduce((s, a) => s + a.xp, 0), count: items.length });
   }
   const recent = [...snap.activity].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 5);
-  return { totalXp, completedLessons: snap.lessons.length, completedChapters, streak: currentStreak(days, now), bestStreak: bestStreak(days), week, byLanguage, recent };
+  return { totalXp, completedLessons: snap.lessons.filter((l) => isLesson(l.lessonId)).length, completedChapters, streak: currentStreak(days, now), bestStreak: bestStreak(days), week, byLanguage, recent };
 }

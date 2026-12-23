@@ -1,0 +1,40 @@
+{
+ "id": "html.beginner.c01",
+ "language": "html",
+ "title": "Document basics",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "Where does the page title go?",
+   "options": [
+    "head",
+    "body",
+    "footer"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It is information about the page."
+  },
+  {
+   "type": "fill",
+   "prompt": "An extra setting inside an opening tag is an ___",
+   "answer": [
+    "attribute"
+   ],
+   "why": "name=\"value\"."
+  },
+  {
+   "type": "choice",
+   "prompt": "Which may be shared by many elements?",
+   "options": [
+    "class",
+    "id"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "An id is unique."
+  }
+ ]
+}

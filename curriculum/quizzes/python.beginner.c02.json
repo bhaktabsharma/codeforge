@@ -1,0 +1,45 @@
+{
+ "id": "python.beginner.c02",
+ "language": "python",
+ "title": "Values and variables",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "Which are text values?",
+   "options": [
+    "\"7\"",
+    "7",
+    "\"True\""
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "why": "Quotes make text."
+  },
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "x = 2\nx = x + 3\nprint(x)",
+   "answer": "5",
+   "why": "The name now refers to the new value."
+  },
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "print(\"1\" + \"2\")",
+   "answer": "12",
+   "why": "+ joins text."
+  },
+  {
+   "type": "fill",
+   "prompt": "input() always returns a ___",
+   "answer": [
+    "str",
+    "string",
+    "text"
+   ],
+   "why": "Convert it when you need a number."
+  }
+ ]
+}

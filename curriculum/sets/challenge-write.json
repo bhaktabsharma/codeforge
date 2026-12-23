@@ -1,0 +1,135 @@
+{
+ "id": "write",
+ "kind": "challenge",
+ "title": "Write from scratch",
+ "summary": "No starter logic. All are open.",
+ "language": "python",
+ "steps": [
+  {
+   "id": "challenge.write.1",
+   "title": "Reverse the words",
+   "description": "Reverse word order.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Reverse word order."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "`split` and `join` convert between text and lists."
+    }
+   ],
+   "steps": [
+    "Write `reverse_words(text)`."
+   ],
+   "starter": "def reverse_words(text):\n    pass\n",
+   "solution": "def reverse_words(text):\n    return \" \".join(reversed(text.split()))\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Split into words first.",
+    "Reverse the list.",
+    "Join with a space."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "two",
+     "fn": "reverse_words",
+     "args": [
+      "hello world"
+     ],
+     "expect": "world hello"
+    },
+    {
+     "type": "call",
+     "label": "empty",
+     "fn": "reverse_words",
+     "args": [
+      ""
+     ],
+     "expect": ""
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "reverse_words",
+     "args": [
+      "a b c"
+     ],
+     "expect": "c b a",
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "challenge.write.2",
+   "title": "FizzBuzz",
+   "description": "A classic test of conditions.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "A classic test of conditions."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Check the combined case first."
+    }
+   ],
+   "steps": [
+    "`fizzbuzz(n)` returns \"FizzBuzz\" for multiples of 15, \"Fizz\" for 3, \"Buzz\" for 5, else the number as text."
+   ],
+   "starter": "def fizzbuzz(n):\n    pass\n",
+   "solution": "def fizzbuzz(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Use `%`.",
+    "Order matters.",
+    "Test 15 before 3 and 5."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "3",
+     "fn": "fizzbuzz",
+     "args": [
+      9
+     ],
+     "expect": "Fizz"
+    },
+    {
+     "type": "call",
+     "label": "5",
+     "fn": "fizzbuzz",
+     "args": [
+      10
+     ],
+     "expect": "Buzz"
+    },
+    {
+     "type": "call",
+     "label": "15",
+     "fn": "fizzbuzz",
+     "args": [
+      30
+     ],
+     "expect": "FizzBuzz"
+    },
+    {
+     "type": "call",
+     "label": "other",
+     "fn": "fizzbuzz",
+     "args": [
+      7
+     ],
+     "expect": "7"
+    }
+   ]
+  }
+ ]
+}

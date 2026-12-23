@@ -1,0 +1,41 @@
+{
+ "id": "html.beginner.c02",
+ "language": "html",
+ "title": "Text and links",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "Which list is numbered?",
+   "options": [
+    "ol",
+    "ul",
+    "li"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Ordered list."
+  },
+  {
+   "type": "fill",
+   "prompt": "The link destination attribute is ___",
+   "answer": [
+    "href"
+   ],
+   "why": "<a href=\"...\">"
+  },
+  {
+   "type": "choice",
+   "prompt": "How many h1 elements does a page normally have?",
+   "options": [
+    "One",
+    "Many",
+    "None"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It names the page."
+  }
+ ]
+}

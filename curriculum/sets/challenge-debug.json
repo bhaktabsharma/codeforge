@@ -1,0 +1,125 @@
+{
+ "id": "debug",
+ "kind": "challenge",
+ "title": "Find and fix",
+ "summary": "Broken programs to repair. All are open.",
+ "language": "python",
+ "steps": [
+  {
+   "id": "challenge.debug.1",
+   "title": "Off by one",
+   "description": "Fix a sum that misses a number.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Fix a sum that misses a number."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "`range` excludes its end."
+    }
+   ],
+   "steps": [
+    "`total_to(n)` must add 1 through n."
+   ],
+   "starter": "def total_to(n):\n    total = 0\n    for i in range(1, n):\n        total += i\n    return total\n",
+   "solution": "def total_to(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Which number is never added?",
+    "Look at the range end.",
+    "Use `n + 1`."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "to 4",
+     "fn": "total_to",
+     "args": [
+      4
+     ],
+     "expect": 10
+    },
+    {
+     "type": "call",
+     "label": "to 1",
+     "fn": "total_to",
+     "args": [
+      1
+     ],
+     "expect": 1
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "total_to",
+     "args": [
+      100
+     ],
+     "expect": 5050,
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "challenge.debug.2",
+   "title": "Shared default list",
+   "description": "Fix a function that remembers old calls.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Fix a function that remembers old calls."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "A default value is created once and reused."
+    }
+   ],
+   "steps": [
+    "`collect(x)` must return a list holding only `x` unless a list is passed in."
+   ],
+   "starter": "def collect(x, items=[]):\n    items.append(x)\n    return items\n\ncollect(0)\n",
+   "solution": "def collect(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\ncollect(0)\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Call it twice and watch.",
+    "Use None as the default.",
+    "Create the list inside the function."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "fresh list",
+     "fn": "collect",
+     "args": [
+      1
+     ],
+     "expect": [
+      1
+     ]
+    },
+    {
+     "type": "call",
+     "label": "given list",
+     "fn": "collect",
+     "args": [
+      2,
+      [
+       1
+      ]
+     ],
+     "expect": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}

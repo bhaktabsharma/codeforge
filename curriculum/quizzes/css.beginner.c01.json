@@ -1,0 +1,43 @@
+{
+ "id": "css.beginner.c01",
+ "language": "css",
+ "title": "Selectors and the cascade",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "Which selector is most specific?",
+   "options": [
+    "#id",
+    ".class",
+    "p"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Id beats class beats tag."
+  },
+  {
+   "type": "fill",
+   "prompt": "A class selector starts with ___",
+   "answer": [
+    ".",
+    "a dot",
+    "dot"
+   ],
+   "why": ".name"
+  },
+  {
+   "type": "choice",
+   "prompt": "Which is inherited by default?",
+   "options": [
+    "color",
+    "border",
+    "margin"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Text properties inherit."
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "id": "calculator",
+ "kind": "project",
+ "title": "Calculator",
+ "summary": "Build operations, a dispatcher, then a command loop.",
+ "language": "python",
+ "steps": [
+  {
+   "id": "project.calculator.1",
+   "title": "Safe operations",
+   "description": "Write the four operations.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Write the four operations."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Division needs a guard: dividing by zero raises an error."
+    }
+   ],
+   "steps": [
+    "Write `add`, `subtract`, `multiply` and `divide`.",
+    "`divide` returns `None` when the divisor is 0."
+   ],
+   "starter": "def add(a, b):\n    pass\n",
+   "solution": "def add(a, b):\n    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n    return a * b\n\ndef divide(a, b):\n    if b == 0:\n        return None\n    return a / b\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Each function needs one return.",
+    "Check `b == 0` first.",
+    "`def add(a, b): return a + b`"
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "adds",
+     "fn": "add",
+     "args": [
+      2,
+      3
+     ],
+     "expect": 5
+    },
+    {
+     "type": "call",
+     "label": "subtracts",
+     "fn": "subtract",
+     "args": [
+      9,
+      4
+     ],
+     "expect": 5
+    },
+    {
+     "type": "call",
+     "label": "multiplies",
+     "fn": "multiply",
+     "args": [
+      3,
+      4
+     ],
+     "expect": 12
+    },
+    {
+     "type": "call",
+     "label": "divides",
+     "fn": "divide",
+     "args": [
+      9,
+      2
+     ],
+     "expect": 4.5
+    },
+    {
+     "type": "call",
+     "label": "zero divisor",
+     "fn": "divide",
+     "args": [
+      1,
+      0
+     ],
+     "expect": null
+    }
+   ]
+  },
+  {
+   "id": "project.calculator.2",
+   "title": "Choose the operation",
+   "description": "Dispatch on an operator symbol.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Dispatch on an operator symbol."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "A dictionary or if/elif can map a symbol to work."
+    }
+   ],
+   "steps": [
+    "Write `calculate(a, op, b)` for `+ - * /`.",
+    "Return `None` for an unknown operator or division by zero."
+   ],
+   "starter": "def calculate(a, op, b):\n    pass\n",
+   "solution": "def calculate(a, op, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    if op == \"/\" and b != 0:\n        return a / b\n    return None\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Handle one symbol at a time.",
+    "Anything not matched falls through.",
+    "End with `return None`."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "plus",
+     "fn": "calculate",
+     "args": [
+      2,
+      "+",
+      3
+     ],
+     "expect": 5
+    },
+    {
+     "type": "call",
+     "label": "times",
+     "fn": "calculate",
+     "args": [
+      2,
+      "*",
+      3
+     ],
+     "expect": 6
+    },
+    {
+     "type": "call",
+     "label": "divide",
+     "fn": "calculate",
+     "args": [
+      8,
+      "/",
+      2
+     ],
+     "expect": 4
+    },
+    {
+     "type": "call",
+     "label": "minus",
+     "fn": "calculate",
+     "args": [
+      2,
+      "-",
+      3
+     ],
+     "expect": -1
+    },
+    {
+     "type": "call",
+     "label": "unknown",
+     "fn": "calculate",
+     "args": [
+      1,
+      "?",
+      1
+     ],
+     "expect": null
+    },
+    {
+     "type": "call",
+     "label": "by zero",
+     "fn": "calculate",
+     "args": [
+      1,
+      "/",
+      0
+     ],
+     "expect": null,
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "project.calculator.3",
+   "title": "Command loop",
+   "description": "Read sums until the user quits.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Read sums until the user quits."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "`line.split()` breaks `3 + 4` into three parts."
+    }
+   ],
+   "steps": [
+    "Read lines like `3 + 4` until `quit`.",
+    "Print each result as a number, using `calculate`."
+   ],
+   "starter": "def calculate(a, op, b):\n    return a + b if op == \"+\" else a * b\n\nline = input()\n",
+   "solution": "def calculate(a, op, b):\n    return a + b if op == \"+\" else a * b\n\nline = input()\nwhile line != \"quit\":\n    a, op, b = line.split()\n    print(calculate(int(a), op, int(b)))\n    line = input()\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Repeat until the line is quit.",
+    "Use `while line != \"quit\":`.",
+    "Read the next line at the end of the loop."
+   ],
+   "checks": [
+    {
+     "type": "io",
+     "label": "two sums",
+     "stdin": [
+      "3 + 4",
+      "2 * 5",
+      "quit"
+     ],
+     "equals": "7\n10"
+    },
+    {
+     "type": "io",
+     "label": "quits at once",
+     "stdin": [
+      "quit"
+     ],
+     "equals": ""
+    },
+    {
+     "type": "io",
+     "label": "h",
+     "stdin": [
+      "1 + 1",
+      "quit"
+     ],
+     "equals": "2",
+     "hidden": true
+    }
+   ],
+   "stdin": [
+    "3 + 4",
+    "2 * 5",
+    "quit"
+   ]
+  }
+ ]
+}

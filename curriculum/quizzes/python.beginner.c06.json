@@ -1,0 +1,31 @@
+{
+ "id": "python.beginner.c06",
+ "language": "python",
+ "title": "Text and collections",
+ "questions": [
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "a = [1, 2]\na.append(3)\nprint(len(a))",
+   "answer": "3",
+   "why": "Three items."
+  },
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "word = \"code\"\nprint(word[0])",
+   "answer": "c",
+   "why": "Positions start at 0."
+  },
+  {
+   "type": "fill",
+   "prompt": "The method that reads a dictionary with a fallback is ___",
+   "answer": [
+    "get",
+    ".get",
+    "get()"
+   ],
+   "why": "d.get(key, default)."
+  }
+ ]
+}

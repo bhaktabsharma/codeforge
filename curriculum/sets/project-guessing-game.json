@@ -1,0 +1,211 @@
+{
+ "id": "guessing-game",
+ "kind": "project",
+ "title": "Number guessing game",
+ "summary": "Compare guesses, count attempts, then play from input.",
+ "language": "python",
+ "steps": [
+  {
+   "id": "project.guessing-game.1",
+   "title": "Judge a guess",
+   "description": "Say whether a guess is low, high or correct.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Say whether a guess is low, high or correct."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Three outcomes need if, elif and else."
+    }
+   ],
+   "steps": [
+    "Write `judge(secret, guess)` returning `\"low\"`, `\"high\"` or `\"correct\"`."
+   ],
+   "starter": "def judge(secret, guess):\n    pass\n",
+   "solution": "def judge(secret, guess):\n    if guess < secret:\n        return \"low\"\n    if guess > secret:\n        return \"high\"\n    return \"correct\"\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Compare guess with secret.",
+    "A smaller guess is low.",
+    "Return early from each branch."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "low",
+     "fn": "judge",
+     "args": [
+      50,
+      20
+     ],
+     "expect": "low"
+    },
+    {
+     "type": "call",
+     "label": "high",
+     "fn": "judge",
+     "args": [
+      50,
+      70
+     ],
+     "expect": "high"
+    },
+    {
+     "type": "call",
+     "label": "right",
+     "fn": "judge",
+     "args": [
+      50,
+      50
+     ],
+     "expect": "correct"
+    }
+   ]
+  },
+  {
+   "id": "project.guessing-game.2",
+   "title": "Count attempts",
+   "description": "Find when the secret was guessed.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Find when the secret was guessed."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "`enumerate(items, 1)` numbers items from 1."
+    }
+   ],
+   "steps": [
+    "Write `attempts(secret, guesses)` returning the position (from 1) of the first correct guess, or -1."
+   ],
+   "starter": "def attempts(secret, guesses):\n    return 0\n",
+   "solution": "def attempts(secret, guesses):\n    for number, guess in enumerate(guesses, 1):\n        if guess == secret:\n            return number\n    return -1\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Keep count while looping.",
+    "Return as soon as you find it.",
+    "Return -1 after the loop."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "third",
+     "fn": "attempts",
+     "args": [
+      7,
+      [
+       1,
+       9,
+       7
+      ]
+     ],
+     "expect": 3
+    },
+    {
+     "type": "call",
+     "label": "never",
+     "fn": "attempts",
+     "args": [
+      7,
+      [
+       1,
+       2
+      ]
+     ],
+     "expect": -1
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "attempts",
+     "args": [
+      5,
+      [
+       5,
+       5
+      ]
+     ],
+     "expect": 1,
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "project.guessing-game.3",
+   "title": "Play it",
+   "description": "Run the game with input.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Run the game with input."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "A `while` loop keeps reading until the guess is right."
+    }
+   ],
+   "steps": [
+    "The first line is the secret. Every later line is a guess.",
+    "Print `low`, `high` or `correct` for each, stopping when correct."
+   ],
+   "starter": "secret = int(input())\n",
+   "solution": "secret = int(input())\nguess = None\nwhile guess != secret:\n    guess = int(input())\n    if guess < secret:\n        print(\"low\")\n    elif guess > secret:\n        print(\"high\")\n    else:\n        print(\"correct\")\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Loop until the guess equals the secret.",
+    "Convert every input with int().",
+    "Print inside the loop."
+   ],
+   "checks": [
+    {
+     "type": "io",
+     "label": "three guesses",
+     "stdin": [
+      "42",
+      "10",
+      "90",
+      "42"
+     ],
+     "equals": "low\nhigh\ncorrect"
+    },
+    {
+     "type": "io",
+     "label": "first try",
+     "stdin": [
+      "5",
+      "5"
+     ],
+     "equals": "correct"
+    },
+    {
+     "type": "io",
+     "label": "h",
+     "stdin": [
+      "3",
+      "9",
+      "3"
+     ],
+     "equals": "high\ncorrect",
+     "hidden": true
+    }
+   ],
+   "stdin": [
+    "42",
+    "10",
+    "90",
+    "42"
+   ]
+  }
+ ]
+}

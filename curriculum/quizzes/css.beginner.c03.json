@@ -1,0 +1,41 @@
+{
+ "id": "css.beginner.c03",
+ "language": "css",
+ "title": "Text and color",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "rem is relative to",
+   "options": [
+    "the root font size",
+    "the parent width",
+    "the element font size"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "em uses the element."
+  },
+  {
+   "type": "fill",
+   "prompt": "The property that sets text color is ___",
+   "answer": [
+    "color"
+   ],
+   "why": "color"
+  },
+  {
+   "type": "choice",
+   "prompt": "Why keep strong contrast?",
+   "options": [
+    "So text is readable",
+    "So pages load faster",
+    "It is required syntax"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Accessibility."
+  }
+ ]
+}

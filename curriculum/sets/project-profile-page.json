@@ -1,0 +1,107 @@
+{
+ "id": "profile-page",
+ "kind": "project",
+ "title": "Profile page",
+ "summary": "Structure a personal page with semantic HTML.",
+ "language": "html",
+ "steps": [
+  {
+   "id": "project.profile-page.1",
+   "title": "Page structure",
+   "description": "Lay out the landmarks.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Lay out the landmarks."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "`header`, `nav`, `main` and `footer` describe the parts of a page."
+    }
+   ],
+   "steps": [
+    "Add a header with an `h1`, a nav, a main and a footer."
+   ],
+   "starter": "<h1>My page</h1>\n",
+   "solution": "<header><h1>My page</h1></header>\n<nav><a href=\"#about\">About</a></nav>\n<main></main>\n<footer>2026</footer>\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Use the element names as tags.",
+    "The heading goes inside header.",
+    "Each needs a closing tag."
+   ],
+   "checks": [
+    {
+     "type": "dom",
+     "label": "Header with heading",
+     "selector": "header h1"
+    },
+    {
+     "type": "dom",
+     "label": "Navigation link",
+     "selector": "nav a[href]"
+    },
+    {
+     "type": "dom",
+     "label": "Main area",
+     "selector": "main"
+    },
+    {
+     "type": "dom",
+     "label": "Footer",
+     "selector": "footer"
+    }
+   ]
+  },
+  {
+   "id": "project.profile-page.2",
+   "title": "Content",
+   "description": "Fill the page.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Fill the page."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "A `section` groups related content under a heading."
+    }
+   ],
+   "steps": [
+    "Inside main, add a section with id `about`, a list of at least three skills and a `mailto:` link."
+   ],
+   "starter": "<main>\n</main>\n",
+   "solution": "<main>\n  <section id=\"about\">\n    <h2>About</h2>\n    <ul><li>Python</li><li>HTML</li><li>CSS</li></ul>\n    <a href=\"mailto:me@example.com\">Email me</a>\n  </section>\n</main>\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Start with the section.",
+    "Give it `id=\"about\"`.",
+    "A mail link is `href=\"mailto:...\"`."
+   ],
+   "checks": [
+    {
+     "type": "dom",
+     "label": "About section",
+     "selector": "main section#about h2"
+    },
+    {
+     "type": "dom",
+     "label": "Three skills",
+     "selector": "section#about ul > li",
+     "min": 3
+    },
+    {
+     "type": "dom",
+     "label": "Email link",
+     "selector": "a[href^=\"mailto:\"]"
+    }
+   ]
+  }
+ ]
+}

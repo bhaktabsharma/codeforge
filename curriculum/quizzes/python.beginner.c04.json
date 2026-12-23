@@ -1,0 +1,35 @@
+{
+ "id": "python.beginner.c04",
+ "language": "python",
+ "title": "Loops",
+ "questions": [
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "for i in range(3):\n    print(i)",
+   "answer": "0\n1\n2",
+   "why": "range starts at 0 and excludes the end."
+  },
+  {
+   "type": "choice",
+   "prompt": "What stops a while loop?",
+   "options": [
+    "Its condition becoming false",
+    "A fixed count",
+    "Indentation"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Or a break."
+  },
+  {
+   "type": "fill",
+   "prompt": "The keyword that leaves a loop early is ___",
+   "answer": [
+    "break"
+   ],
+   "why": "break exits the loop."
+  }
+ ]
+}

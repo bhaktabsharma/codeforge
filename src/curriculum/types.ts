@@ -20,6 +20,9 @@ export interface Lesson {
   concepts: Block[];
   steps: string[];
   starter: string;
+  /** SQL lessons: seed statements, and an optional query that shows the effect of the learner's code. */
+  setup?: string;
+  verify?: string;
   /** CSS lessons: the fixed page the learner's styles are applied to. */
   html?: string;
   expected?: string;

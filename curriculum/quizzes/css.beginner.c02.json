@@ -1,0 +1,41 @@
+{
+ "id": "css.beginner.c02",
+ "language": "css",
+ "title": "The box model",
+ "questions": [
+  {
+   "type": "choice",
+   "prompt": "Order from content outwards?",
+   "options": [
+    "padding, border, margin",
+    "margin, border, padding",
+    "border, padding, margin"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Margin is outermost."
+  },
+  {
+   "type": "fill",
+   "prompt": "The value of box-sizing that includes padding in width is ___",
+   "answer": [
+    "border-box"
+   ],
+   "why": "box-sizing: border-box"
+  },
+  {
+   "type": "choice",
+   "prompt": "Which removes an element entirely?",
+   "options": [
+    "display: none",
+    "visibility: hidden",
+    "opacity: 0"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The others keep the space."
+  }
+ ]
+}

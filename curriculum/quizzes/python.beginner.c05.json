@@ -1,0 +1,34 @@
+{
+ "id": "python.beginner.c05",
+ "language": "python",
+ "title": "Functions",
+ "questions": [
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "def f(x):\n    return x * 2\nprint(f(f(2)))",
+   "answer": "8",
+   "why": "f(2) is 4, then f(4)."
+  },
+  {
+   "type": "predict",
+   "prompt": "What does this print?",
+   "code": "def g():\n    pass\nprint(g())",
+   "answer": "None",
+   "why": "No return gives None."
+  },
+  {
+   "type": "choice",
+   "prompt": "A variable assigned inside a function is",
+   "options": [
+    "local",
+    "global",
+    "constant"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "It exists during the call."
+  }
+ ]
+}
