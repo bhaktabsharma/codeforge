@@ -69,6 +69,7 @@ function Lesson({ id }: { id: string }) {
         const draft = await loadDraft(id).catch(() => undefined);
         if (!alive.current) return;
         updateCode(draft ?? data.starter);
+        setStdin(data.stdin?.join('\n') ?? '');
         setLesson(data);
       } catch (err) {
         if (alive.current) setLoadError((err as Error).message);

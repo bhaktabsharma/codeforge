@@ -1,0 +1,83 @@
+{
+  "id": "python.beginner.c03.l03",
+  "title": "Combining conditions",
+  "description": "Join conditions with and, or and not.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Join conditions with and, or and not."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`and` is true only when both sides are true. `or` is true when at least one side is. `not` reverses a result. Use brackets to show what belongs together."
+    },
+    {
+      "type": "code",
+      "text": "age = 15\nwith_adult = True\nprint(age >= 16 or with_adult)"
+    },
+    {
+      "type": "output",
+      "text": "True"
+    }
+  ],
+  "steps": [
+    "The three inputs are age, has a card (yes/no) and is with an adult (yes/no).",
+    "Print `Welcome` if they have a card **and** are 16 or older **or** with an adult. Otherwise print `Sorry`."
+  ],
+  "starter": "age = int(input())\nhas_card = input()\nwith_adult = input()\nif age >= 16:\n    print(\"Welcome\")\nelse:\n    print(\"Sorry\")\n",
+  "solution": "age = int(input())\nhas_card = input()\nwith_adult = input()\nif has_card == \"yes\" and (age >= 16 or with_adult == \"yes\"):\n    print(\"Welcome\")\nelse:\n    print(\"Sorry\")\n",
+  "expected": "Welcome",
+  "mistakes": [
+    "Leaving out the brackets: `and` is applied before `or`.",
+    "Writing `has_card == \"yes\" or \"y\"`, which is always true."
+  ],
+  "hints": [
+    "Which requirement is compulsory, and which has two alternatives?",
+    "The card is compulsory. Put the two alternatives in brackets.",
+    "`paid and (member or guest)` requires payment plus either status."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Adult with a card",
+      "equals": "Welcome"
+    },
+    {
+      "type": "io",
+      "label": "Child with card and adult",
+      "stdin": [
+        "12",
+        "yes",
+        "yes"
+      ],
+      "equals": "Welcome"
+    },
+    {
+      "type": "io",
+      "label": "Child alone",
+      "stdin": [
+        "12",
+        "yes",
+        "no"
+      ],
+      "equals": "Sorry"
+    },
+    {
+      "type": "io",
+      "label": "edge",
+      "stdin": [
+        "30",
+        "no",
+        "yes"
+      ],
+      "equals": "Sorry",
+      "hidden": true
+    }
+  ],
+  "stdin": [
+    "20",
+    "yes",
+    "no"
+  ]
+}

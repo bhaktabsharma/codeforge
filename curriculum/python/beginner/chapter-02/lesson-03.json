@@ -1,0 +1,55 @@
+{
+  "id": "python.beginner.c02.l03",
+  "title": "Type conversion",
+  "description": "Turn text into numbers and numbers into text.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Turn text into numbers and numbers into text."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`int()`, `float()` and `str()` build a new value of another type. `+` adds numbers but **joins** text, and it cannot mix the two."
+    },
+    {
+      "type": "code",
+      "text": "print(\"2\" + \"2\")\nprint(int(\"2\") + int(\"2\"))"
+    },
+    {
+      "type": "output",
+      "text": "22\n4"
+    }
+  ],
+  "steps": [
+    "Run the program and explain to yourself why it shows 34.",
+    "Convert both texts to numbers, store the sum in `total`, and print it.",
+    "On a second line print `Total: 7` using `total`."
+  ],
+  "starter": "apples = \"3\"\nmore_apples = \"4\"\nprint(apples + more_apples)\n",
+  "solution": "apples = \"3\"\nmore_apples = \"4\"\ntotal = int(apples) + int(more_apples)\nprint(total)\nprint(\"Total: \" + str(total))\n",
+  "expected": "7\nTotal: 7",
+  "mistakes": [
+    "Writing `\"Total: \" + total`, which raises a TypeError.",
+    "Converting after joining instead of before."
+  ],
+  "hints": [
+    "`+` behaves differently for text and numbers.",
+    "Wrap each text in `int()` before adding.",
+    "`int(\"10\") + int(\"5\")` gives 15, and `str(15)` gives text you can join."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Prints 7 then Total: 7",
+      "equals": "7\nTotal: 7"
+    },
+    {
+      "type": "source",
+      "label": "Converts both texts",
+      "pattern": "int\\(\\s*\\w+\\s*\\)",
+      "min": 2,
+      "message": "Use int() on both variables."
+    }
+  ]
+}

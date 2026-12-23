@@ -29,6 +29,7 @@ export function parseLesson(raw: unknown): Lesson {
   need(typeof raw.id === 'string' && ID.test(raw.id), 'id must look like python.beginner.c01.l01');
   for (const key of ['title', 'description', 'solution'] as const) need(isText(raw[key]), `${key} is required`);
   need(typeof raw.starter === 'string', 'starter must be a string');
+  need(raw.stdin === undefined || (Array.isArray(raw.stdin) && raw.stdin.every((x) => typeof x === 'string')), 'stdin must be a list of text');
   need(Number.isInteger(raw.minutes) && (raw.minutes as number) > 0, 'minutes must be a positive integer');
   need(Number.isInteger(raw.xp) && (raw.xp as number) >= 0, 'xp must be a non-negative integer');
   for (const key of ['objectives', 'steps', 'mistakes'] as const) need(isTextList(raw[key]), `${key} must be a non-empty list of text`);

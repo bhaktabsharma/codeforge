@@ -1,0 +1,62 @@
+{
+  "id": "python.beginner.c02.l01",
+  "title": "Variables and constants",
+  "description": "Store values under names and change them.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Store values under names and change them."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "A **variable** is a name for a value. `=` means assign: the name on the left now refers to the value on the right. A **constant** is a value you do not intend to change. By convention its name is in `CAPITALS`."
+    },
+    {
+      "type": "code",
+      "text": "lives = 3\nprint(lives)\nlives = 2\nprint(lives)"
+    },
+    {
+      "type": "output",
+      "text": "3\n2"
+    }
+  ],
+  "steps": [
+    "Create a constant `MAX_SCORE` with the value 100.",
+    "After the first print, give `score` the new value 25 and print it again.",
+    "Finally print `MAX_SCORE`."
+  ],
+  "starter": "score = 10\nprint(score)\n",
+  "solution": "MAX_SCORE = 100\nscore = 10\nprint(score)\nscore = 25\nprint(score)\nprint(MAX_SCORE)\n",
+  "expected": "10\n25\n100",
+  "mistakes": [
+    "Putting quotes around a variable name prints the name, not its value.",
+    "Using a variable before the line that creates it."
+  ],
+  "hints": [
+    "Assigning to a name that already exists replaces its value.",
+    "You need a second `score =` line followed by another `print(score)`.",
+    "`size = 5` followed later by `size = 8` changes what `size` refers to."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Prints 10, 25 and 100",
+      "equals": "10\n25\n100"
+    },
+    {
+      "type": "source",
+      "label": "Changes score by assigning again",
+      "pattern": "^score\\s*=",
+      "min": 2,
+      "message": "Assign the new value to score."
+    },
+    {
+      "type": "source",
+      "label": "Creates MAX_SCORE",
+      "pattern": "^MAX_SCORE\\s*=",
+      "min": 1,
+      "message": "Create a constant named MAX_SCORE."
+    }
+  ]
+}

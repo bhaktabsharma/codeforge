@@ -1,0 +1,71 @@
+{
+  "id": "python.beginner.c02.l04",
+  "title": "Input and output",
+  "description": "Read what the user types and answer them.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Read what the user types and answer them."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`input()` waits for one line and returns it as **text**. An **f-string** starts with `f` and puts values inside `{}`. In this editor, type the input lines in the box under the code."
+    },
+    {
+      "type": "code",
+      "text": "city = input()\nprint(f\"You live in {city}.\")"
+    },
+    {
+      "type": "output",
+      "text": "You live in Pune."
+    }
+  ],
+  "steps": [
+    "The first line read is a name and the second is an age.",
+    "Print `Hello, NAME!` and then `Next year you will be N.`",
+    "Leave the brackets of `input()` empty so no prompt is printed."
+  ],
+  "starter": "name = input()\nage = input()\nprint(\"Hello\")\n",
+  "solution": "name = input()\nage = int(input())\nprint(f\"Hello, {name}!\")\nprint(f\"Next year you will be {age + 1}.\")\n",
+  "expected": "Hello, Asha!\nNext year you will be 20.",
+  "mistakes": [
+    "Adding 1 to the age while it is still text.",
+    "Forgetting the `f` before the opening quote."
+  ],
+  "hints": [
+    "What type does `input()` give you?",
+    "Convert the age with `int()` before adding 1.",
+    "`f\"Total: {price + 2}\"` calculates inside the braces."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Greets Asha, aged 19",
+      "equals": "Hello, Asha!\nNext year you will be 20."
+    },
+    {
+      "type": "io",
+      "label": "Works for another person",
+      "stdin": [
+        "Ravi",
+        "34"
+      ],
+      "equals": "Hello, Ravi!\nNext year you will be 35."
+    },
+    {
+      "type": "io",
+      "label": "edge",
+      "stdin": [
+        "Mina",
+        "0"
+      ],
+      "equals": "Hello, Mina!\nNext year you will be 1.",
+      "hidden": true
+    }
+  ],
+  "stdin": [
+    "Asha",
+    "19"
+  ]
+}

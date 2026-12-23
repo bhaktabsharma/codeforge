@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (unreleased): Python chapters 2 and 3
+
+- Seven lessons: variables, data types, type conversion, input and output, operators, conditionals, combining conditions.
+- Lessons that read input now prefill the sample input.
+
 ## 0.2.0 (unreleased): Milestone 02, learning engine
 
 - Lesson workspace: Monaco editor (plain-editor fallback), resizable console and lesson panel, mobile tabs, autosaved code.

@@ -6,7 +6,7 @@ import { AppRoutes, Providers } from '../App';
 import { RuntimeContext } from '../runtime/context';
 import { loadLesson } from '../curriculum/loader';
 import { createNodePythonRuntime } from '../test/node-python';
-import { loadProgress, resetProgress } from '../lib/progress';
+import { loadProgress, recordLessonCompletion, resetProgress } from '../lib/progress';
 import { loadDraft } from '../lib/drafts';
 
 // Monaco cannot run in jsdom. Making it fail here also exercises the plain-editor fallback.
@@ -82,8 +82,20 @@ describe('lesson workspace with real Python', () => {
     expect(await screen.findByRole('heading', { name: 'This lesson is locked' })).toBeInTheDocument();
   });
 
+  it('prefills the sample input for lessons that read it', async () => {
+    const user = userEvent.setup();
+    for (const [c, l] of [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3]]) {
+      await recordLessonCompletion({ lessonId: `python.beginner.c0${c}.l0${l}`, languageId: 'python', chapterId: `python.beginner.c0${c}`, xp: 10 });
+    }
+    open('python.beginner.c02.l04');
+    await editor();
+    expect(screen.getByRole('textbox', { name: /program input/i })).toHaveValue('Asha\n19');
+    await user.click(screen.getByRole('button', { name: 'Run' }));
+    expect(await screen.findByLabelText('Program output', {}, { timeout: 15_000 })).toHaveTextContent('Hello');
+  }, 30_000);
+
   it('rejects unpublished lessons', async () => {
-    open('python.beginner.c02.l01');
+    open('python.beginner.c04.l01');
     expect(await screen.findByRole('heading', { name: 'Lesson not found' })).toBeInTheDocument();
   });
 });

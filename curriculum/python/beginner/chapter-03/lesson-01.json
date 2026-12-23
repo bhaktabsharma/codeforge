@@ -1,0 +1,67 @@
+{
+  "id": "python.beginner.c03.l01",
+  "title": "Operators and expressions",
+  "description": "Calculate with whole-number division and remainders.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Calculate with whole-number division and remainders."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "An **expression** produces a value. `+ - * /` work as in maths. `//` divides and drops the fraction, `%` gives the remainder, and `**` raises to a power."
+    },
+    {
+      "type": "code",
+      "text": "print(17 // 5)\nprint(17 % 5)\nprint(2 ** 3)"
+    },
+    {
+      "type": "output",
+      "text": "3\n2\n8"
+    }
+  ],
+  "steps": [
+    "The input is a number of minutes.",
+    "Work out the full hours with `//` and the minutes left over with `%`."
+  ],
+  "starter": "minutes = int(input())\nhours = 0\nleft_over = 0\nprint(hours, \"h\", left_over, \"min\")\n",
+  "solution": "minutes = int(input())\nhours = minutes // 60\nleft_over = minutes % 60\nprint(hours, \"h\", left_over, \"min\")\n",
+  "expected": "2 h 5 min",
+  "mistakes": [
+    "Using `/`, which gives a decimal.",
+    "Swapping `//` and `%`."
+  ],
+  "hints": [
+    "How many whole groups of 60 fit, and what remains?",
+    "One line uses `// 60` and the other `% 60`.",
+    "For 130 seconds, `130 // 60` is 2 and `130 % 60` is 10."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "125 minutes",
+      "equals": "2 h 5 min"
+    },
+    {
+      "type": "io",
+      "label": "Less than an hour",
+      "stdin": [
+        "59"
+      ],
+      "equals": "0 h 59 min"
+    },
+    {
+      "type": "io",
+      "label": "edge",
+      "stdin": [
+        "180"
+      ],
+      "equals": "3 h 0 min",
+      "hidden": true
+    }
+  ],
+  "stdin": [
+    "125"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "python.beginner.c02.l02",
+  "title": "Data types",
+  "description": "Tell whole numbers, decimals, text and truth values apart.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Tell whole numbers, decimals, text and truth values apart."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "Every value has a **type**: `int` (whole number), `float` (decimal), `str` (text) or `bool` (`True` or `False`). `type()` tells you which. Quotes always make text, even around digits."
+    },
+    {
+      "type": "code",
+      "text": "print(type(7))\nprint(type(\"7\"))"
+    },
+    {
+      "type": "output",
+      "text": "<class 'int'>\n<class 'str'>"
+    }
+  ],
+  "steps": [
+    "Run the program. Every value is currently text.",
+    "Edit the values so the types are int, float, str and bool."
+  ],
+  "starter": "age = \"19\"\nheight = \"1.72\"\nname = \"Asha\"\nis_student = \"True\"\nprint(type(age))\nprint(type(height))\nprint(type(name))\nprint(type(is_student))\n",
+  "solution": "age = 19\nheight = 1.72\nname = \"Asha\"\nis_student = True\nprint(type(age))\nprint(type(height))\nprint(type(name))\nprint(type(is_student))\n",
+  "expected": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
+  "mistakes": [
+    "Writing `true` in lower case. Python spells it `True`.",
+    "Keeping quotes around numbers."
+  ],
+  "hints": [
+    "What do quotes turn a value into?",
+    "Three of the four values should lose their quotes.",
+    "`count = 4` is an int, while `count = \"4\"` is a str."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "Shows int, float, str, bool",
+      "equals": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>"
+    },
+    {
+      "type": "source",
+      "label": "Asks Python for each type",
+      "pattern": "print\\(\\s*type\\(",
+      "min": 4,
+      "message": "Print type() of each variable."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "codeforge",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Free, open-source, browser-based platform for learning programming and cybersecurity by writing real code.",
   "license": "MIT",

@@ -1,0 +1,75 @@
+{
+  "id": "python.beginner.c03.l02",
+  "title": "Conditional statements",
+  "description": "Choose what runs with if, elif and else.",
+  "minutes": 15,
+  "xp": 15,
+  "objectives": [
+    "Choose what runs with if, elif and else."
+  ],
+  "concepts": [
+    {
+      "type": "p",
+      "text": "`if` runs its indented block only when the condition is true. `elif` tries another condition and `else` catches the rest. Only the **first** matching block runs."
+    },
+    {
+      "type": "code",
+      "text": "temp = 31\nif temp > 30:\n    print(\"Hot\")\nelse:\n    print(\"Fine\")"
+    },
+    {
+      "type": "output",
+      "text": "Hot"
+    }
+  ],
+  "steps": [
+    "The input is a mark.",
+    "Print `Distinction` for 75 or more, `Pass` for 40 or more, otherwise `Fail`."
+  ],
+  "starter": "mark = int(input())\nif mark >= 40:\n    print(\"Pass\")\n",
+  "solution": "mark = int(input())\nif mark >= 75:\n    print(\"Distinction\")\nelif mark >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")\n",
+  "expected": "Distinction",
+  "mistakes": [
+    "Testing the lower limit first, so higher marks never reach the other branch.",
+    "Writing `=` where `>=` or `==` is meant."
+  ],
+  "hints": [
+    "Which condition should be tested first?",
+    "Start with the highest boundary, then use `elif`.",
+    "A three-way choice is `if`, then `elif`, then `else`, each ending in a colon."
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "label": "82 is a distinction",
+      "equals": "Distinction"
+    },
+    {
+      "type": "io",
+      "label": "Exactly 40 passes",
+      "stdin": [
+        "40"
+      ],
+      "equals": "Pass"
+    },
+    {
+      "type": "io",
+      "label": "39 fails",
+      "stdin": [
+        "39"
+      ],
+      "equals": "Fail"
+    },
+    {
+      "type": "io",
+      "label": "edge",
+      "stdin": [
+        "75"
+      ],
+      "equals": "Distinction",
+      "hidden": true
+    }
+  ],
+  "stdin": [
+    "82"
+  ]
+}
