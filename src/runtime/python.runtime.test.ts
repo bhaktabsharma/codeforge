@@ -54,6 +54,23 @@ describe('Python runtime (real Pyodide in a worker thread)', () => {
     py.terminate();
     expect((await pending).status).toBe('cancelled');
   });
+  it('traces variables, the call stack and shared references', async () => {
+    const r = await py.run({ code: 'def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)\n\na = [1]\nb = a\nprint(fact(3))', trace: true });
+    const steps = r.trace!.steps;
+    expect(Math.max(...steps.map((s) => s.stack.length))).toBe(4);
+    expect(steps.some((s) => s.stack.at(-1)?.returns === '6')).toBe(true);
+    const main = steps.at(-1)!.stack[0].vars;
+    expect(main.a).toBe(main.b);
+    expect(r.trace!.output).toBe('6\n');
+  });
+  it('limits a trace of an endless loop and keeps the steps before an error', async () => {
+    const long = await py.run({ code: 'i = 0\nwhile True:\n    i += 1', trace: true });
+    expect(long.trace).toMatchObject({ truncated: true });
+    expect(long.trace!.steps).toHaveLength(500);
+    const bad = await py.run({ code: 'x = 1\ny = x / 0', trace: true });
+    expect(bad.error?.name).toBe('ZeroDivisionError');
+    expect(bad.trace!.steps.length).toBeGreaterThan(1);
+  });
   it('stops runaway output', async () => {
     const r = await py.run({ code: 'while True:\n    print("x" * 100)', maxOutputChars: 1000 });
     expect(r.status).toBe('output-limit');

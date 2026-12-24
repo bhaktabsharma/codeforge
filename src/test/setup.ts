@@ -4,7 +4,8 @@ import { afterEach } from 'vitest';
 
 // Some tests run in the Node environment, where there is no window or DOM.
 if (typeof window !== 'undefined') {
-  const { cleanup } = await import('@testing-library/react');
+  const { cleanup, configure } = await import('@testing-library/react');
+  configure({ asyncUtilTimeout: 15_000 });
   afterEach(() => {
     cleanup();
     localStorage.clear();

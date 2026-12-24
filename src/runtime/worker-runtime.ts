@@ -96,7 +96,7 @@ export class WorkerRuntime implements RuntimeAdapter {
 
     return new Promise<RunResult>((resolve) => {
       let timer: ReturnType<typeof setTimeout> | undefined;
-      const finish = (result: Pick<RunResult, 'status' | 'error' | 'callResults'>) => {
+      const finish = (result: Pick<RunResult, 'status' | 'error' | 'callResults' | 'trace'>) => {
         clearTimeout(timer);
         this.stop = null;
         resolve({ ...out, truncated, durationMs: performance.now() - started, ...result });
@@ -119,10 +119,10 @@ export class WorkerRuntime implements RuntimeAdapter {
         } else if (data.type === 'done') {
           this.state = 'ready';
           if (this.opts.recycle) this.dropWorker();
-          finish({ status: data.ok ? 'ok' : 'error', error: data.error ?? undefined, callResults: data.callResults });
+          finish({ status: data.ok ? 'ok' : 'error', error: data.error ?? undefined, callResults: data.callResults, trace: data.trace });
         }
       };
-      worker.postMessage({ type: 'run', id, code: request.code, filename: request.filename ?? 'main.py', stdin: request.stdin ?? [], calls: request.calls ?? [], setup: request.setup, verify: request.verify });
+      worker.postMessage({ type: 'run', id, code: request.code, filename: request.filename ?? 'main.py', stdin: request.stdin ?? [], calls: request.calls ?? [], setup: request.setup, verify: request.verify, trace: request.trace });
     });
   }
 

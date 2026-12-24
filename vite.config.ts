@@ -11,5 +11,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    // Real Python loads in several test files at once, which is slow on small machines.
+    testTimeout: 40_000,
   },
 });

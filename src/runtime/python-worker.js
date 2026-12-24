@@ -24,6 +24,12 @@ self.onmessage = async function (e) {
   var emit = function (stream, text) { self.postMessage({ type: 'out', id: m.id, stream: stream, text: text }); };
   var run;
   try {
+    if (m.trace) {
+      run = pyodide.globals.get('cf_trace');
+      var t = JSON.parse(run(m.code, m.filename, JSON.stringify(m.stdin), 500));
+      self.postMessage({ type: 'done', id: m.id, ok: t.ok, error: t.error, trace: { steps: t.steps, output: t.output, truncated: t.truncated } });
+      return;
+    }
     run = pyodide.globals.get('cf_run');
     var result = JSON.parse(run(m.code, m.filename, JSON.stringify(m.stdin), emit, JSON.stringify(m.calls)));
     self.postMessage({ type: 'done', id: m.id, ok: result.ok, error: result.error, callResults: result.callResults });

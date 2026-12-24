@@ -1,4 +1,4 @@
-import builtins, json, linecache, sys, traceback
+import builtins, json, linecache, reprlib, sys, traceback
 
 
 class _Stream:
@@ -106,4 +106,90 @@ def cf_run(source, filename, stdin_json, emit, calls_json):
             result["callResults"] = [_call(c, namespace) for c in calls]
     finally:
         sys.stdout, sys.stderr, builtins.input = saved
+    return json.dumps(result)
+
+
+class _Stop(BaseException):
+    pass
+
+
+def _show(value, refs):
+    """Short text for a value. Mutable containers get a number so shared references are visible."""
+    if isinstance(value, type):
+        return "class"
+    if callable(value):
+        return "function"
+    try:
+        text = reprlib.repr(value)
+    except Exception:
+        text = "<unprintable>"
+    if isinstance(value, (list, dict, set)):
+        return f"{text}  (object {refs.setdefault(id(value), len(refs) + 1)})"
+    return text
+
+
+def cf_trace(source, filename, stdin_json, limit):
+    """Runs a program while recording every line, the call stack and the variables."""
+    pending = json.loads(stdin_json)
+    steps, written, refs = [], [], {}
+    linecache.cache[filename] = (len(source), None, source.splitlines(True), filename)
+
+    class Recorder(_Stream):
+        def __init__(self):
+            pass
+
+        def write(self, text):
+            written.append(str(text))
+            return len(text)
+
+    def fake_input(prompt=""):
+        written.append(str(prompt))
+        if not pending:
+            raise EOFError("EOF when reading a line")
+        return pending.pop(0)
+
+    def record(frame, event, arg):
+        stack, f = [], frame
+        while f is not None:
+            if f.f_code.co_filename == filename:
+                name = f.f_code.co_name
+                variables = {k: _show(v, refs) for k, v in f.f_locals.items() if not k.startswith(("__", ".")) and type(v).__name__ != "module"}
+                stack.append({"name": "main program" if name == "<module>" else name, "vars": variables})
+            f = f.f_back
+        stack.reverse()
+        if event == "return" and frame.f_code.co_name != "<module>":
+            stack[-1]["returns"] = _show(arg, refs)
+        steps.append({"line": frame.f_lineno, "event": event, "stack": stack, "output": sum(map(len, written))})
+        if len(steps) >= limit:
+            raise _Stop
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != filename:
+            return None
+        if event in ("line", "return"):
+            record(frame, event, arg)
+        return tracer
+
+    saved = sys.stdout, sys.stderr, builtins.input
+    sys.stdout = sys.stderr = Recorder()
+    builtins.input = fake_input
+    result = {"ok": True, "error": None, "truncated": False}
+    try:
+        code = compile(source, filename, "exec")
+        sys.settrace(tracer)
+        try:
+            exec(code, {"__name__": "__main__"})
+        finally:
+            sys.settrace(None)
+    except _Stop:
+        result["truncated"] = True
+    except SystemExit:
+        pass
+    except BaseException as exc:
+        result["ok"] = False
+        result["error"] = _describe(exc, filename)
+    finally:
+        sys.stdout, sys.stderr, builtins.input = saved
+    result["steps"] = steps
+    result["output"] = "".join(written)
     return json.dumps(result)

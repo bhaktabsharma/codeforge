@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Play, RotateCcw, Square, CircleCheck } from 'lucide-react';
+import { Play, RotateCcw, Square, CircleCheck, Footprints } from 'lucide-react';
 import NotFound from './NotFound';
 import { CodeEditor, type EditorLanguage } from '../components/CodeEditor';
 import { Console } from '../components/Console';
@@ -12,6 +12,8 @@ import { loadTask, taskContext } from '../curriculum/tasks';
 import type { Lesson as LessonData } from '../curriculum/types';
 import { evaluate, type CheckOutcome } from '../engine/evaluate';
 import { buildDocument, evaluateWeb } from '../engine/web';
+import { Visualizer } from '../components/Visualizer';
+import type { Trace } from '../runtime/types';
 import { Preview } from '../components/Preview';
 import { AiTutor } from '../components/AiTutor';
 import { RuntimeContext } from '../runtime/context';
@@ -58,6 +60,7 @@ function Lesson({ id }: { id: string }) {
   const [sideWidth, setSideWidth] = useState(420);
   const [consoleHeight, setConsoleHeight] = useState(web ? 380 : 240);
   const attempts = useRef(0);
+  const [traced, setTraced] = useState<{ code: string; trace: Trace } | null>(null);
   const unsaved = useRef<string | null>(null);
   const alive = useRef(true);
 
@@ -121,7 +124,7 @@ function Lesson({ id }: { id: string }) {
     updateCode(value);
     if (run?.error) setRun({ ...run, error: { ...run.error, line: undefined } });
   };
-  const start = () => { setBusy(web || getRuntime(engine).state === 'ready' ? 'running' : 'loading'); setTab('code'); setRun(null); setOutcomes(null); };
+  const start = () => { setBusy(web || getRuntime(engine).state === 'ready' ? 'running' : 'loading'); setTab('code'); setRun(null); setOutcomes(null); setTraced(null); };
   const done = () => { if (alive.current) setBusy(null); };
 
   const onRun = async () => {
@@ -157,6 +160,18 @@ function Lesson({ id }: { id: string }) {
     } finally { done(); }
   };
 
+  const onVisualize = async () => {
+    if (busy) return;
+    start();
+    const source = codeRef.current;
+    try {
+      const result = await getRuntime(engine).run({ code: source, stdin: stdin ? stdin.split('\n') : [], trace: true });
+      if (!alive.current) return;
+      if (result.trace) { setTraced({ code: source, trace: result.trace }); setConsoleHeight((h) => Math.max(h, 420)); }
+      else setRun(result);
+    } finally { done(); }
+  };
+
   const next = order[index + 1];
   const tabClass = (t: typeof tab) => `flex-1 border-b-2 py-2 text-sm ${tab === t ? 'border-accent font-medium' : 'border-transparent text-muted'}`;
 
@@ -173,6 +188,7 @@ function Lesson({ id }: { id: string }) {
             <button type="button" className={button} onClick={() => setConfirmReset(true)} disabled={busy !== null}><RotateCcw className="size-4" aria-hidden="true" />Reset</button>
             {web ? null : busy ? <button type="button" className={button} onClick={() => getRuntime(engine).terminate()}><Square className="size-4" aria-hidden="true" />Stop</button>
               : <button type="button" className={button} onClick={onRun} title="Ctrl+Enter"><Play className="size-4" aria-hidden="true" />Run</button>}
+            {language === 'python' && <button type="button" className={button} onClick={onVisualize} disabled={busy !== null}><Footprints className="size-4" aria-hidden="true" />Visualize</button>}
             <button type="button" onClick={onCheck} disabled={busy !== null} className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-onaccent disabled:opacity-50">
               <CircleCheck className="size-4" aria-hidden="true" />Check answer
             </button>
@@ -207,6 +223,7 @@ function Lesson({ id }: { id: string }) {
           <Splitter axis="y" label={web ? 'Resize preview' : 'Resize console'} value={consoleHeight} min={120} max={520} onChange={setConsoleHeight} />
           <div style={{ height: consoleHeight }} className="max-h-[55%] shrink-0">
             {web ? <Preview html={buildDocument(code, lesson)} outcomes={outcomes} />
+              : traced ? <Visualizer key={traced.code} code={traced.code} trace={traced.trace} onClose={() => setTraced(null)} />
               : <Console language={language} busy={busy} run={run} outcomes={outcomes} onClear={() => { setRun(null); setOutcomes(null); }} />}
           </div>
         </div>

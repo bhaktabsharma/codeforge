@@ -4,7 +4,12 @@ export type RunStatus = 'ok' | 'error' | 'timeout' | 'output-limit' | 'cancelled
 export interface CallSpec { index: number; fn: string; args: unknown[]; expect: unknown; tolerance?: number }
 export interface CallResult { index: number; passed: boolean; actual?: unknown; error?: string }
 export interface RuntimeError { name: string; message: string; line?: number; traceback?: string }
+export interface TraceStep { line: number; event: string; output: number; stack: { name: string; vars: Record<string, string>; returns?: string }[] }
+export interface Trace { steps: TraceStep[]; output: string; truncated: boolean }
+
 export interface RunRequest {
+  /** Python only: record each step instead of just running. */
+  trace?: boolean;
   code: string;
   filename?: string;
   stdin?: string[];
@@ -23,6 +28,7 @@ export interface RunResult {
   truncated: boolean;
   error?: RuntimeError;
   callResults?: CallResult[];
+  trace?: Trace;
   /** Why the runtime itself failed (status "unavailable"). */
   message?: string;
 }
