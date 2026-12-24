@@ -34,7 +34,8 @@ const type = async (code) => {
   await page.keyboard.press('Control+V');
   // Pasting is asynchronous, so wait for the last line to arrive before going on.
   const last = code.trimEnd().split('\n').at(-1).trim();
-  await page.waitForFunction((text) => document.querySelector('.view-lines')?.textContent.replaceAll('\u00a0', ' ').includes(text), last);
+  // Long lines wrap into several rows, so compare without any whitespace.
+  await page.waitForFunction((text) => document.querySelector('.view-lines')?.textContent.replace(/\s/g, '').includes(text.replace(/\s/g, '')), last);
 };
 const open = async (lesson) => { await page.goto(`${BASE}#/learn/python.beginner.c01.${lesson}`); await editorReady(); };
 const pass = async (code) => {
@@ -95,7 +96,7 @@ try {
   });
   await step('no sideways scrolling on a phone', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const hash of ['', '#/dashboard', '#/languages', '#/languages/python', '#/learn/python.beginner.c01.l01', '#/learn/css.beginner.c01.l01', '#/practice', '#/practice/quiz/python.beginner.c01', '#/projects', '#/achievements', '#/settings']) {
+    for (const hash of ['', '#/dashboard', '#/languages', '#/languages/python', '#/learn/python.beginner.c01.l01', '#/learn/css.beginner.c01.l01', '#/practice', '#/practice/quiz/python.beginner.c01', '#/projects', '#/achievements', '#/security', '#/handbook', '#/settings']) {
       await page.goto(BASE + hash); await page.waitForTimeout(500);
       const width = await page.evaluate(() => document.documentElement.scrollWidth);
       if (width > 390) throw new Error(`${hash || 'landing'} is ${width}px wide`);

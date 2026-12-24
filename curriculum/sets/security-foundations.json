@@ -1,0 +1,642 @@
+{
+ "id": "foundations",
+ "kind": "security",
+ "title": "Secure programming foundations",
+ "summary": "Defensive exercises on made-up data. Each one fixes a real class of weakness.",
+ "language": "python",
+ "steps": [
+  {
+   "id": "security.foundations.1",
+   "title": "Password strength",
+   "description": "Score a password without storing it.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Score a password without storing it."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Length matters most, then variety."
+    }
+   ],
+   "steps": [
+    "`score(password)` gives one point each for: 12 or more characters, both letter cases, a digit, a symbol."
+   ],
+   "starter": "def score(password):\n    return len(password)\n",
+   "solution": "def score(password):\n    checks = [len(password) >= 12, any(c.islower() for c in password) and any(c.isupper() for c in password), any(c.isdigit() for c in password), any(not c.isalnum() for c in password)]\n    return sum(checks)\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Each rule is a true or false test.",
+    "Use `any()` with a loop over characters.",
+    "`sum([True, False])` is 1."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "weak",
+     "fn": "score",
+     "args": [
+      "abc"
+     ],
+     "expect": 0
+    },
+    {
+     "type": "call",
+     "label": "long, two cases",
+     "fn": "score",
+     "args": [
+      "Abcdefghijkl"
+     ],
+     "expect": 2
+    },
+    {
+     "type": "call",
+     "label": "all four",
+     "fn": "score",
+     "args": [
+      "Abcdefghij1!"
+     ],
+     "expect": 4
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.2",
+   "title": "Hashing passwords",
+   "description": "Store a salted, deliberately slow hash, never the password.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Store a salted, deliberately slow hash, never the password."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "A **salt** makes equal passwords hash differently, and repeating the hash makes guessing slower. This exercise shows the idea. Real systems must use a vetted function (Argon2, scrypt, bcrypt or PBKDF2) through a maintained library, which this browser Python does not include."
+    }
+   ],
+   "steps": [
+    "`hash_password(password, salt)`: start with `(salt + password).encode()`, apply SHA-256 1000 times, return hex.",
+    "`verify` compares with `hmac.compare_digest`."
+   ],
+   "starter": "import hashlib, hmac\n\ndef hash_password(password, salt):\n    return password\n\ndef verify(password, salt, stored):\n    return password == stored\n",
+   "solution": "import hashlib, hmac\n\ndef hash_password(password, salt):\n    digest = (salt + password).encode()\n    for _ in range(1000):\n        digest = hashlib.sha256(digest).digest()\n    return digest.hex()\n\ndef verify(password, salt, stored):\n    return hmac.compare_digest(hash_password(password, salt), stored)\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "The hash function works on bytes.",
+    "`digest = hashlib.sha256(digest).digest()` inside a loop.",
+    "Hash the attempt, then compare the two hex strings."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "hashes",
+     "fn": "hash_password",
+     "args": [
+      "correct horse",
+      "a1b2"
+     ],
+     "expect": "87e1665497d38a08481e9fc630e29e334375ae5693869224ccbd166d82d55107"
+    },
+    {
+     "type": "call",
+     "label": "accepts the right password",
+     "fn": "verify",
+     "args": [
+      "correct horse",
+      "a1b2",
+      "87e1665497d38a08481e9fc630e29e334375ae5693869224ccbd166d82d55107"
+     ],
+     "expect": true
+    },
+    {
+     "type": "call",
+     "label": "rejects a wrong one",
+     "fn": "verify",
+     "args": [
+      "wrong",
+      "a1b2",
+      "87e1665497d38a08481e9fc630e29e334375ae5693869224ccbd166d82d55107"
+     ],
+     "expect": false
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.3",
+   "title": "Validate a URL",
+   "description": "Allow only the destinations you mean to.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Allow only the destinations you mean to."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "String matching is easy to fool. Parse the URL and compare the **hostname** exactly."
+    }
+   ],
+   "steps": [
+    "`is_safe(url)` is True only for `https` on `example.com` or `docs.example.com`."
+   ],
+   "starter": "def is_safe(url):\n    return \"example.com\" in url\n",
+   "solution": "from urllib.parse import urlparse\n\ndef is_safe(url):\n    parts = urlparse(url)\n    return parts.scheme == \"https\" and parts.hostname in (\"example.com\", \"docs.example.com\")\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "`in` matches anywhere in the text.",
+    "Use `urlparse`.",
+    "Check `.scheme` and `.hostname`."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "allowed",
+     "fn": "is_safe",
+     "args": [
+      "https://example.com/a"
+     ],
+     "expect": true
+    },
+    {
+     "type": "call",
+     "label": "plain http",
+     "fn": "is_safe",
+     "args": [
+      "http://example.com"
+     ],
+     "expect": false
+    },
+    {
+     "type": "call",
+     "label": "look-alike",
+     "fn": "is_safe",
+     "args": [
+      "https://example.com.evil.test"
+     ],
+     "expect": false
+    },
+    {
+     "type": "call",
+     "label": "user-info trick",
+     "fn": "is_safe",
+     "args": [
+      "https://example.com@evil.test/"
+     ],
+     "expect": false
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "is_safe",
+     "args": [
+      "javascript:alert(1)//example.com"
+     ],
+     "expect": false,
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.4",
+   "title": "Escape output",
+   "description": "Stop user text becoming page markup.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Stop user text becoming page markup."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Cross-site scripting happens when input is placed in HTML unescaped. `html.escape` turns markup characters into harmless text."
+    }
+   ],
+   "steps": [
+    "Fix `comment(name, text)` so neither value can add markup."
+   ],
+   "starter": "def comment(name, text):\n    return f\"<p><b>{name}</b>: {text}</p>\"\n",
+   "solution": "from html import escape\n\ndef comment(name, text):\n    return f\"<p><b>{escape(name)}</b>: {escape(text)}</p>\"\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Both values come from a user.",
+    "Import `escape` from `html`.",
+    "Wrap each value before placing it."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "normal text",
+     "fn": "comment",
+     "args": [
+      "Asha",
+      "hi"
+     ],
+     "expect": "<p><b>Asha</b>: hi</p>"
+    },
+    {
+     "type": "call",
+     "label": "markup is escaped",
+     "fn": "comment",
+     "args": [
+      "x",
+      "<i>"
+     ],
+     "expect": "<p><b>x</b>: &lt;i&gt;</p>"
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "comment",
+     "args": [
+      "<b>",
+      "a&b"
+     ],
+     "expect": "<p><b>&lt;b&gt;</b>: a&amp;b</p>",
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.5",
+   "title": "Allow-list input",
+   "description": "Accept only what is valid.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Accept only what is valid."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Listing what is allowed is safer than listing what is forbidden. `re.fullmatch` must match the whole text."
+    }
+   ],
+   "steps": [
+    "`valid(name)`: 3 to 16 characters, lower-case letters, digits or `_`, starting with a letter."
+   ],
+   "starter": "def valid(name):\n    return len(name) > 2\n",
+   "solution": "import re\n\ndef valid(name):\n    return re.fullmatch(r\"[a-z][a-z0-9_]{2,15}\", name) is not None\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Describe the whole name as one pattern.",
+    "First a letter, then 2 to 15 more.",
+    "Use `re.fullmatch`, not `re.match`."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "good",
+     "fn": "valid",
+     "args": [
+      "asha_1"
+     ],
+     "expect": true
+    },
+    {
+     "type": "call",
+     "label": "starts with a digit",
+     "fn": "valid",
+     "args": [
+      "1abc"
+     ],
+     "expect": false
+    },
+    {
+     "type": "call",
+     "label": "too short",
+     "fn": "valid",
+     "args": [
+      "ab"
+     ],
+     "expect": false
+    },
+    {
+     "type": "call",
+     "label": "space",
+     "fn": "valid",
+     "args": [
+      "a b"
+     ],
+     "expect": false
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "valid",
+     "args": [
+      "abc\n"
+     ],
+     "expect": false,
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.6",
+   "title": "Parameterized queries",
+   "description": "Keep data out of the query text.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Keep data out of the query text."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "SQL injection happens when input is glued into a statement. A **placeholder** `?` sends the value separately."
+    }
+   ],
+   "steps": [
+    "`find_user(name)` returns a pair: the query with `?`, and a list of parameters."
+   ],
+   "starter": "def find_user(name):\n    return \"SELECT * FROM users WHERE name = '\" + name + \"'\", []\n",
+   "solution": "def find_user(name):\n    return \"SELECT * FROM users WHERE name = ?\", [name]\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "The query text should never change.",
+    "Put `?` where the value goes.",
+    "Return the value in the list."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "placeholder",
+     "fn": "find_user",
+     "args": [
+      "asha"
+     ],
+     "expect": [
+      "SELECT * FROM users WHERE name = ?",
+      [
+       "asha"
+      ]
+     ]
+    },
+    {
+     "type": "call",
+     "label": "hostile input stays data",
+     "fn": "find_user",
+     "args": [
+      "' OR '1'='1"
+     ],
+     "expect": [
+      "SELECT * FROM users WHERE name = ?",
+      [
+       "' OR '1'='1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.7",
+   "title": "Access control",
+   "description": "Check permission on the server side.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Check permission on the server side."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Hiding a link is not protection. Every request must check **who** asks for **which** object."
+    }
+   ],
+   "steps": [
+    "`can_view(user, doc)`: admins see all, others only documents they own, and `None` (not signed in) sees nothing."
+   ],
+   "starter": "def can_view(user, doc):\n    return True\n",
+   "solution": "def can_view(user, doc):\n    if user is None:\n        return False\n    return user[\"role\"] == \"admin\" or doc[\"owner\"] == user[\"id\"]\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Deny first.",
+    "Handle `None` before reading keys.",
+    "Admin or owner."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "owner",
+     "fn": "can_view",
+     "args": [
+      {
+       "id": 1,
+       "role": "user"
+      },
+      {
+       "owner": 1
+      }
+     ],
+     "expect": true
+    },
+    {
+     "type": "call",
+     "label": "someone else",
+     "fn": "can_view",
+     "args": [
+      {
+       "id": 2,
+       "role": "user"
+      },
+      {
+       "owner": 1
+      }
+     ],
+     "expect": false
+    },
+    {
+     "type": "call",
+     "label": "admin",
+     "fn": "can_view",
+     "args": [
+      {
+       "id": 9,
+       "role": "admin"
+      },
+      {
+       "owner": 1
+      }
+     ],
+     "expect": true
+    },
+    {
+     "type": "call",
+     "label": "anonymous",
+     "fn": "can_view",
+     "args": [
+      null,
+      {
+       "owner": 1
+      }
+     ],
+     "expect": false
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.8",
+   "title": "Analyze a log",
+   "description": "Find repeated failed sign-ins.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Find repeated failed sign-ins."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "Counting events per source is the start of detection."
+    }
+   ],
+   "steps": [
+    "Lines look like `FAIL user=asha ip=10.0.0.5`.",
+    "`suspects(lines, limit)` returns, sorted, the addresses with at least `limit` failures."
+   ],
+   "starter": "def suspects(lines, limit):\n    return []\n",
+   "solution": "def suspects(lines, limit):\n    counts = {}\n    for line in lines:\n        if line.startswith(\"FAIL\"):\n            ip = line.split(\"ip=\")[1]\n            counts[ip] = counts.get(ip, 0) + 1\n    return sorted(ip for ip, n in counts.items() if n >= limit)\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Only count lines starting with FAIL.",
+    "Split on `ip=`.",
+    "Use a dictionary of counts."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "finds one",
+     "fn": "suspects",
+     "args": [
+      [
+       "FAIL user=a ip=10.0.0.5",
+       "OK user=a ip=10.0.0.5",
+       "FAIL user=b ip=10.0.0.5",
+       "FAIL user=c ip=10.0.0.9"
+      ],
+      2
+     ],
+     "expect": [
+      "10.0.0.5"
+     ]
+    },
+    {
+     "type": "call",
+     "label": "none",
+     "fn": "suspects",
+     "args": [
+      [],
+      1
+     ],
+     "expect": []
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "suspects",
+     "args": [
+      [
+       "FAIL user=a ip=2",
+       "FAIL user=a ip=1"
+      ],
+      1
+     ],
+     "expect": [
+      "1",
+      "2"
+     ],
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "security.foundations.9",
+   "title": "Safe file paths",
+   "description": "Keep file access inside one folder.",
+   "minutes": 15,
+   "xp": 25,
+   "objectives": [
+    "Keep file access inside one folder."
+   ],
+   "concepts": [
+    {
+     "type": "p",
+     "text": "`..` in a file name can escape the intended folder. Normalize first, then check the result."
+    }
+   ],
+   "steps": [
+    "`safe_path(base, name)` returns the full path, or `None` if it would leave `base`."
+   ],
+   "starter": "import posixpath\n\ndef safe_path(base, name):\n    return base + \"/\" + name\n",
+   "solution": "import posixpath\n\ndef safe_path(base, name):\n    path = posixpath.normpath(posixpath.join(base, name))\n    return path if path.startswith(base + \"/\") else None\n",
+   "mistakes": [
+    "Changing many things at once. Test after each small change."
+   ],
+   "hints": [
+    "Look at the path after `..` is resolved.",
+    "Use `posixpath.join` and `normpath`.",
+    "Require `base + \"/\"` as the start."
+   ],
+   "checks": [
+    {
+     "type": "call",
+     "label": "normal file",
+     "fn": "safe_path",
+     "args": [
+      "/srv/files",
+      "a.txt"
+     ],
+     "expect": "/srv/files/a.txt"
+    },
+    {
+     "type": "call",
+     "label": "climbing out",
+     "fn": "safe_path",
+     "args": [
+      "/srv/files",
+      "../etc/passwd"
+     ],
+     "expect": null
+    },
+    {
+     "type": "call",
+     "label": "absolute",
+     "fn": "safe_path",
+     "args": [
+      "/srv/files",
+      "/etc/passwd"
+     ],
+     "expect": null
+    },
+    {
+     "type": "call",
+     "label": "h",
+     "fn": "safe_path",
+     "args": [
+      "/srv/files",
+      "../files2/x"
+     ],
+     "expect": null,
+     "hidden": true
+    }
+   ]
+  }
+ ]
+}

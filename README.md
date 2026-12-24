@@ -2,73 +2,70 @@
 
 > Learn by building. Master by doing.
 
-A free, open-source, browser-based platform for learning programming and then cybersecurity by writing real code. No account, no video lectures, no IDE to install.
+A free, open-source, browser-based platform for learning programming, then defensive security, by writing real code. No account, no video lectures, no IDE to install.
 
 - Site: https://bhaktabsharma.github.io/codeforge/
 - Source: https://github.com/bhaktabsharma/codeforge
 
-## Status: early development
+![Landing page](docs/screenshots/landing.png)
+![Python lesson](docs/screenshots/lesson.png)
+![CSS lesson with live preview](docs/screenshots/css.png)
 
-Milestone 03 (first curricula) is the current build. **The Python, HTML and CSS beginner levels are published** (44 lessons); everything else in the catalogue is still an outline.
+## Features
 
-All 30 planned languages and technologies are listed on the site with an honest status:
+Monaco editor, Python, JavaScript, SQL, HTML and CSS in the browser, behaviour-based answer checks, error explanations, three-level hints, chapter quizzes, projects, coding challenges, security exercises, achievements, local progress with export and import, light and dark themes, and an optional AI tutor.
 
-| Status | Meaning |
-| --- | --- |
-| Available | Every planned lesson is published and the runtime is implemented and tested. |
-| In development | Some lessons or part of the runtime exist. |
-| Planned | Only the outline exists. |
+## Language support
 
-Today: 0 available, 3 in development (Python, HTML, CSS), 27 planned. Status is computed from the repository contents, so it cannot drift from the code (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
+30 languages and technologies are listed on the site with a status derived from the repository.
 
-| Milestone | Scope | State |
+| Language | Published lessons | Status |
 | --- | --- | --- |
-| 01 | Foundation: shell, catalogue, roadmap, local progress | Built |
-| 02 | Lesson engine, Monaco editor, Python runtime | Built |
-| 03 | Python, HTML, CSS beginner curricula | Built |
-| 04 | Practice engine, projects, achievements | Not started |
-| 05 | Optional AI assistant (bring your own key, local models, hosted) | Not started |
-| 06 | Language expansion | Not started |
-| 07 | Cybersecurity academy | Not started |
-| 08 | Hardening and release | Not started |
+| Python | Beginner level (23) | In development |
+| HTML | Beginner level (12) | In development |
+| CSS | Beginner level (9) | In development |
+| SQL | Beginner level (9) | In development |
+| JavaScript | First two chapters (7) | In development |
+| 25 others | Outline only | Planned |
 
-The interface has been checked in headless Chromium (desktop and phone widths). Firefox and Safari have not been tested. Screenshots are not yet added.
+Also: 14 chapter quizzes, 3 projects, 4 challenges and 9 security exercises.
 
 ## Develop
 
-Requires Node.js 22 or later.
+Node.js 22 or later.
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:5173/codeforge/
-npm test           # unit, component and real-Python tests
+npm test
 npm run typecheck
-npm run build      # production build into dist/
-npm run preview    # serve the production build
+npm run build && npm run preview
 npx playwright-core install chromium   # once
 npm run e2e        # browser test of the production build
 ```
 
+## AI tutor (optional)
+
+Off by default. In **Settings**, choose OpenAI, Gemini, Groq, OpenRouter, Ollama or another OpenAI-compatible server, then a model and (if needed) a key. The key stays in your browser. For Ollama set `OLLAMA_ORIGINS` to the site address. A hosted backend can be deployed separately: see [server/README.md](server/README.md). Provider terms, limits and free tiers change; check them yourself.
+
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which type-checks, tests, builds and publishes to GitHub Pages. One-time setup: **Settings > Pages > Source: GitHub Actions**. Build for another host with `VITE_BASE=/ npm run build`.
+Pushing to `main` tests, builds and publishes through GitHub Actions. Once: **Settings > Pages > Source: GitHub Actions**. For another host: `VITE_BASE=/ npm run build`.
 
-## Adding a lesson
+## Contribute
 
-Add `curriculum/<language>/<level>/chapter-NN/lesson-NN.json`. The path must match an id in the outline (`src/data/outlines.ts`) and the title must match too. `npm test` validates the file, checks that your `solution` passes and that the `starter` does not. See the existing files for the format.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Downloads
+## Roadmap
 
-A lesson page loads the editor (about 4 MB) and, for Python, the runtime (about 13 MB) on first use, both from this site. Sizes are uncompressed.
+Built (first version): foundation, lesson engine, first curricula, practice and projects, AI tutor, JavaScript and SQL, security exercises, release material.
 
-## Privacy
+Next: finish JavaScript beginner; intermediate and advanced levels; runtimes for further languages; more security topics; stronger runtime isolation; execution visualizations; code formatting and multi-file exercises; Firefox and Safari testing.
 
-Progress is stored in your browser (IndexedDB) and never sent anywhere. Export and import it from Settings. There is no account system and no cross-device sync.
+## Privacy and limits
 
-## Contributing
+Progress stays in your browser. There is no sync. Learner code is run in workers or script-free frames, which are **not** a complete security boundary: run only code you trust.
 
-Contribution guidelines and the curriculum authoring guide arrive with milestone 08. Until then, open an issue to discuss changes first.
+## Maintainer and license
 
-## License
-
-MIT. See [LICENSE](LICENSE).
+[@bhaktabsharma](https://github.com/bhaktabsharma). MIT, see [LICENSE](LICENSE).

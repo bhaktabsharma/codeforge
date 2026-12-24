@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun, TriangleAlert, X } from 'lucide-react';
@@ -69,11 +69,6 @@ export default function AppShell() {
                   className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${isActive ? 'bg-surface2 text-fg' : 'text-muted hover:bg-surface2/60 hover:text-fg'} ${collapsed ? 'md:justify-center md:px-0' : ''}`}>
                   <n.icon className="size-[1.1rem] shrink-0" aria-hidden="true" />
                   <span className={collapsed ? 'md:sr-only' : ''}>{n.label}</span>
-                  {n.milestone && (
-                    <span className={`ml-auto rounded border border-dashed border-line px-1.5 text-[0.7rem] text-muted ${collapsed ? 'md:sr-only' : ''}`} title={`Planned for milestone ${n.milestone}`}>
-                      M{n.milestone}<span className="sr-only"> (planned for milestone {n.milestone})</span>
-                    </span>
-                  )}
                 </NavLink>
               </li>
             ))}
@@ -126,7 +121,7 @@ export default function AppShell() {
 
         <main id="main" ref={mainRef} tabIndex={-1} className={workspace ? 'min-w-0 flex-1 outline-none' : 'mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-8'}>
           <motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
-            <Outlet />
+            <Suspense fallback={<p className="p-8 text-muted">Loading</p>}><Outlet /></Suspense>
           </motion.div>
         </main>
       </div>

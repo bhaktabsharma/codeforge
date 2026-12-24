@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 import type { TaskSet } from '../curriculum/tasks';
 import { useProgress } from '../lib/progress-context';
 
-export function TaskSetCard({ set }: { set: TaskSet }) {
+export function TaskSetCard({ set, heading: Heading = 'h3' }: { set: TaskSet; heading?: 'h2' | 'h3' }) {
   const { snapshot, status } = useProgress();
   const done = new Set(snapshot.lessons.map((l) => l.lessonId));
   return (
     <article className="rounded-lg border border-line bg-surface p-4">
-      <h3 className="font-semibold">{set.title}</h3>
+      <Heading className="font-semibold">{set.title}</Heading>
       <p className="text-sm text-muted">{set.summary}</p>
       <ol className="mt-3 divide-y divide-line text-sm">
         {set.steps.map((step, i) => {

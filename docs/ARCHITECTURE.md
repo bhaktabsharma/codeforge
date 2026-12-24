@@ -1,4 +1,4 @@
-# Architecture (milestone 03)
+# Architecture (0.8.0)
 
 CODEFORGE is a static single-page app (React, TypeScript, Vite, Tailwind). The same repository produces the public site; GitHub Actions rebuilds and deploys it on every push to `main`, so the repo and https://bhaktabsharma.github.io/codeforge/ cannot describe different products.
 
@@ -45,6 +45,18 @@ Lesson JSON --parseLesson--> workspace --code--> WorkerRuntime --postMessage--> 
 
 `src/engine/web.ts`. Structure checks parse the code with `DOMParser`. Style checks render it in a hidden frame with `sandbox="allow-same-origin"` and **no** `allow-scripts`, then read computed styles. The visible preview uses `sandbox=""`. A content security policy in both blocks network loads. Style checks need a real browser, so `npm run e2e` is what verifies CSS lessons.
 
+## Practice, projects and security
+
+Quizzes are JSON in `curriculum/quizzes`. Projects, challenges and security exercises share one format in `curriculum/sets` and use the lesson workspace. Achievements are derived from stored completions (`src/engine/achievements.ts`), so none can be granted by clicking.
+
+## More runtimes
+
+`src/runtime/browser.ts` creates one worker runtime per language. JavaScript gets a fresh worker after every run. SQL creates a new in-memory database each run. SQLite (sql.js) and Pyodide are copied from `node_modules` into the build.
+
+## AI tutor
+
+`src/ai` speaks the OpenAI chat-completions format, so providers differ only by address. Likely secrets are redacted before sending, replies are shown as text and never applied. `server/ai-proxy.js` is the optional hosted backend; its Origin check is not authentication, so set a quota and a provider spending cap.
+
 ## Not built yet
 
-Intermediate and advanced curriculum, practice engine (M4), AI assistant (M5), other runtimes (M6), cybersecurity academy (M7), release hardening (M8). Code formatting, multi-file lessons and concept visualizations are also outstanding.
+Runtimes for the other 25 catalogue entries, intermediate and advanced curriculum, execution visualizations, code formatting, multi-file exercises, stronger runtime isolation, cloud sync.

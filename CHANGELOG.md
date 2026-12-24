@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0 (unreleased): Milestones 07 and 08
+
+- Nine defensive security exercises, developer handbook, lazy-loaded pages, contribution and community files, screenshots.
+
+## 0.6.0: Milestone 06
+
+- JavaScript (web worker) and SQL (SQLite in WebAssembly) runtimes, 7 JavaScript and 9 SQL lessons.
+
+## 0.5.0: Milestone 05
+
+- Optional AI tutor with several providers or a local model, redaction of likely secrets, separate hosted backend.
+
+## 0.4.0: Milestone 04
+
+- Chapter quizzes, coding challenges, three projects, achievements.
+
 ## 0.3.0 (unreleased): Milestone 03, HTML and CSS
 
 - Twelve HTML and nine CSS beginner lessons, with a live preview.

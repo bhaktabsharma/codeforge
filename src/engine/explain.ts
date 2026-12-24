@@ -7,7 +7,7 @@ export type Rule = [name: string, pattern: RegExp | null, build: (m: RegExpMatch
 const t = (what: string, why: string, concept: string, fix: string, avoid: string): Text => ({ what, why, concept, fix, avoid });
 
 // Specific rules come before the general rule for the same error name.
-const RULES: Rule[] = [
+export const RULES: Rule[] = [
   ['SyntaxError', /unterminated .*string/, () => t('A piece of text was opened but never closed.', 'A quote is missing at the end of a string.', 'Strings', 'Add the matching quote at the end of the text.', 'Type both quotes first, then fill in the text.')],
   ['SyntaxError', /never closed|unexpected EOF/, () => t('A bracket was opened but never closed.', 'Every (, [ and { needs its partner.', 'Brackets in expressions', 'Add the missing closing bracket.', 'Type brackets in pairs.')],
   ['SyntaxError', /expected ':'/, () => t('Python expected a colon.', 'Lines that start a block (if, for, while, def) must end with a colon.', 'Code blocks', 'Add : at the end of the line.', 'Check the end of every line that introduces a block.')],
@@ -29,7 +29,7 @@ const RULES: Rule[] = [
   ['RecursionError', null, () => t('A function called itself too many times.', 'There is no reachable base case.', 'Recursion', 'Add a condition that stops the recursion.', 'Write the base case first.')],
 ];
 
-const JS_RULES: Rule[] = [
+export const JS_RULES: Rule[] = [
   ['ReferenceError', /(.+?) is not defined/, (m) => t(`JavaScript does not know the name "${m?.[1]}".`, 'It is misspelled or used before it is declared.', 'Variables and scope', 'Check the spelling and declare it with const or let.', 'Declare before use.')],
   ['TypeError', /constant/, () => t('A const was assigned a second time.', 'const names cannot be reassigned.', 'const and let', 'Use let if the value must change.', 'Choose let only when you need to reassign.')],
   ['TypeError', /not a function/, () => t('Something that is not a function was called.', 'The name is misspelled or holds another kind of value.', 'Functions', 'Check the spelling and the type of the value.', 'Check what a name holds before calling it.')],

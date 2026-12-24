@@ -62,10 +62,10 @@ describe('public pages', () => {
     expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(7);
   });
 
-  it.each(NAV.filter((n) => n.milestone))('labels the unbuilt page $label as planned', async (item) => {
+  it.each(NAV)('the navigation entry $label opens a real page', async (item) => {
     renderAt(item.path);
-    expect(await screen.findByRole('heading', { level: 1, name: item.label })).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(`Planned for milestone ${item.milestone}`))).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Page not found' })).toBeNull();
   });
 
   it('dashboard shows zeroed stats and empty states', async () => {

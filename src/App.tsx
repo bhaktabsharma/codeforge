@@ -1,4 +1,9 @@
-import type { ReactNode } from 'react';
+import { lazy, type ReactNode } from 'react';
+
+// The heavier pages load when first visited.
+const Lesson = lazy(() => import('./pages/Lesson'));
+const Quiz = lazy(() => import('./pages/Quiz'));
+const Handbook = lazy(() => import('./pages/Handbook'));
 import { MotionConfig } from 'framer-motion';
 import { Route, Routes } from 'react-router-dom';
 import AppShell from './components/AppShell';
@@ -7,15 +12,12 @@ import Dashboard from './pages/Dashboard';
 import Languages from './pages/Languages';
 import LanguageDetail from './pages/LanguageDetail';
 import Roadmap from './pages/Roadmap';
-import ComingSoon from './pages/ComingSoon';
 import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
-import Lesson from './pages/Lesson';
 import Practice from './pages/Practice';
-import Quiz from './pages/Quiz';
 import Projects from './pages/Projects';
 import Achievements from './pages/Achievements';
-import { NAV } from './data/nav';
+import Security from './pages/Security';
 import { PrefsProvider, usePrefs } from './lib/prefs';
 import { ProgressProvider } from './lib/progress-context';
 import { ToastProvider } from './lib/toast';
@@ -52,7 +54,8 @@ export function AppRoutes() {
         <Route path="practice/quiz/:quizId" element={<Quiz />} />
         <Route path="projects" element={<Projects />} />
         <Route path="achievements" element={<Achievements />} />
-        {NAV.filter((n) => n.milestone).map((n) => <Route key={n.path} path={n.path.slice(1)} element={<ComingSoon path={n.path} />} />)}
+        <Route path="security" element={<Security />} />
+        <Route path="handbook" element={<Handbook />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />
       </Route>
