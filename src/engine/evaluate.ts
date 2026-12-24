@@ -7,7 +7,7 @@ export interface Evaluation { passed: boolean; run: RunResult; outcomes: CheckOu
 export const normalizeOutput = (s: string) => s.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n+$/, '');
 const diff = (expected: string, got: string) => `Expected:\n${normalizeOutput(expected)}\n\nYour output:\n${normalizeOutput(got) || '(nothing)'}`;
 
-const COMMENTS = { python: /^\s*#.*$/gm, html: /<!--[\s\S]*?-->/g, css: /\/\*[\s\S]*?\*\//g };
+const COMMENTS = { python: /^\s*#.*$/gm, html: /<!--[\s\S]*?-->/g, css: /\/\*[\s\S]*?\*\//g, javascript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, sql: /--.*$|\/\*[\s\S]*?\*\//gm };
 
 export function sourceCheck(check: Extract<Check, { type: 'source' }>, code: string, kind: keyof typeof COMMENTS = 'python'): boolean {
   const withoutComments = code.replace(COMMENTS[kind], '');
@@ -15,9 +15,9 @@ export function sourceCheck(check: Extract<Check, { type: 'source' }>, code: str
 }
 
 /** Checks behaviour by running the code; source patterns are only a supplement. */
-export async function evaluate(runtime: RuntimeAdapter, lesson: Pick<Lesson, 'checks' | 'stdin'>, code: string): Promise<Evaluation> {
+export async function evaluate(runtime: RuntimeAdapter, lesson: Pick<Lesson, 'checks' | 'stdin' | 'setup' | 'verify'>, code: string, kind: 'python' | 'javascript' | 'sql' = 'python'): Promise<Evaluation> {
   const calls = lesson.checks.flatMap((c, index) => (c.type === 'call' ? [{ index, fn: c.fn, args: c.args, expect: c.expect, tolerance: c.tolerance }] : []));
-  const run = await runtime.run({ code, stdin: lesson.stdin, calls });
+  const run = await runtime.run({ code, stdin: lesson.stdin, calls, setup: lesson.setup, verify: lesson.verify });
   const outcomes: CheckOutcome[] = [];
 
   for (const [index, check] of lesson.checks.entries()) {
@@ -25,7 +25,7 @@ export async function evaluate(runtime: RuntimeAdapter, lesson: Pick<Lesson, 'ch
     const add = (passed: boolean, detail?: string) => outcomes.push({
       label: hidden ? `Hidden test ${index + 1}` : check.label, hidden, passed, detail: passed || hidden ? undefined : detail,
     });
-    if (check.type === 'source') add(sourceCheck(check, code), check.message);
+    if (check.type === 'source') add(sourceCheck(check, code, kind), check.message);
     else if (run.status !== 'ok') add(false, run.status === 'error' ? 'Fix the error first, then check again.' : 'The program did not finish, so this could not be checked.');
     else if (check.type === 'stdout') add(normalizeOutput(run.stdout) === normalizeOutput(check.equals), diff(check.equals, run.stdout));
     else if (check.type === 'call') {

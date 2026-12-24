@@ -7,3 +7,9 @@ mkdirSync(to, { recursive: true });
 for (const file of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json']) {
   copyFileSync(new URL(file, from), new URL(file, to));
 }
+
+const sqlTo = new URL('../public/sqljs/', import.meta.url);
+mkdirSync(sqlTo, { recursive: true });
+for (const file of ['sql-wasm.js', 'sql-wasm.wasm']) {
+  copyFileSync(new URL(`../node_modules/sql.js/dist/${file}`, import.meta.url), new URL(file, sqlTo));
+}

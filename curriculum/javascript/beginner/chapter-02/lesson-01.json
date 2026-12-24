@@ -1,0 +1,48 @@
+{
+ "id": "javascript.beginner.c02.l01",
+ "title": "Variables and constants",
+ "description": "Declare names with const and let.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Declare names with const and let."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`const` cannot be reassigned. `let` can."
+  },
+  {
+   "type": "code",
+   "text": "let lives = 3;\nlives = 2;"
+  }
+ ],
+ "steps": [
+  "Make a constant `MAX` of 100.",
+  "Change `score` to 25 and log it again, then log `MAX`."
+ ],
+ "starter": "const score = 10;\nconsole.log(score);\n",
+ "solution": "const MAX = 100;\nlet score = 10;\nconsole.log(score);\nscore = 25;\nconsole.log(score);\nconsole.log(MAX);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which keyword allows change?",
+  "Use `let` for score.",
+  "`const LIMIT = 5;` declares a constant."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Logs 10, 25, 100",
+   "equals": "10\n25\n100"
+  },
+  {
+   "type": "source",
+   "label": "Declares MAX with const",
+   "pattern": "const\\s+MAX\\s*=",
+   "min": 1,
+   "message": "Declare MAX with const."
+  }
+ ]
+}

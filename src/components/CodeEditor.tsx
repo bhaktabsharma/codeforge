@@ -1,7 +1,7 @@
 import { Component, Suspense, lazy, type ReactNode } from 'react';
 
-export type EditorLanguage = 'python' | 'html' | 'css';
-const NAMES: Record<EditorLanguage, string> = { python: 'Python', html: 'HTML', css: 'CSS' };
+export type EditorLanguage = 'python' | 'javascript' | 'sql' | 'html' | 'css';
+const NAMES: Record<EditorLanguage, string> = { python: 'Python', javascript: 'JavaScript', sql: 'SQL', html: 'HTML', css: 'CSS' };
 
 export interface EditorProps {
   language: EditorLanguage;

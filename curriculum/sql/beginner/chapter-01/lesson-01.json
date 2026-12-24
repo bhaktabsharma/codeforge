@@ -1,0 +1,41 @@
+{
+ "id": "sql.beginner.c01.l01",
+ "title": "Tables, rows and keys",
+ "description": "Read every column of a table.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Read every column of a table."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A table has columns and rows. A **primary key** identifies each row."
+  },
+  {
+   "type": "code",
+   "text": "SELECT * FROM students;"
+  }
+ ],
+ "steps": [
+  "Show every column of `students`."
+ ],
+ "starter": "SELECT id FROM students;\n",
+ "solution": "SELECT * FROM students;\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which symbol means all columns?",
+  "Use `*`.",
+  "`SELECT * FROM books;`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Returns the expected rows",
+   "equals": "id | name | city | score\n1 | Asha | Pune | 81\n2 | Ravi | Delhi | 67\n3 | Mina | Pune | 92"
+  }
+ ],
+ "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER);\nINSERT INTO students VALUES (1,'Asha','Pune',81),(2,'Ravi','Delhi',67),(3,'Mina','Pune',92);"
+}

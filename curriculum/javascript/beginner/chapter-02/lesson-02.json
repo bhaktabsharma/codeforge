@@ -1,0 +1,47 @@
+{
+ "id": "javascript.beginner.c02.l02",
+ "title": "Data types",
+ "description": "Tell numbers, text and booleans apart.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Tell numbers, text and booleans apart."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`typeof` reports `number`, `string` or `boolean`."
+  },
+  {
+   "type": "code",
+   "text": "console.log(typeof 7, typeof \"7\");"
+  }
+ ],
+ "steps": [
+  "Fix the values so the types are number, string and boolean."
+ ],
+ "starter": "const age = \"19\";\nconst name = \"Asha\";\nconst member = \"true\";\nconsole.log(typeof age);\nconsole.log(typeof name);\nconsole.log(typeof member);\n",
+ "solution": "const age = 19;\nconst name = \"Asha\";\nconst member = true;\nconsole.log(typeof age);\nconsole.log(typeof name);\nconsole.log(typeof member);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "What do quotes create?",
+  "Remove quotes from the number and the boolean.",
+  "`const open = false;` is a boolean."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "number, string, boolean",
+   "equals": "number\nstring\nboolean"
+  },
+  {
+   "type": "source",
+   "label": "Uses typeof",
+   "pattern": "typeof",
+   "min": 3,
+   "message": "Ask with typeof."
+  }
+ ]
+}

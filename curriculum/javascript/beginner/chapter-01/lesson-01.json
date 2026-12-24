@@ -1,0 +1,41 @@
+{
+ "id": "javascript.beginner.c01.l01",
+ "title": "Set up and run your first JavaScript program",
+ "description": "Show text with console.log.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Show text with console.log."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`console.log()` writes a line to the console. Text goes in quotes."
+  },
+  {
+   "type": "code",
+   "text": "console.log(\"Good morning\");"
+  }
+ ],
+ "steps": [
+  "Change the message to `Hello, CODEFORGE!`",
+  "Add a second line that logs `I wrote this myself.`"
+ ],
+ "starter": "console.log(\"Hello, world!\");\n",
+ "solution": "console.log(\"Hello, CODEFORGE!\");\nconsole.log(\"I wrote this myself.\");\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Each line of output needs its own call.",
+  "Text is shown exactly as typed.",
+  "`console.log(\"Tea\");` logs Tea."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Logs the two lines",
+   "equals": "Hello, CODEFORGE!\nI wrote this myself."
+  }
+ ]
+}

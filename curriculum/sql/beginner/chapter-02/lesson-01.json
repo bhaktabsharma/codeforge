@@ -1,0 +1,41 @@
+{
+ "id": "sql.beginner.c02.l01",
+ "title": "WHERE",
+ "description": "Keep only matching rows.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Keep only matching rows."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`WHERE` filters rows by a condition."
+  },
+  {
+   "type": "code",
+   "text": "SELECT name FROM students WHERE city = 'Delhi';"
+  }
+ ],
+ "steps": [
+  "Show the names of students from Pune."
+ ],
+ "starter": "SELECT name FROM students;\n",
+ "solution": "SELECT name FROM students WHERE city = 'Pune';\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Add a condition.",
+  "Compare `city` with text.",
+  "Text uses single quotes."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Returns the expected rows",
+   "equals": "name\nAsha\nMina"
+  }
+ ],
+ "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER);\nINSERT INTO students VALUES (1,'Asha','Pune',81),(2,'Ravi','Delhi',67),(3,'Mina','Pune',92);"
+}

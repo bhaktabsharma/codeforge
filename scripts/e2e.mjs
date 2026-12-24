@@ -9,7 +9,9 @@ const read = (language) => {
   return readdirSync(root).sort().flatMap((chapter) => readdirSync(new URL(`${chapter}/`, root)).sort()
     .map((file) => JSON.parse(readFileSync(new URL(`${chapter}/${file}`, root), 'utf8'))));
 };
-const lessons = ['python', 'html', 'css'].flatMap(read);
+const setsDir = new URL('../curriculum/sets/', import.meta.url);
+const sets = readdirSync(setsDir).sort().flatMap((f) => JSON.parse(readFileSync(new URL(f, setsDir), 'utf8')).steps);
+const lessons = [...['python', 'html', 'css', 'javascript', 'sql'].flatMap(read), ...sets];
 
 const server = await preview({ preview: { port: 4173, strictPort: true } });
 const BASE = 'http://localhost:4173/codeforge/';
@@ -40,6 +42,7 @@ const pass = async (code) => {
   await page.getByRole('button', { name: 'Check answer' }).click();
   await page.getByText('Lesson passed.').waitFor({ timeout: 60_000 });
 };
+const run_check = () => page.getByRole('button', { name: 'Check answer' }).click();
 const step = async (name, fn) => { await fn(); console.log('ok', name); };
 
 try {
@@ -74,9 +77,25 @@ try {
       });
     }
   });
+  await step('JavaScript errors show their line, and valid code has no editor warnings', async () => {
+    await page.goto(`${BASE}#/learn/javascript.beginner.c01.l03`); await editorReady(); await type(lessons.find((l) => l.id === 'javascript.beginner.c01.l03').starter); await run_check();
+    await page.getByRole('heading', { name: /ReferenceError.*line 3/ }).waitFor();
+    await page.goto(`${BASE}#/learn/javascript.beginner.c02.l04`); await page.getByRole('heading', { level: 1, name: 'Input and output' }).waitFor(); await editorReady();
+    await type(lessons.find((l) => l.id === 'javascript.beginner.c02.l04').solution); await page.waitForTimeout(2500);
+    const warnings = await page.locator('.squiggly-error, .squiggly-warning').count();
+    if (warnings) throw new Error(`${warnings} editor warnings on a correct solution`);
+  });
+  await step('a quiz can be passed', async () => {
+    await page.goto(`${BASE}#/practice/quiz/python.beginner.c01`);
+    await page.getByLabel('Runs your code').check();
+    await page.getByLabel('Answer to question 2').fill('a\nb');
+    await page.getByLabel('Answer to question 3').fill('print');
+    await page.getByRole('button', { name: 'Submit answers' }).click();
+    await page.getByText('3 of 3 correct. Passed.').waitFor();
+  });
   await step('no sideways scrolling on a phone', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const hash of ['', '#/dashboard', '#/languages', '#/languages/python', '#/learn/python.beginner.c01.l01', '#/learn/css.beginner.c01.l01', '#/settings']) {
+    for (const hash of ['', '#/dashboard', '#/languages', '#/languages/python', '#/learn/python.beginner.c01.l01', '#/learn/css.beginner.c01.l01', '#/practice', '#/practice/quiz/python.beginner.c01', '#/projects', '#/achievements', '#/settings']) {
       await page.goto(BASE + hash); await page.waitForTimeout(500);
       const width = await page.evaluate(() => document.documentElement.scrollWidth);
       if (width > 390) throw new Error(`${hash || 'landing'} is ${width}px wide`);

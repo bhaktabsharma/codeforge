@@ -1,0 +1,42 @@
+{
+ "id": "sql.beginner.c03.l02",
+ "title": "UPDATE",
+ "description": "Change existing rows.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Change existing rows."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`UPDATE t SET col = value WHERE ...`. Without `WHERE` every row changes."
+  },
+  {
+   "type": "code",
+   "text": "UPDATE students SET city = 'Goa' WHERE id = 1;"
+  }
+ ],
+ "steps": [
+  "Set the score of student 2 to 70."
+ ],
+ "starter": "-- write your statement here\n",
+ "solution": "UPDATE students SET score = 70 WHERE id = 2;\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which statement changes data?",
+  "Name the table and the rows precisely.",
+  "Follow the shape of the example."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "The table is correct",
+   "equals": "id | name | score\n1 | Asha | 81\n2 | Ravi | 70\n3 | Mina | 92"
+  }
+ ],
+ "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER);\nINSERT INTO students VALUES (1,'Asha','Pune',81),(2,'Ravi','Delhi',67),(3,'Mina','Pune',92);",
+ "verify": "SELECT id, name, score FROM students ORDER BY id;"
+}

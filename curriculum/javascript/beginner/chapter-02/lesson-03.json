@@ -1,0 +1,47 @@
+{
+ "id": "javascript.beginner.c02.l03",
+ "title": "Type conversion",
+ "description": "Turn text into numbers.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Turn text into numbers."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`+` joins text. `Number()` converts text to a number."
+  },
+  {
+   "type": "code",
+   "text": "console.log(\"2\" + \"2\", Number(\"2\") + 2);"
+  }
+ ],
+ "steps": [
+  "Log the sum of the two values as a number: 7."
+ ],
+ "starter": "const a = \"3\";\nconst b = \"4\";\nconsole.log(a + b);\n",
+ "solution": "const a = \"3\";\nconst b = \"4\";\nconsole.log(Number(a) + Number(b));\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Why does it show 34?",
+  "Convert each value before adding.",
+  "`Number(\"10\") + 1` is 11."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Logs 7",
+   "equals": "7"
+  },
+  {
+   "type": "source",
+   "label": "Converts both values",
+   "pattern": "Number\\(\\s*\\w",
+   "min": 2,
+   "message": "Use Number() on each value."
+  }
+ ]
+}

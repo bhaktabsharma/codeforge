@@ -1,0 +1,47 @@
+{
+ "id": "javascript.beginner.c01.l02",
+ "title": "How JavaScript code runs",
+ "description": "Statements run from top to bottom.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Statements run from top to bottom."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Each statement finishes before the next starts. A semicolon ends a statement."
+  },
+  {
+   "type": "code",
+   "text": "console.log(\"Boil\");\nconsole.log(\"Pour\");"
+  }
+ ],
+ "steps": [
+  "Reorder the lines so they count 1, 2, 3."
+ ],
+ "starter": "console.log(\"3. Test\");\nconsole.log(\"1. Plan\");\nconsole.log(\"2. Write\");\n",
+ "solution": "console.log(\"1. Plan\");\nconsole.log(\"2. Write\");\nconsole.log(\"3. Test\");\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "What decides the output order?",
+  "Move whole lines.",
+  "Put the line for step 1 first."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Steps in order",
+   "equals": "1. Plan\n2. Write\n3. Test"
+  },
+  {
+   "type": "source",
+   "label": "Three separate calls",
+   "pattern": "^console\\.log",
+   "min": 3,
+   "message": "Keep one call per step."
+  }
+ ]
+}

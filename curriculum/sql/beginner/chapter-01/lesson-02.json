@@ -1,0 +1,42 @@
+{
+ "id": "sql.beginner.c01.l02",
+ "title": "Setting up a practice database",
+ "description": "Create a table and add a row.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Create a table and add a row."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`CREATE TABLE` defines columns. `INSERT` adds rows."
+  },
+  {
+   "type": "code",
+   "text": "CREATE TABLE pets (name TEXT);\nINSERT INTO pets VALUES ('Tom');"
+  }
+ ],
+ "steps": [
+  "Create `books` with `title TEXT` and `pages INTEGER`.",
+  "Insert the book 'Dune' with 412 pages."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "CREATE TABLE books (title TEXT, pages INTEGER);\nINSERT INTO books VALUES ('Dune', 412);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Two statements are needed.",
+  "End each with a semicolon.",
+  "Text goes in single quotes."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "The book is stored",
+   "equals": "title | pages\nDune | 412"
+  }
+ ],
+ "verify": "SELECT title, pages FROM books;"
+}

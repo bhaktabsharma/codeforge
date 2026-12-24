@@ -1,0 +1,54 @@
+{
+ "id": "javascript.beginner.c02.l04",
+ "title": "Input and output",
+ "description": "Read input and reply.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Read input and reply."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Here `readLine()` returns the next input line as text. A template string uses backticks and `${}`."
+  },
+  {
+   "type": "code",
+   "text": "const city = readLine();\nconsole.log(`You live in ${city}.`);"
+  }
+ ],
+ "steps": [
+  "Read a name and an age.",
+  "Log `Hello, NAME!` and `Next year you will be N.`"
+ ],
+ "starter": "const name = readLine();\nconst age = readLine();\nconsole.log(\"Hello\");\n",
+ "solution": "const name = readLine();\nconst age = Number(readLine());\nconsole.log(`Hello, ${name}!`);\nconsole.log(`Next year you will be ${age + 1}.`);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "What type is the input?",
+  "Convert the age before adding 1.",
+  "Use backticks for `${}`."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Greets Asha",
+   "equals": "Hello, Asha!\nNext year you will be 20."
+  },
+  {
+   "type": "io",
+   "label": "Another person",
+   "stdin": [
+    "Ravi",
+    "34"
+   ],
+   "equals": "Hello, Ravi!\nNext year you will be 35."
+  }
+ ],
+ "stdin": [
+  "Asha",
+  "19"
+ ]
+}

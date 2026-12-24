@@ -1,0 +1,42 @@
+{
+ "id": "sql.beginner.c03.l01",
+ "title": "INSERT",
+ "description": "Add a row.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Add a row."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`INSERT INTO t (cols) VALUES (...)` adds a row."
+  },
+  {
+   "type": "code",
+   "text": "INSERT INTO students (id, name) VALUES (9, 'Om');"
+  }
+ ],
+ "steps": [
+  "Add id 4, 'Kiran', 'Goa', 74."
+ ],
+ "starter": "-- write your statement here\n",
+ "solution": "INSERT INTO students VALUES (4, 'Kiran', 'Goa', 74);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which statement changes data?",
+  "Name the table and the rows precisely.",
+  "Follow the shape of the example."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "The table is correct",
+   "equals": "id | name | score\n1 | Asha | 81\n2 | Ravi | 67\n3 | Mina | 92\n4 | Kiran | 74"
+  }
+ ],
+ "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER);\nINSERT INTO students VALUES (1,'Asha','Pune',81),(2,'Ravi','Delhi',67),(3,'Mina','Pune',92);",
+ "verify": "SELECT id, name, score FROM students ORDER BY id;"
+}

@@ -9,6 +9,9 @@ export interface RunRequest {
   filename?: string;
   stdin?: string[];
   calls?: CallSpec[];
+  /** SQL only. */
+  setup?: string;
+  verify?: string;
   timeoutMs?: number;
   maxOutputChars?: number;
 }

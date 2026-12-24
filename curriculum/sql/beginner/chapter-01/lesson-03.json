@@ -1,0 +1,41 @@
+{
+ "id": "sql.beginner.c01.l03",
+ "title": "SELECT basics",
+ "description": "Choose columns.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Choose columns."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "List the columns you want, separated by commas."
+  },
+  {
+   "type": "code",
+   "text": "SELECT name FROM students;"
+  }
+ ],
+ "steps": [
+  "Show each name and score."
+ ],
+ "starter": "SELECT * FROM students;\n",
+ "solution": "SELECT name, score FROM students;\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Name the columns.",
+  "Separate them with a comma.",
+  "`SELECT city, name FROM students;`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Returns the expected rows",
+   "equals": "name | score\nAsha | 81\nRavi | 67\nMina | 92"
+  }
+ ],
+ "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER);\nINSERT INTO students VALUES (1,'Asha','Pune',81),(2,'Ravi','Delhi',67),(3,'Mina','Pune',92);"
+}

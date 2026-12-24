@@ -16,6 +16,8 @@ interface Options {
   initTimeoutMs?: number;
   timeoutMs?: number;
   maxOutputChars?: number;
+  /** Start a fresh worker after every run, so nothing carries over. */
+  recycle?: boolean;
 }
 
 /**
@@ -116,10 +118,11 @@ export class WorkerRuntime implements RuntimeAdapter {
           if (size > limit) { truncated = true; kill('output-limit'); }
         } else if (data.type === 'done') {
           this.state = 'ready';
+          if (this.opts.recycle) this.dropWorker();
           finish({ status: data.ok ? 'ok' : 'error', error: data.error ?? undefined, callResults: data.callResults });
         }
       };
-      worker.postMessage({ type: 'run', id, code: request.code, filename: request.filename ?? 'main.py', stdin: request.stdin ?? [], calls: request.calls ?? [] });
+      worker.postMessage({ type: 'run', id, code: request.code, filename: request.filename ?? 'main.py', stdin: request.stdin ?? [], calls: request.calls ?? [], setup: request.setup, verify: request.verify });
     });
   }
 

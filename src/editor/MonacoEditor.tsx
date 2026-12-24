@@ -3,10 +3,11 @@ import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
 import HtmlWorker from 'monaco-editor/language/html/html.worker?worker';
 import CssWorker from 'monaco-editor/language/css/css.worker?worker';
+import TsWorker from 'monaco-editor/language/typescript/ts.worker?worker';
 import type { EditorProps } from '../components/CodeEditor';
 
 self.MonacoEnvironment = {
-  getWorker: (_id, label) => (label === 'html' ? new HtmlWorker() : label === 'css' ? new CssWorker() : new EditorWorker()),
+  getWorker: (_id, label) => (label === 'html' ? new HtmlWorker() : label === 'css' ? new CssWorker() : label === 'javascript' || label === 'typescript' ? new TsWorker() : new EditorWorker()),
 };
 monaco.editor.defineTheme('codeforge-dark', { base: 'vs-dark', inherit: true, rules: [], colors: { 'editor.background': '#10141c' } });
 monaco.editor.defineTheme('codeforge-light', { base: 'vs', inherit: true, rules: [], colors: { 'editor.background': '#ffffff' } });

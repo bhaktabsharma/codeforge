@@ -1,0 +1,41 @@
+{
+ "id": "sql.beginner.c02.l02",
+ "title": "ORDER BY and LIMIT",
+ "description": "Sort and shorten results.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Sort and shorten results."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`ORDER BY col DESC` sorts high to low. `LIMIT n` keeps n rows."
+  },
+  {
+   "type": "code",
+   "text": "SELECT name FROM students ORDER BY name LIMIT 1;"
+  }
+ ],
+ "steps": [
+  "Show the names and scores of the top two students."
+ ],
+ "starter": "SELECT name, score FROM students;\n",
+ "solution": "SELECT name, score FROM students ORDER BY score DESC LIMIT 2;\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Sort first.",
+  "Use `DESC`.",
+  "Then `LIMIT 2`."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Returns the expected rows",
+   "equals": "name | score\nMina | 92\nAsha | 81"
+  }
+ ],
+ "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER);\nINSERT INTO students VALUES (1,'Asha','Pune',81),(2,'Ravi','Delhi',67),(3,'Mina','Pune',92);"
+}

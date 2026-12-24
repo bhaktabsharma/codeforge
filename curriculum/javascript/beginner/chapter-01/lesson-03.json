@@ -1,0 +1,48 @@
+{
+ "id": "javascript.beginner.c01.l03",
+ "title": "Reading error messages",
+ "description": "Repair a broken program using its error.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Repair a broken program using its error."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "An error names its type and describes the problem. A `ReferenceError` means a name is unknown."
+  },
+  {
+   "type": "code",
+   "text": "console.log(totl); // ReferenceError: totl is not defined"
+  }
+ ],
+ "steps": [
+  "Run it and read the error.",
+  "Fix the one mistake."
+ ],
+ "starter": "console.log(\"Report\");\nconst mesage = \"Ready\";\nconsole.log(message);\n",
+ "solution": "console.log(\"Report\");\nconst message = \"Ready\";\nconsole.log(message);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which name is unknown?",
+  "Compare the declared and used spellings.",
+  "Both must be `message`."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Logs both lines",
+   "equals": "Report\nReady"
+  },
+  {
+   "type": "source",
+   "label": "Still logs the variable",
+   "pattern": "console\\.log\\(\\s*mess?age",
+   "min": 1,
+   "message": "Log the variable rather than retyping the text."
+  }
+ ]
+}

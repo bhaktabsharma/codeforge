@@ -5,14 +5,15 @@ import { explain } from '../engine/explain';
 
 const STATUS: Record<RunResult['status'], string> = {
   ok: 'Finished', error: 'Stopped with an error', timeout: 'Stopped: time limit reached', 'output-limit': 'Stopped: too much output',
-  cancelled: 'Stopped by you', unavailable: 'Python is not available',
+  cancelled: 'Stopped by you', unavailable: 'The runtime is not available',
 };
 
-export function Console({ busy, run, outcomes, onClear }: {
+export function Console({ busy, run, outcomes, onClear, language }: {
+  language: string;
   busy: 'loading' | 'running' | null; run: RunResult | null; outcomes: CheckOutcome[] | null; onClear: () => void;
 }) {
-  const info = run ? explain(run) : null;
-  const status = busy === 'loading' ? 'Loading Python (about 13 MB the first time)' : busy === 'running' ? 'Running' : run ? STATUS[run.status] : 'Ready';
+  const info = run ? explain(run, language) : null;
+  const status = busy === 'loading' ? 'Loading the runtime' : busy === 'running' ? 'Running' : run ? STATUS[run.status] : 'Ready';
   return (
     <section aria-label="Console" className="flex h-full min-h-0 flex-col bg-surface">
       <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-1.5 text-xs">

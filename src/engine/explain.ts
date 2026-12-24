@@ -2,7 +2,7 @@ import type { RunResult } from '../runtime/types';
 
 export interface Explanation { title: string; line?: number; what: string; why: string; concept: string; fix: string; avoid: string }
 type Text = Omit<Explanation, 'title' | 'line'>;
-type Rule = [name: string, pattern: RegExp | null, build: (m: RegExpMatchArray | null) => Text];
+export type Rule = [name: string, pattern: RegExp | null, build: (m: RegExpMatchArray | null) => Text];
 
 const t = (what: string, why: string, concept: string, fix: string, avoid: string): Text => ({ what, why, concept, fix, avoid });
 
@@ -29,12 +29,23 @@ const RULES: Rule[] = [
   ['RecursionError', null, () => t('A function called itself too many times.', 'There is no reachable base case.', 'Recursion', 'Add a condition that stops the recursion.', 'Write the base case first.')],
 ];
 
-export function explain(run: Pick<RunResult, 'status' | 'error'>): Explanation | null {
+const JS_RULES: Rule[] = [
+  ['ReferenceError', /(.+?) is not defined/, (m) => t(`JavaScript does not know the name "${m?.[1]}".`, 'It is misspelled or used before it is declared.', 'Variables and scope', 'Check the spelling and declare it with const or let.', 'Declare before use.')],
+  ['TypeError', /constant/, () => t('A const was assigned a second time.', 'const names cannot be reassigned.', 'const and let', 'Use let if the value must change.', 'Choose let only when you need to reassign.')],
+  ['TypeError', /not a function/, () => t('Something that is not a function was called.', 'The name is misspelled or holds another kind of value.', 'Functions', 'Check the spelling and the type of the value.', 'Check what a name holds before calling it.')],
+  ['TypeError', null, () => t('A value has the wrong type for this operation.', 'Often the value is undefined or null.', 'Data types', 'Print the value just before this line.', 'Give variables a starting value.')],
+  ['SyntaxError', null, () => t('JavaScript could not understand the code, so none of it ran.', 'A bracket, quote or operator is missing or extra.', 'Syntax', 'Check that brackets and quotes are paired.', 'Run often, after small changes.')],
+  ['SQLError', /no such table/, () => t('The table does not exist.', 'The name is misspelled.', 'Tables', 'Compare with the tables listed under the editor.', 'Read the table definitions first.')],
+  ['SQLError', /no such column/, () => t('The column does not exist.', 'It is misspelled, or text is missing its single quotes.', 'Columns and values', 'Check the column name; put text in single quotes.', 'Read the table definitions first.')],
+  ['SQLError', /syntax error|incomplete input/, () => t('The database could not parse the statement.', 'A keyword, comma or bracket is wrong or missing.', 'Statement syntax', 'Check the clause order: SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT.', 'Build a query one clause at a time.')],
+];
+
+export function explain(run: Pick<RunResult, 'status' | 'error'>, language = 'python'): Explanation | null {
   if (run.status === 'timeout') return { title: 'The program ran too long', ...t('It was stopped before finishing.', 'Usually a loop whose condition never becomes false.', 'Loops', 'Make sure something in the loop changes the condition.', 'Before running a loop, say how it ends.') };
   if (run.status === 'output-limit') return { title: 'Too much output', ...t('The program printed more than the console can hold.', 'A loop is probably printing forever.', 'Loops', 'Give the loop an ending, or print less.', 'Test loops with small numbers first.') };
   const e = run.error;
   if (run.status !== 'error' || !e) return null;
-  for (const [name, pattern, build] of RULES) {
+  for (const [name, pattern, build] of language === 'python' ? RULES : JS_RULES) {
     if (name !== e.name) continue;
     const match = pattern ? e.message.match(pattern) : null;
     if (pattern && !match) continue;

@@ -1,0 +1,42 @@
+{
+ "id": "sql.beginner.c03.l03",
+ "title": "DELETE",
+ "description": "Remove rows safely.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Remove rows safely."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`DELETE FROM t WHERE ...`. Without `WHERE` the table is emptied."
+  },
+  {
+   "type": "code",
+   "text": "DELETE FROM students WHERE id = 1;"
+  }
+ ],
+ "steps": [
+  "Delete students who scored below 70."
+ ],
+ "starter": "-- write your statement here\n",
+ "solution": "DELETE FROM students WHERE score < 70;\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which statement changes data?",
+  "Name the table and the rows precisely.",
+  "Follow the shape of the example."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "The table is correct",
+   "equals": "id | name | score\n1 | Asha | 81\n3 | Mina | 92"
+  }
+ ],
+ "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, score INTEGER);\nINSERT INTO students VALUES (1,'Asha','Pune',81),(2,'Ravi','Delhi',67),(3,'Mina','Pune',92);",
+ "verify": "SELECT id, name, score FROM students ORDER BY id;"
+}
