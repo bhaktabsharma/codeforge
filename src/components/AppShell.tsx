@@ -49,7 +49,7 @@ export default function AppShell() {
   }, []);
 
   const trail = crumbs(pathname);
-  const workspace = pathname.startsWith('/learn/');
+  const workspace = pathname.startsWith('/learn/') || pathname === '/playground';
 
   return (
     <div className="flex min-h-dvh">

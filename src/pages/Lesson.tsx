@@ -1,8 +1,8 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Play, RotateCcw, Square, CircleCheck, Footprints } from 'lucide-react';
+import { Play, RotateCcw, Square, CircleCheck, Footprints, AlignLeft } from 'lucide-react';
 import NotFound from './NotFound';
-import { CodeEditor, type EditorLanguage } from '../components/CodeEditor';
+import { CodeEditor, FORMATTABLE, type EditorLanguage } from '../components/CodeEditor';
 import { Console } from '../components/Console';
 import { LessonPanel } from '../components/LessonPanel';
 import { Splitter } from '../components/Splitter';
@@ -64,6 +64,7 @@ function Lesson({ id }: { id: string }) {
   const [sideWidth, setSideWidth] = useState(420);
   const [consoleHeight, setConsoleHeight] = useState(web ? 380 : 240);
   const attempts = useRef(0);
+  const [format, setFormat] = useState(0);
   const [traced, setTraced] = useState<{ code: string; trace: Trace } | null>(null);
   const unsaved = useRef<string | null>(null);
   const alive = useRef(true);
@@ -190,6 +191,7 @@ function Lesson({ id }: { id: string }) {
           <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
             <span className="mr-auto hidden font-mono text-xs text-muted sm:inline">{FILES[language]}</span>
             <button type="button" className={button} onClick={() => setConfirmReset(true)} disabled={busy !== null}><RotateCcw className="size-4" aria-hidden="true" />Reset</button>
+            {FORMATTABLE.includes(language) && <button type="button" className={button} onClick={() => setFormat((f) => f + 1)}><AlignLeft className="size-4" aria-hidden="true" />Format</button>}
             {web ? null : busy ? <button type="button" className={button} onClick={() => getRuntime(engine).terminate()}><Square className="size-4" aria-hidden="true" />Stop</button>
               : <button type="button" className={button} onClick={onRun} title="Ctrl+Enter"><Play className="size-4" aria-hidden="true" />Run</button>}
             {language === 'python' && <button type="button" className={button} onClick={onVisualize} disabled={busy !== null}><Footprints className="size-4" aria-hidden="true" />Visualize</button>}
@@ -198,7 +200,7 @@ function Lesson({ id }: { id: string }) {
             </button>
           </div>
           <div className="min-h-0 flex-1">
-            <CodeEditor language={language} value={code} theme={theme} onChange={edit} onRun={onRun} errorLine={run?.error?.line} errorMessage={run?.error?.message} />
+            <CodeEditor formatSignal={format} language={language} value={code} theme={theme} onChange={edit} onRun={onRun} errorLine={run?.error?.line} errorMessage={run?.error?.message} />
           </div>
           {lesson.html && (
             <details className="border-t border-line px-3 py-1.5 text-xs">

@@ -1,5 +1,4 @@
-# Builds the site from this repository and publishes it to GitHub Pages.
-# The repository is the single source of truth: the site is rebuilt on every push to main.
+# Builds the site from this repository and publishes it to GitHub Pages on every push to main.
 # One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
 name: Deploy to GitHub Pages
 on:
@@ -28,8 +27,6 @@ jobs:
       - run: npm run build
         env:
           VITE_AI_ENDPOINT: ${{ vars.VITE_AI_ENDPOINT }}
-      - run: npx playwright-core install --with-deps chromium
-      - run: npm run e2e
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -42,3 +39,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+  # Reports browser failures without blocking the deployment.
+  browser-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run e2e

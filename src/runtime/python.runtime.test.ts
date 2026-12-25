@@ -71,6 +71,12 @@ describe('Python runtime (real Pyodide in a worker thread)', () => {
     expect(bad.error?.name).toBe('ZeroDivisionError');
     expect(bad.trace!.steps.length).toBeGreaterThan(1);
   });
+  it('imports extra files and picks up their changes', async () => {
+    const main = 'from helpers import value\nprint(value)';
+    expect((await py.run({ code: main, files: { 'helpers.py': 'value = 1' } })).stdout).toBe('1\n');
+    expect((await py.run({ code: main, files: { 'helpers.py': 'value = 2' } })).stdout).toBe('2\n');
+    expect((await py.run({ code: main })).error?.name).toBe('ModuleNotFoundError');
+  });
   it('stops runaway output', async () => {
     const r = await py.run({ code: 'while True:\n    print("x" * 100)', maxOutputChars: 1000 });
     expect(r.status).toBe('output-limit');

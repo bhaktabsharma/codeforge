@@ -1,4 +1,4 @@
-# Architecture (0.8.0)
+# Architecture (0.10.0)
 
 CODEFORGE is a static single-page app (React, TypeScript, Vite, Tailwind). The same repository produces the public site; GitHub Actions rebuilds and deploys it on every push to `main`, so the repo and https://bhaktabsharma.github.io/codeforge/ cannot describe different products.
 
@@ -57,6 +57,14 @@ Quizzes are JSON in `curriculum/quizzes`. Projects, challenges and security exer
 
 `src/ai` speaks the OpenAI chat-completions format, so providers differ only by address. Likely secrets are redacted before sending, replies are shown as text and never applied. `server/ai-proxy.js` is the optional hosted backend; its Origin check is not authentication, so set a quota and a provider spending cap.
 
+## Language engines
+
+`src/runtime/engines` holds one module per language (TypeScript, Lua, Bash, WebAssembly, Assembly, JSON). `engine.worker.ts` loads only the one needed. The same modules are tested directly in Node.
+
+## Playground, visualizer, offline
+
+The playground runs web pages in a `sandbox="allow-scripts"` frame with an opaque origin and no network. The visualizer uses `sys.settrace` in the Python harness (first 500 steps). `public/sw.js` caches built files and runtimes on first use; pages are fetched from the network first. Bump the version in `src/config.ts` and `package.json` when runtimes change, so old caches are dropped.
+
 ## Not built yet
 
-Runtimes for the other 25 catalogue entries, intermediate and advanced curriculum, execution visualizations, code formatting, multi-file exercises, stronger runtime isolation, cloud sync.
+Runtimes for the other 17 catalogue entries, intermediate and advanced curriculum, stronger runtime isolation, cloud sync.

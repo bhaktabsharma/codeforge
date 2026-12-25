@@ -27,7 +27,7 @@ export default function Dashboard() {
       </header>
 
       <p className="rounded-lg border border-dashed border-line px-4 py-3 text-sm text-muted">
-        The Python, HTML and CSS beginner levels are open. {counts.planned} of {CATALOGUE.length} learning paths are still planned.
+        Lessons are open in {CATALOGUE.filter((e) => e.publishedLessons > 0).length} languages. {counts.planned} of {CATALOGUE.length} learning paths are still planned.
         {' '}<Link to="/languages" className="underline hover:text-fg">Browse the outlines</Link>.
       </p>
 

@@ -13,22 +13,25 @@ A free, open-source, browser-based platform for learning programming, then defen
 
 ## Features
 
-Monaco editor, Python, JavaScript, SQL, HTML and CSS in the browser, behaviour-based answer checks, error explanations, three-level hints, chapter quizzes, projects, coding challenges, security exercises, achievements, local progress with export and import, light and dark themes, and an optional AI tutor.
+Monaco editor with Format, a multi-file playground, step-through Python visualizer, HTML page tree, behaviour-based answer checks, error explanations, hints, quizzes, projects, coding challenges, security exercises, achievements, local progress with export and import, offline use after the first visit, and an optional AI tutor. Everything runs on GitHub Pages: no server is needed for the core features.
 
 ## Language support
 
-30 languages and technologies are listed on the site with a status derived from the repository.
+The site lists 30 languages and technologies with a status derived from the repository.
 
-| Language | Published lessons | Status |
-| --- | --- | --- |
-| Python | Beginner level (23) | In development |
-| HTML | Beginner level (12) | In development |
-| CSS | Beginner level (9) | In development |
-| SQL | Beginner level (9) | In development |
-| JavaScript | First two chapters (7) | In development |
-| 25 others | Outline only | Planned |
+| Language | Published lessons |
+| --- | --- |
+| Python | Beginner level (23) |
+| HTML, CSS, SQL | Beginner levels (12, 9, 9) |
+| JavaScript | Two chapters (7) |
+| TypeScript, Lua, Bash, Shell, Assembly, WebAssembly, JSON, XML | First chapter (3 each) |
 
-Also: 14 chapter quizzes, 3 projects, 4 challenges and 9 security exercises.
+All of these are **In development**. The other 17 are outlines only:
+
+- Java, C#, Go, Rust, Kotlin, Swift, Dart, PowerShell and Node.js have no practical browser runtime to bundle, so they would need a server.
+- C, C++, PHP, Ruby, R, Perl, React and Web APIs may be possible later; several runtimes are very large.
+
+Bash and shell lessons use a simulated shell. Assembly uses a small teaching CPU, not a real instruction set. Also included: 14 quizzes, 3 projects, 4 challenges and 9 security exercises.
 
 ## Develop
 
@@ -60,7 +63,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 Built (first version): foundation, lesson engine, first curricula, practice and projects, AI tutor, JavaScript and SQL, security exercises, release material.
 
-Next: finish JavaScript beginner; intermediate and advanced levels; runtimes for further languages; more security topics; stronger runtime isolation; execution visualizations; code formatting and multi-file exercises; Firefox and Safari testing.
+Next: finish JavaScript beginner; intermediate and advanced levels; runtimes for further languages; more security topics; stronger runtime isolation; more visualizations; Firefox and Safari testing.
 
 ## Privacy and limits
 

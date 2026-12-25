@@ -108,6 +108,18 @@ describe('lesson workspace with real Python', () => {
     await waitFor(async () => expect((await loadProgress()).lessons[0]).toMatchObject({ languageId: 'html' }));
   });
 
+  it('playground switches language, adds a Python file and runs across files', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter initialEntries={['/playground']}><RuntimeContext.Provider value={() => py}><Providers><AppRoutes /></Providers></RuntimeContext.Provider></MemoryRouter>);
+    expect(await screen.findByTitle('Playground preview')).toHaveAttribute('sandbox', 'allow-scripts');
+    await user.selectOptions(screen.getByLabelText('Language'), 'python');
+    await user.type(await screen.findByLabelText('New file name'), 'extra.py');
+    await user.click(screen.getByRole('button', { name: 'Add file' }));
+    expect(screen.getByRole('button', { name: 'extra.py', pressed: true })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Run' }));
+    expect(await screen.findByLabelText('Program output')).toHaveTextContent('Hello, CODEFORGE!');
+  }, 30_000);
+
   it('rejects unpublished lessons', async () => {
     open('python.intermediate.c01.l01');
     expect(await screen.findByRole('heading', { name: 'Lesson not found' })).toBeInTheDocument();

@@ -8,3 +8,4 @@ dist
 coverage
 public/pyodide
 public/sqljs
+e2e-failure.png

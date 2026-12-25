@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 (unreleased)
+
+- Step-through Python visualizer and HTML page tree.
+- TypeScript, Lua, Bash, shell, Assembly, WebAssembly, JSON and XML run in the browser, with first lessons.
+- Multi-file playground, Format button, offline cache. Current GitHub Action versions.
+
 ## 0.8.0 (unreleased): Milestones 07 and 08
 
 - Nine defensive security exercises, developer handbook, lazy-loaded pages, contribution and community files, screenshots.

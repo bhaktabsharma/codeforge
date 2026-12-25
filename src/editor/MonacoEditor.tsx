@@ -15,7 +15,7 @@ const MODE: Record<string, string> = { bash: 'shell', assembly: 'plaintext', web
 monaco.editor.defineTheme('codeforge-dark', { base: 'vs-dark', inherit: true, rules: [], colors: { 'editor.background': '#10141c' } });
 monaco.editor.defineTheme('codeforge-light', { base: 'vs', inherit: true, rules: [], colors: { 'editor.background': '#ffffff' } });
 
-export default function MonacoEditor({ value, onChange, onRun, theme, errorLine, errorMessage, language }: EditorProps) {
+export default function MonacoEditor({ value, onChange, onRun, theme, errorLine, errorMessage, language, formatSignal = 0 }: EditorProps) {
   const host = useRef<HTMLDivElement>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const handlers = useRef({ onChange, onRun });
@@ -43,6 +43,8 @@ export default function MonacoEditor({ value, onChange, onRun, theme, errorLine,
       ? [{ startLineNumber: errorLine, endLineNumber: errorLine, startColumn: 1, endColumn: model.getLineMaxColumn(errorLine), message: errorMessage ?? 'Error', severity: monaco.MarkerSeverity.Error }]
       : []);
   }, [errorLine, errorMessage]);
+
+  useEffect(() => { if (formatSignal > 0) void editor.current?.getAction('editor.action.formatDocument')?.run(); }, [formatSignal]);
 
   return <div ref={host} className="h-full min-h-0 w-full" />;
 }

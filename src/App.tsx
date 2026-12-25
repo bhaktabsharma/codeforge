@@ -4,6 +4,7 @@ import { lazy, type ReactNode } from 'react';
 const Lesson = lazy(() => import('./pages/Lesson'));
 const Quiz = lazy(() => import('./pages/Quiz'));
 const Handbook = lazy(() => import('./pages/Handbook'));
+const Playground = lazy(() => import('./pages/Playground'));
 import { MotionConfig } from 'framer-motion';
 import { Route, Routes } from 'react-router-dom';
 import AppShell from './components/AppShell';
@@ -56,6 +57,7 @@ export function AppRoutes() {
         <Route path="achievements" element={<Achievements />} />
         <Route path="security" element={<Security />} />
         <Route path="handbook" element={<Handbook />} />
+        <Route path="playground" element={<Playground />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />
       </Route>

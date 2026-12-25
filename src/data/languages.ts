@@ -31,8 +31,8 @@ export const EXECUTION_LABELS: Record<ExecutionPlan, string> = {
   'browser-js': 'JavaScript in a Web Worker',
   'sandboxed-iframe': 'Sandboxed iframe preview',
   'sqlite-wasm': 'SQLite compiled to WebAssembly',
-  'wasm-evaluate': 'WebAssembly runtime (to be evaluated)',
-  'remote-evaluate': 'Remote sandbox (to be evaluated)',
+  'wasm-evaluate': 'In the browser (WebAssembly or JavaScript)',
+  'remote-evaluate': 'Needs a server, which GitHub Pages does not provide',
 };
 
 export const WAVE_LABELS: Record<Wave, string> = {

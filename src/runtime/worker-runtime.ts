@@ -122,7 +122,7 @@ export class WorkerRuntime implements RuntimeAdapter {
           finish({ status: data.ok ? 'ok' : 'error', error: data.error ?? undefined, callResults: data.callResults, trace: data.trace });
         }
       };
-      worker.postMessage({ type: 'run', id, code: request.code, filename: request.filename ?? 'main.py', stdin: request.stdin ?? [], calls: request.calls ?? [], setup: request.setup, verify: request.verify, trace: request.trace });
+      worker.postMessage({ type: 'run', id, code: request.code, filename: request.filename ?? 'main.py', stdin: request.stdin ?? [], calls: request.calls ?? [], setup: request.setup, verify: request.verify, trace: request.trace, files: request.files });
     });
   }
 

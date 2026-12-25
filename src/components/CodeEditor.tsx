@@ -3,7 +3,12 @@ import { Component, Suspense, lazy, type ReactNode } from 'react';
 export type EditorLanguage = 'python' | 'javascript' | 'typescript' | 'sql' | 'html' | 'css' | 'lua' | 'bash' | 'shell' | 'assembly' | 'webassembly' | 'json' | 'xml';
 const NAMES: Record<EditorLanguage, string> = { python: 'Python', javascript: 'JavaScript', typescript: 'TypeScript', sql: 'SQL', html: 'HTML', css: 'CSS', lua: 'Lua', bash: 'Bash', shell: 'Shell', assembly: 'Assembly', webassembly: 'WebAssembly', json: 'JSON', xml: 'XML' };
 
+/** Languages with a formatter in the editor. */
+export const FORMATTABLE: EditorLanguage[] = ['javascript', 'typescript', 'html', 'css', 'json'];
+
 export interface EditorProps {
+  /** Increase to format the document. */
+  formatSignal?: number;
   language: EditorLanguage;
   value: string;
   theme: 'dark' | 'light';

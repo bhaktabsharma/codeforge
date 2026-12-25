@@ -1,6 +1,7 @@
 // Python runner. Loaded as the source of a module worker, so it must stay plain JavaScript
 // with no static imports. Tests run this same file inside a Node worker thread.
 var pyodide = null;
+var written = [];
 var BLOCKED = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'indexedDB', 'caches', 'Worker', 'SharedWorker', 'BroadcastChannel'];
 
 self.onmessage = async function (e) {
@@ -24,6 +25,13 @@ self.onmessage = async function (e) {
   var emit = function (stream, text) { self.postMessage({ type: 'out', id: m.id, stream: stream, text: text }); };
   var run;
   try {
+    // Extra files from the playground: replace last run's files so imports see the current text.
+    var names = Object.keys(m.files || {});
+    written.forEach(function (n) { try { pyodide.FS.unlink(n); } catch (_) {} });
+    names.forEach(function (n) { pyodide.FS.writeFile(n, m.files[n]); });
+    var modules = names.concat(written).map(function (n) { return n.replace(/\.py$/, ''); });
+    written = names;
+    if (modules.length) pyodide.runPython('import sys, importlib\nfor _n in ' + JSON.stringify(modules) + ':\n    sys.modules.pop(_n, None)\nimportlib.invalidate_caches()');
     if (m.trace) {
       run = pyodide.globals.get('cf_trace');
       var t = JSON.parse(run(m.code, m.filename, JSON.stringify(m.stdin), 500));
