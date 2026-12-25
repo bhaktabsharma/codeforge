@@ -7,7 +7,8 @@ export interface Evaluation { passed: boolean; run: RunResult; outcomes: CheckOu
 export const normalizeOutput = (s: string) => s.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n+$/, '');
 const diff = (expected: string, got: string) => `Expected:\n${normalizeOutput(expected)}\n\nYour output:\n${normalizeOutput(got) || '(nothing)'}`;
 
-const COMMENTS = { python: /^\s*#.*$/gm, html: /<!--[\s\S]*?-->/g, css: /\/\*[\s\S]*?\*\//g, javascript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, sql: /--.*$|\/\*[\s\S]*?\*\//gm };
+const COMMENTS = { python: /^\s*#.*$/gm, html: /<!--[\s\S]*?-->/g, css: /\/\*[\s\S]*?\*\//g, javascript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, sql: /--.*$|\/\*[\s\S]*?\*\//gm, typescript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, lua: /^\s*--.*$/gm, bash: /^\s*#.*$/gm, shell: /^\s*#.*$/gm, assembly: /;.*$/gm, webassembly: /;;.*$/gm, json: /(?!)/g };
+export type SourceKind = keyof typeof COMMENTS;
 
 export function sourceCheck(check: Extract<Check, { type: 'source' }>, code: string, kind: keyof typeof COMMENTS = 'python'): boolean {
   const withoutComments = code.replace(COMMENTS[kind], '');
@@ -15,7 +16,7 @@ export function sourceCheck(check: Extract<Check, { type: 'source' }>, code: str
 }
 
 /** Checks behaviour by running the code; source patterns are only a supplement. */
-export async function evaluate(runtime: RuntimeAdapter, lesson: Pick<Lesson, 'checks' | 'stdin' | 'setup' | 'verify'>, code: string, kind: 'python' | 'javascript' | 'sql' = 'python'): Promise<Evaluation> {
+export async function evaluate(runtime: RuntimeAdapter, lesson: Pick<Lesson, 'checks' | 'stdin' | 'setup' | 'verify'>, code: string, kind: SourceKind = 'python'): Promise<Evaluation> {
   const calls = lesson.checks.flatMap((c, index) => (c.type === 'call' ? [{ index, fn: c.fn, args: c.args, expect: c.expect, tolerance: c.tolerance }] : []));
   const run = await runtime.run({ code, stdin: lesson.stdin, calls, setup: lesson.setup, verify: lesson.verify });
   const outcomes: CheckOutcome[] = [];

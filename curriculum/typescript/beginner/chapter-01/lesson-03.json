@@ -1,0 +1,50 @@
+{
+ "id": "typescript.beginner.c01.l03",
+ "title": "Reading error messages",
+ "description": "Fix the call so it logs 10.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Fix the call so it logs 10."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A type error names what you gave and what was expected, with its line."
+  },
+  {
+   "type": "code",
+   "text": "function double(n: number): number {\n  return n * 2;\n}"
+  }
+ ],
+ "steps": [
+  "Fix the call so it logs 10.",
+  "Press **Check answer**."
+ ],
+ "starter": "function double(n: number): number {\n  return n * 2;\n}\nconsole.log(double(\"5\"));\n",
+ "solution": "function double(n: number): number {\n  return n * 2;\n}\nconsole.log(double(5));\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which argument type does the function want?",
+  "Look at the call, not the function.",
+  "Pass a number without quotes."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "10"
+  },
+  {
+   "type": "call",
+   "label": "double(21) is 42",
+   "fn": "double",
+   "args": [
+    21
+   ],
+   "expect": 42
+  }
+ ]
+}

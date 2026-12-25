@@ -12,10 +12,10 @@ export function buildDocument(code: string, lesson: Pick<Lesson, 'html'>): strin
 }
 
 export interface StyleView { document: Document; style: (el: Element, property: string) => string; dispose: () => void }
-export interface WebTools { parse: (html: string) => Document; render: (html: string) => Promise<StyleView> }
+export interface WebTools { parse: (html: string, type?: DOMParserSupportedType) => Document; render: (html: string) => Promise<StyleView> }
 
 export const browserTools: WebTools = {
-  parse: (html) => new DOMParser().parseFromString(html, 'text/html'),
+  parse: (html, type = 'text/html') => new DOMParser().parseFromString(html, type),
   render: (html) => new Promise((resolve, reject) => {
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-same-origin'); // lets us read styles; scripts stay disabled
@@ -34,8 +34,11 @@ export const browserTools: WebTools = {
   }),
 };
 
-export async function evaluateWeb(lesson: Pick<Lesson, 'checks' | 'html'>, code: string, tools: WebTools = browserTools) {
-  const source = tools.parse(lesson.html ?? code);
+export async function evaluateWeb(lesson: Pick<Lesson, 'checks' | 'html'>, code: string, tools: WebTools = browserTools, xml = false) {
+  const source = xml ? tools.parse(code, 'application/xml') : tools.parse(lesson.html ?? code);
+  if (xml && source.getElementsByTagName('parsererror').length > 0) {
+    return { passed: false, outcomes: [{ label: 'The document is well-formed', passed: false, hidden: false, detail: 'Every element needs a matching closing tag, attributes need quotes, and there is exactly one root element.' }] as CheckOutcome[], run: undefined };
+  }
   const outcomes: CheckOutcome[] = [];
   let view: StyleView | undefined;
   try {

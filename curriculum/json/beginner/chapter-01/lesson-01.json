@@ -1,0 +1,41 @@
+{
+ "id": "json.beginner.c01.l01",
+ "title": "What JSON is",
+ "description": "Describe a book with `title` \"Dune\" and `pages` 412.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Describe a book with `title` \"Dune\" and `pages` 412."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "JSON is text that describes data. An object holds `\"key\": value` pairs in braces."
+  },
+  {
+   "type": "code",
+   "text": "{\"name\": \"Asha\"}"
+  }
+ ],
+ "steps": [
+  "Describe a book with `title` \"Dune\" and `pages` 412.",
+  "Press **Check answer**."
+ ],
+ "starter": "{}\n",
+ "solution": "{\n  \"title\": \"Dune\",\n  \"pages\": 412\n}\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Keys need double quotes.",
+  "Numbers have no quotes.",
+  "Separate pairs with a comma."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "The data matches",
+   "equals": "{\n  \"pages\": 412,\n  \"title\": \"Dune\"\n}"
+  }
+ ]
+}

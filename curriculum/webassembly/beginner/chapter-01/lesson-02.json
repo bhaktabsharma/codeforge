@@ -1,0 +1,46 @@
+{
+ "id": "webassembly.beginner.c01.l02",
+ "title": "The text format",
+ "description": "Export a function `mul` that multiplies.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Export a function `mul` that multiplies."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Instructions push values on a stack and operations pop them."
+  },
+  {
+   "type": "code",
+   "text": "(module\n  (func $mul (param i32 i32) (result i32)\n    local.get 0\n    local.get 1\n    i32.mul)\n  (export \"mul\" (func $mul)))\n"
+  }
+ ],
+ "steps": [
+  "Export a function `mul` that multiplies.",
+  "Press **Check answer**."
+ ],
+ "starter": "(module\n)\n",
+ "solution": "(module\n  (func $mul (param i32 i32) (result i32)\n    local.get 0\n    local.get 1\n    i32.mul)\n  (export \"mul\" (func $mul)))\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Start from the example.",
+  "Declare two i32 parameters.",
+  "Export it with `(export \"mul\" (func $mul))`."
+ ],
+ "checks": [
+  {
+   "type": "call",
+   "label": "mul(6, 7) is 42",
+   "fn": "mul",
+   "args": [
+    6,
+    7
+   ],
+   "expect": 42
+  }
+ ]
+}

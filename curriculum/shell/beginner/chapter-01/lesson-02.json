@@ -1,0 +1,48 @@
+{
+ "id": "shell.beginner.c01.l02",
+ "title": "POSIX sh compared with Bash",
+ "description": "Rewrite the test with portable single brackets and `=`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Rewrite the test with portable single brackets and `=`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Portable scripts use `[ ]` for tests. `[[ ]]` is a Bash extension."
+  },
+  {
+   "type": "code",
+   "text": "if [ 2 -gt 1 ]; then echo yes; fi"
+  }
+ ],
+ "steps": [
+  "Rewrite the test with portable single brackets and `=`.",
+  "Press **Check answer**."
+ ],
+ "starter": "x=ok\nif [[ $x == ok ]]; then echo pass; fi\n",
+ "solution": "x=ok\nif [ \"$x\" = ok ]; then echo pass; fi\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which brackets are portable?",
+  "Use `[` and `=`.",
+  "Quote the variable: `\"$x\"`."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "pass"
+  },
+  {
+   "type": "source",
+   "label": "Uses a single-bracket test",
+   "pattern": "if\\s+\\[\\s",
+   "min": 1,
+   "message": "Use [ ] instead of [[ ]]."
+  }
+ ]
+}

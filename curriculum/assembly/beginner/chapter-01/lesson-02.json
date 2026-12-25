@@ -1,0 +1,48 @@
+{
+ "id": "assembly.beginner.c01.l02",
+ "title": "The fetch-execute cycle",
+ "description": "Print 3, 2, 1 with a loop.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print 3, 2, 1 with a loop."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "The CPU fetches one instruction, runs it, then moves on. A jump changes what comes next."
+  },
+  {
+   "type": "code",
+   "text": "loop:\n  dec r0\n  cmp r0, 0\n  jg loop"
+  }
+ ],
+ "steps": [
+  "Print 3, 2, 1 with a loop.",
+  "Press **Check answer**."
+ ],
+ "starter": "mov r0, 3\nout r0\n",
+ "solution": "mov r0, 3\nloop:\n  out r0\n  dec r0\n  cmp r0, 0\n  jg loop\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Repeat print and decrease.",
+  "Compare with 0.",
+  "`jg loop` jumps while greater."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "3\n2\n1"
+  },
+  {
+   "type": "source",
+   "label": "Jumps back",
+   "pattern": "\\bj(g|ne)\\b",
+   "min": 1,
+   "message": "Loop with a conditional jump."
+  }
+ ]
+}

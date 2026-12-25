@@ -7,6 +7,8 @@ export default defineConfig({
   base: process.env.VITE_BASE ?? '/codeforge/',
   plugins: [react(), tailwindcss()],
   build: { target: 'es2022', sourcemap: false },
+  // Engine workers load their language on demand, which needs ES module workers.
+  worker: { format: 'es' },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

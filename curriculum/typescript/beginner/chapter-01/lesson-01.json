@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c01.l01",
+ "title": "Set up and run your first TypeScript program",
+ "description": "Log `Hello, CODEFORGE!` using a constant typed as `string`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Log `Hello, CODEFORGE!` using a constant typed as `string`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "TypeScript is JavaScript with types. A `: string` after a name says what it may hold."
+  },
+  {
+   "type": "code",
+   "text": "const city: string = \"Pune\";\nconsole.log(city);"
+  }
+ ],
+ "steps": [
+  "Log `Hello, CODEFORGE!` using a constant typed as `string`.",
+  "Press **Check answer**."
+ ],
+ "starter": "const greeting: string = \"Hello\";\nconsole.log(greeting);\n",
+ "solution": "const greeting: string = \"Hello, CODEFORGE!\";\nconsole.log(greeting);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "The type stays the same.",
+  "Change only the text in quotes.",
+  "`const x: string = \"a\";`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hello, CODEFORGE!"
+  }
+ ]
+}

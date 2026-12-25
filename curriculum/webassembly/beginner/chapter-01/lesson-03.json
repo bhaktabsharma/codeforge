@@ -1,0 +1,41 @@
+{
+ "id": "webassembly.beginner.c01.l03",
+ "title": "Running a module in the browser",
+ "description": "Make `main` log 99.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Make `main` log 99."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A module can call a function the page provides. Here `env.log` prints a number, and an exported `main` runs automatically."
+  },
+  {
+   "type": "code",
+   "text": "(import \"env\" \"log\" (func $log (param i32)))"
+  }
+ ],
+ "steps": [
+  "Make `main` log 99.",
+  "Press **Check answer**."
+ ],
+ "starter": "(module\n  (import \"env\" \"log\" (func $log (param i32)))\n  (func $main\n    i32.const 1\n    call $log)\n  (export \"main\" (func $main)))\n",
+ "solution": "(module\n  (import \"env\" \"log\" (func $log (param i32)))\n  (func $main\n    i32.const 99\n    call $log)\n  (export \"main\" (func $main)))\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which number is passed?",
+  "Change the constant.",
+  "`i32.const 99`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "99"
+  }
+ ]
+}

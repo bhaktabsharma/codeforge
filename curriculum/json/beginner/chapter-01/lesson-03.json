@@ -1,0 +1,41 @@
+{
+ "id": "json.beginner.c01.l03",
+ "title": "Reading and writing JSON by hand",
+ "description": "Write a `student` object with `name` \"Ravi\" and `scores` 70 and 85.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Write a `student` object with `name` \"Ravi\" and `scores` 70 and 85."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Objects and arrays can be nested."
+  },
+  {
+   "type": "code",
+   "text": "{\"user\": {\"id\": 1}}"
+  }
+ ],
+ "steps": [
+  "Write a `student` object with `name` \"Ravi\" and `scores` 70 and 85.",
+  "Press **Check answer**."
+ ],
+ "starter": "{\"student\": {}}\n",
+ "solution": "{\n  \"student\": {\n    \"name\": \"Ravi\",\n    \"scores\": [\n      70,\n      85\n    ]\n  }\n}\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Nest an object under student.",
+  "`scores` is an array.",
+  "`[70, 85]`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "The data matches",
+   "equals": "{\n  \"student\": {\n    \"name\": \"Ravi\",\n    \"scores\": [\n      70,\n      85\n    ]\n  }\n}"
+  }
+ ]
+}

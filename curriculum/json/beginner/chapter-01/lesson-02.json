@@ -1,0 +1,41 @@
+{
+ "id": "json.beginner.c01.l02",
+ "title": "Syntax and data types",
+ "description": "Fix the errors so `active` is true and `tags` lists \"web\" and \"api\".",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Fix the errors so `active` is true and `tags` lists \"web\" and \"api\"."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Values are strings, numbers, `true`, `false`, `null`, objects or arrays. No trailing commas."
+  },
+  {
+   "type": "code",
+   "text": "{\"ok\": true, \"tags\": [\"a\"]}"
+  }
+ ],
+ "steps": [
+  "Fix the errors so `active` is true and `tags` lists \"web\" and \"api\".",
+  "Press **Check answer**."
+ ],
+ "starter": "{'active': 'true', 'tags': ['web', 'api',]}\n",
+ "solution": "{\n  \"active\": true,\n  \"tags\": [\n    \"web\",\n    \"api\"\n  ]\n}\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "JSON uses double quotes only.",
+  "`true` has no quotes.",
+  "Remove the last comma."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "The data matches",
+   "equals": "{\n  \"active\": true,\n  \"tags\": [\n    \"web\",\n    \"api\"\n  ]\n}"
+  }
+ ]
+}

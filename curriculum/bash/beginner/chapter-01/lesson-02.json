@@ -1,0 +1,48 @@
+{
+ "id": "bash.beginner.c01.l02",
+ "title": "Working with files",
+ "description": "Write `one` then `two` into `n.txt` and print the file.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Write `one` then `two` into `n.txt` and print the file."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`>` writes a file, `>>` appends, `cat` prints it."
+  },
+  {
+   "type": "code",
+   "text": "echo \"milk\" > list.txt\ncat list.txt"
+  }
+ ],
+ "steps": [
+  "Write `one` then `two` into `n.txt` and print the file.",
+  "Press **Check answer**."
+ ],
+ "starter": "echo \"one\" > n.txt\ncat n.txt\n",
+ "solution": "echo \"one\" > n.txt\necho \"two\" >> n.txt\ncat n.txt\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "One `>` replaces the file.",
+  "Use `>>` for the second line.",
+  "`echo \"x\" >> n.txt`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "one\ntwo"
+  },
+  {
+   "type": "source",
+   "label": "Appends to the file",
+   "pattern": ">>",
+   "min": 1,
+   "message": "Use >> to add a second line."
+  }
+ ]
+}

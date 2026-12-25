@@ -1,0 +1,42 @@
+{
+ "id": "xml.beginner.c01.l02",
+ "title": "Well-formed documents",
+ "description": "Fix the three mistakes.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Fix the three mistakes."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Every element is closed, tags nest properly and attribute values are quoted."
+  },
+  {
+   "type": "code",
+   "text": "<a x=\"1\"><b/></a>"
+  }
+ ],
+ "steps": [
+  "Fix the three mistakes.",
+  "Press **Check answer**."
+ ],
+ "starter": "<order id=5>\n  <item>Pen</Item>\n</order\n",
+ "solution": "<order id=\"5\">\n  <item>Pen</item>\n</order>\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Check quotes, capital letters and brackets.",
+  "Tags are case-sensitive.",
+  "The last tag lacks `>`."
+ ],
+ "checks": [
+  {
+   "type": "dom",
+   "label": "An order with an item",
+   "selector": "order[id=\"5\"] > item",
+   "text": "Pen"
+  }
+ ]
+}

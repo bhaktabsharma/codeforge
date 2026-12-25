@@ -27,7 +27,7 @@ export { PUBLISHED_LESSON_IDS };
  * Runtime adapter state per language id; anything not listed is "none".
  * Python is "partial": verified in Node and Chromium; Firefox and Safari are not tested yet.
  */
-export const RUNTIME_STATES: Readonly<Record<string, RuntimeState>> = { python: 'partial', html: 'partial', css: 'partial', javascript: 'partial', sql: 'partial' };
+export const RUNTIME_STATES: Readonly<Record<string, RuntimeState>> = { python: 'partial', html: 'partial', css: 'partial', javascript: 'partial', sql: 'partial', typescript: 'partial', lua: 'partial', bash: 'partial', shell: 'partial', assembly: 'partial', webassembly: 'partial', json: 'partial', xml: 'partial' };
 
 export function deriveStatus(totalLessons: number, publishedLessons: number, runtime: RuntimeState): LanguageStatus {
   if (publishedLessons === 0 && runtime === 'none') return 'planned';

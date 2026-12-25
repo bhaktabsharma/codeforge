@@ -1,0 +1,56 @@
+{
+ "id": "xml.beginner.c01.l03",
+ "title": "Namespaces",
+ "description": "Declare the prefix `bk` as `urn:books` on the root `shelf` and add a `bk:book`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Declare the prefix `bk` as `urn:books` on the root `shelf` and add a `bk:book`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`xmlns:p=\"...\"` declares a prefix so names from different vocabularies do not clash."
+  },
+  {
+   "type": "code",
+   "text": "<r xmlns:h=\"urn:h\"><h:t/></r>"
+  }
+ ],
+ "steps": [
+  "Declare the prefix `bk` as `urn:books` on the root `shelf` and add a `bk:book`.",
+  "Press **Check answer**."
+ ],
+ "starter": "<shelf>\n</shelf>\n",
+ "solution": "<shelf xmlns:bk=\"urn:books\">\n  <bk:book/>\n</shelf>\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "The declaration is an attribute.",
+  "Put it on `shelf`.",
+  "`<bk:book/>` uses the prefix."
+ ],
+ "checks": [
+  {
+   "type": "source",
+   "label": "Declares the namespace",
+   "pattern": "xmlns:bk=\"urn:books\"",
+   "min": 1,
+   "message": "Declare xmlns:bk=\"urn:books\"."
+  },
+  {
+   "type": "dom",
+   "label": "Has a book element",
+   "selector": "shelf > *",
+   "min": 1
+  },
+  {
+   "type": "source",
+   "label": "Uses the prefix",
+   "pattern": "<bk:book",
+   "min": 1,
+   "message": "Name the element bk:book."
+  }
+ ]
+}

@@ -11,7 +11,9 @@ const read = (language) => {
 };
 const setsDir = new URL('../curriculum/sets/', import.meta.url);
 const sets = readdirSync(setsDir).sort().flatMap((f) => JSON.parse(readFileSync(new URL(f, setsDir), 'utf8')).steps);
-const lessons = [...['python', 'html', 'css', 'javascript', 'sql'].flatMap(read), ...sets];
+// E2E_LANGS=lua,bash runs only the lesson walk-through for those languages.
+const only = process.env.E2E_LANGS?.split(',');
+const lessons = only ? only.flatMap(read) : [...['python', 'html', 'css', 'javascript', 'sql', 'typescript', 'lua', 'bash', 'shell', 'assembly', 'webassembly', 'json', 'xml'].flatMap(read), ...sets];
 
 const server = await preview({ preview: { port: 4173, strictPort: true } });
 const BASE = 'http://localhost:4173/codeforge/';
@@ -44,7 +46,7 @@ const pass = async (code) => {
   await page.getByText('Lesson passed.').waitFor({ timeout: 60_000 });
 };
 const run_check = () => page.getByRole('button', { name: 'Check answer' }).click();
-const step = async (name, fn) => { await fn(); console.log('ok', name); };
+const step = async (name, fn) => { if (only && !name.startsWith('all ')) return; await fn(); console.log('ok', name); };
 
 try {
   await step('editor and Python load', async () => { await open('l01'); await run(); await output.filter({ hasText: 'Hello, world!' }).waitFor({ timeout: 90_000 }); });

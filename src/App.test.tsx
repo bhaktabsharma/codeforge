@@ -17,8 +17,8 @@ describe('public pages', () => {
     expect(screen.getByText(/0 of 30 learning paths are available/i)).toBeInTheDocument();
     const section = screen.getByRole('heading', { name: /all 30 planned languages/i }).closest('section')!;
     expect(within(section).getAllByRole('link')).toHaveLength(30);
-    expect(within(section).getAllByText('Planned')).toHaveLength(25);
-    expect(within(section).getAllByText('In development')).toHaveLength(5);
+    expect(within(section).getAllByText('Planned')).toHaveLength(17);
+    expect(within(section).getAllByText('In development')).toHaveLength(13);
     expect(within(section).queryByText('Available')).toBeNull();
   });
 
@@ -46,7 +46,7 @@ describe('public pages', () => {
     expect(await screen.findByRole('heading', { level: 1, name: lang.name })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Curriculum roadmap' })).toBeInTheDocument();
     for (const level of ['Beginner', 'Intermediate', 'Advanced']) expect(screen.getByRole('heading', { name: level })).toBeInTheDocument();
-    const python = ['python', 'html', 'css', 'javascript', 'sql'].includes(lang.id);
+    const python = ['python', 'html', 'css', 'javascript', 'sql', 'typescript', 'lua', 'bash', 'shell', 'assembly', 'webassembly', 'json', 'xml'].includes(lang.id);
     expect(screen.queryByText(/there are no lessons to open yet/i) === null).toBe(python);
     expect(screen.getByText(python ? 'Partially implemented' : 'Not implemented')).toBeInTheDocument();
   });

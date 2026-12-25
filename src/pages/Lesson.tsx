@@ -25,6 +25,10 @@ import { usePrefs } from '../lib/prefs';
 import { useToast } from '../lib/toast';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
+const FILES: Record<EditorLanguage, string> = { python: 'main.py', javascript: 'main.js', typescript: 'main.ts', sql: 'query.sql', html: 'index.html', css: 'styles.css', lua: 'main.lua', bash: 'script.sh', shell: 'script.sh', assembly: 'program.asm', webassembly: 'module.wat', json: 'data.json', xml: 'data.xml' };
+/** Code that reads input gets a box to type it in. */
+const READS = /input\(|readLine\(|io\.read\(|^\s*read |^\s*in /m;
+
 export default function LessonRoute() {
   const { lessonId = '' } = useParams();
   return <Lesson key={lessonId} id={lessonId} />;
@@ -41,7 +45,7 @@ function Lesson({ id }: { id: string }) {
   const toast = useToast();
   const getRuntime = useContext(RuntimeContext);
   const language = (task?.language ?? 'python') as EditorLanguage;
-  const web = language === 'html' || language === 'css';
+  const web = language === 'html' || language === 'css' || language === 'xml';
   const engine = web ? 'python' : language; // web lessons never ask for a runtime
 
   const [lesson, setLesson] = useState<LessonData | null>(null);
@@ -142,7 +146,7 @@ function Lesson({ id }: { id: string }) {
     start();
     attempts.current += 1;
     try {
-      const result = web ? await evaluateWeb(lesson, codeRef.current) : await evaluate(getRuntime(engine), lesson, codeRef.current, engine);
+      const result = web ? await evaluateWeb(lesson, codeRef.current, undefined, language === 'xml') : await evaluate(getRuntime(engine), lesson, codeRef.current, engine);
       if (!alive.current) return;
       if (result.run) setRun(result.run);
       setOutcomes(result.outcomes);
@@ -184,7 +188,7 @@ function Lesson({ id }: { id: string }) {
       <div className="flex min-h-0 flex-1">
         <div className={`${tab === 'code' ? 'flex' : 'hidden'} min-w-0 flex-1 flex-col md:flex`}>
           <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
-            <span className="mr-auto hidden font-mono text-xs text-muted sm:inline">{{ python: 'main.py', javascript: 'main.js', sql: 'query.sql', html: 'index.html', css: 'styles.css' }[language]}</span>
+            <span className="mr-auto hidden font-mono text-xs text-muted sm:inline">{FILES[language]}</span>
             <button type="button" className={button} onClick={() => setConfirmReset(true)} disabled={busy !== null}><RotateCcw className="size-4" aria-hidden="true" />Reset</button>
             {web ? null : busy ? <button type="button" className={button} onClick={() => getRuntime(engine).terminate()}><Square className="size-4" aria-hidden="true" />Stop</button>
               : <button type="button" className={button} onClick={onRun} title="Ctrl+Enter"><Play className="size-4" aria-hidden="true" />Run</button>}
@@ -208,7 +212,7 @@ function Lesson({ id }: { id: string }) {
               <pre tabIndex={0} aria-label="Table setup" className="mt-1 max-h-32 overflow-auto font-mono">{lesson.setup}</pre>
             </details>
           )}
-          {((language === 'python' && code.includes('input(')) || (language === 'javascript' && code.includes('readLine('))) && (
+          {!web && (lesson.stdin !== undefined || READS.test(code)) && (
             <label className="block border-t border-line px-3 py-2 text-xs text-muted">Program input, one line per input() call
               <textarea value={stdin} onChange={(e) => setStdin(e.target.value)} rows={2} className="mt-1 block w-full rounded border border-line bg-surface p-2 font-mono text-fg" />
             </label>
@@ -222,7 +226,7 @@ function Lesson({ id }: { id: string }) {
           )}
           <Splitter axis="y" label={web ? 'Resize preview' : 'Resize console'} value={consoleHeight} min={120} max={520} onChange={setConsoleHeight} />
           <div style={{ height: consoleHeight }} className="max-h-[55%] shrink-0">
-            {web ? <Preview html={buildDocument(code, lesson)} outcomes={outcomes} />
+            {web ? <Preview xml={language === 'xml'} html={language === 'xml' ? code : buildDocument(code, lesson)} outcomes={outcomes} />
               : traced ? <Visualizer key={traced.code} code={traced.code} trace={traced.trace} onClose={() => setTraced(null)} />
               : <Console language={language} busy={busy} run={run} outcomes={outcomes} onClear={() => { setRun(null); setOutcomes(null); }} />}
           </div>

@@ -3,12 +3,15 @@ import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
 import HtmlWorker from 'monaco-editor/language/html/html.worker?worker';
 import CssWorker from 'monaco-editor/language/css/css.worker?worker';
+import JsonWorker from 'monaco-editor/language/json/json.worker?worker';
 import TsWorker from 'monaco-editor/language/typescript/ts.worker?worker';
 import type { EditorProps } from '../components/CodeEditor';
 
 self.MonacoEnvironment = {
-  getWorker: (_id, label) => (label === 'html' ? new HtmlWorker() : label === 'css' ? new CssWorker() : label === 'javascript' || label === 'typescript' ? new TsWorker() : new EditorWorker()),
+  getWorker: (_id, label) => (label === 'html' ? new HtmlWorker() : label === 'css' ? new CssWorker() : label === 'json' ? new JsonWorker() : label === 'javascript' || label === 'typescript' ? new TsWorker() : new EditorWorker()),
 };
+/** Monaco's id for our language. Assembly and WebAssembly text have no highlighter. */
+const MODE: Record<string, string> = { bash: 'shell', assembly: 'plaintext', webassembly: 'plaintext' };
 monaco.editor.defineTheme('codeforge-dark', { base: 'vs-dark', inherit: true, rules: [], colors: { 'editor.background': '#10141c' } });
 monaco.editor.defineTheme('codeforge-light', { base: 'vs', inherit: true, rules: [], colors: { 'editor.background': '#ffffff' } });
 
@@ -20,7 +23,7 @@ export default function MonacoEditor({ value, onChange, onRun, theme, errorLine,
 
   useEffect(() => {
     const ed = monaco.editor.create(host.current!, {
-      value, language, automaticLayout: true, minimap: { enabled: false }, wordWrap: 'on', fontSize: 14, tabSize: language === 'python' ? 4 : 2, insertSpaces: true,
+      value, language: MODE[language] ?? language, automaticLayout: true, minimap: { enabled: false }, wordWrap: 'on', fontSize: 14, tabSize: language === 'python' ? 4 : 2, insertSpaces: true,
       fontFamily: '"JetBrains Mono Variable", ui-monospace, monospace', scrollBeyondLastLine: false, ariaLabel: `${language.toUpperCase()} code editor`,
     });
     // addAction is scoped to this editor and disposable. addCommand is global and outlives the editor.

@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c01.l01",
+ "title": "Set up and run your first Lua program",
+ "description": "Print `Hello, CODEFORGE!`",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print `Hello, CODEFORGE!`"
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`print()` shows a line. Text goes in quotes."
+  },
+  {
+   "type": "code",
+   "text": "print(\"Good morning\")"
+  }
+ ],
+ "steps": [
+  "Print `Hello, CODEFORGE!`",
+  "Press **Check answer**."
+ ],
+ "starter": "print(\"Hello\")\n",
+ "solution": "print(\"Hello, CODEFORGE!\")\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Change the text.",
+  "Keep the quotes.",
+  "`print(\"Tea\")`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hello, CODEFORGE!"
+  }
+ ]
+}

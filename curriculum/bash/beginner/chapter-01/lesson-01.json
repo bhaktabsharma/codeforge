@@ -1,0 +1,41 @@
+{
+ "id": "bash.beginner.c01.l01",
+ "title": "Navigating the file system",
+ "description": "Make a folder `project`, move into it and print the folder name with `basename \"$PWD\"`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Make a folder `project`, move into it and print the folder name with `basename \"$PWD\"`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`pwd` shows where you are, `mkdir` makes a folder and `cd` moves into it."
+  },
+  {
+   "type": "code",
+   "text": "mkdir photos\ncd photos\npwd"
+  }
+ ],
+ "steps": [
+  "Make a folder `project`, move into it and print the folder name with `basename \"$PWD\"`.",
+  "Press **Check answer**."
+ ],
+ "starter": "pwd\n",
+ "solution": "mkdir project\ncd project\nbasename \"$PWD\"\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Make it before entering it.",
+  "`mkdir` then `cd`.",
+  "`basename \"$PWD\"` prints the last part."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "project"
+  }
+ ]
+}

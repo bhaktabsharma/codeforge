@@ -1,0 +1,41 @@
+{
+ "id": "shell.beginner.c01.l01",
+ "title": "What a shell is",
+ "description": "Print `Shell ready`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print `Shell ready`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A shell reads commands and runs them. `echo` prints its arguments."
+  },
+  {
+   "type": "code",
+   "text": "echo hello"
+  }
+ ],
+ "steps": [
+  "Print `Shell ready`.",
+  "Press **Check answer**."
+ ],
+ "starter": "echo hello\n",
+ "solution": "echo \"Shell ready\"\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which command prints?",
+  "Use `echo`.",
+  "`echo \"a b\"` prints a b."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Shell ready"
+  }
+ ]
+}

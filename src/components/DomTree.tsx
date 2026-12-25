@@ -10,7 +10,7 @@ function Node({ el }: { el: Element }) {
 }
 
 /** The element tree the browser builds from the learner's HTML. Parsing runs no scripts. */
-export function DomTree({ html }: { html: string }) {
-  const root = new DOMParser().parseFromString(html, 'text/html').documentElement;
+export function DomTree({ html, type = 'text/html' }: { html: string; type?: DOMParserSupportedType }) {
+  const root = new DOMParser().parseFromString(html, type).documentElement;
   return <ul aria-label="Page tree" className="p-3 text-xs leading-5"><Node el={root} /></ul>;
 }

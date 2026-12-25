@@ -1,0 +1,48 @@
+{
+ "id": "assembly.beginner.c01.l01",
+ "title": "Registers and memory",
+ "description": "Put 6 and 7 in two registers, multiply them and print 42.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Put 6 and 7 in two registers, multiply them and print 42."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Registers `r0` to `r7` hold numbers in this teaching CPU. `mov` sets one, `out` prints it. `store [5], r0` and `load r1, [5]` use memory."
+  },
+  {
+   "type": "code",
+   "text": "mov r0, 7\nout r0"
+  }
+ ],
+ "steps": [
+  "Put 6 and 7 in two registers, multiply them and print 42.",
+  "Press **Check answer**."
+ ],
+ "starter": "mov r0, 6\nout r0\n",
+ "solution": "mov r0, 6\nmov r1, 7\nmul r0, r1\nout r0\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which instruction multiplies?",
+  "The result stays in the first register.",
+  "`mul r0, r1`"
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "42"
+  },
+  {
+   "type": "source",
+   "label": "Multiplies",
+   "pattern": "\\bmul\\b",
+   "min": 1,
+   "message": "Use mul."
+  }
+ ]
+}

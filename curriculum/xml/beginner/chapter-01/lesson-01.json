@@ -1,0 +1,42 @@
+{
+ "id": "xml.beginner.c01.l01",
+ "title": "Elements and attributes",
+ "description": "Add a `book` with id `7` and a `title` of `Emma`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Add a `book` with id `7` and a `title` of `Emma`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "XML stores data in elements. Attributes sit in the opening tag. There is one root element."
+  },
+  {
+   "type": "code",
+   "text": "<library><book id=\"1\"><title>Dune</title></book></library>"
+  }
+ ],
+ "steps": [
+  "Add a `book` with id `7` and a `title` of `Emma`.",
+  "Press **Check answer**."
+ ],
+ "starter": "<library>\n</library>\n",
+ "solution": "<library>\n  <book id=\"7\">\n    <title>Emma</title>\n  </book>\n</library>\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Put the book inside library.",
+  "The id goes in the opening tag.",
+  "`<book id=\"2\"><title>..</title></book>`"
+ ],
+ "checks": [
+  {
+   "type": "dom",
+   "label": "Book 7 titled Emma",
+   "selector": "library > book[id=\"7\"] > title",
+   "text": "Emma"
+  }
+ ]
+}

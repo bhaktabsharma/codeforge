@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c01.l02",
+ "title": "How Lua code runs",
+ "description": "Reorder the lines so it prints 6.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Reorder the lines so it prints 6."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Lines run from top to bottom. `local` creates a variable."
+  },
+  {
+   "type": "code",
+   "text": "local a = 2\nprint(a + 1)"
+  }
+ ],
+ "steps": [
+  "Reorder the lines so it prints 6.",
+  "Press **Check answer**."
+ ],
+ "starter": "local total = 0\nprint(total)\ntotal = total + 6\n",
+ "solution": "local total = 0\ntotal = total + 6\nprint(total)\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "When is the value printed?",
+  "Add first, then print.",
+  "Move the print line to the end."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "6"
+  }
+ ]
+}

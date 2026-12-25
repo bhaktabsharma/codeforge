@@ -1,0 +1,46 @@
+{
+ "id": "webassembly.beginner.c01.l01",
+ "title": "What WebAssembly is",
+ "description": "Make the exported `add` function add its two numbers.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Make the exported `add` function add its two numbers."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "WebAssembly is a compact code format browsers run. A **module** holds functions and exports them."
+  },
+  {
+   "type": "code",
+   "text": "(module\n  (func $add (param i32 i32) (result i32)\n    local.get 0\n    local.get 1\n    i32.add)\n  (export \"add\" (func $add)))\n"
+  }
+ ],
+ "steps": [
+  "Make the exported `add` function add its two numbers.",
+  "Press **Check answer**."
+ ],
+ "starter": "(module\n  (func $add (param i32 i32) (result i32)\n    local.get 0\n    local.get 1\n    i32.sub)\n  (export \"add\" (func $add)))\n",
+ "solution": "(module\n  (func $add (param i32 i32) (result i32)\n    local.get 0\n    local.get 1\n    i32.add)\n  (export \"add\" (func $add)))\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which instruction is used now?",
+  "Change `i32.sub`.",
+  "`i32.add` adds the two values on the stack."
+ ],
+ "checks": [
+  {
+   "type": "call",
+   "label": "add(2, 3) is 5",
+   "fn": "add",
+   "args": [
+    2,
+    3
+   ],
+   "expect": 5
+  }
+ ]
+}

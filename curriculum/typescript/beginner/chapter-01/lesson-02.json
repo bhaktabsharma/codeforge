@@ -1,0 +1,48 @@
+{
+ "id": "typescript.beginner.c01.l02",
+ "title": "How TypeScript code runs",
+ "description": "Run it, read the type error, and fix the value so the program logs 42.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Run it, read the type error, and fix the value so the program logs 42."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "The type checker reads the whole program **first**. If a type is wrong, nothing runs. Then the types are removed and JavaScript runs."
+  },
+  {
+   "type": "code",
+   "text": "let count: number = 1;\ncount = count + 1;"
+  }
+ ],
+ "steps": [
+  "Run it, read the type error, and fix the value so the program logs 42.",
+  "Press **Check answer**."
+ ],
+ "starter": "const answer: number = \"42\";\nconsole.log(answer);\n",
+ "solution": "const answer: number = 42;\nconsole.log(answer);\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "The type says number.",
+  "Quotes make text.",
+  "Remove the quotes."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "42"
+  },
+  {
+   "type": "source",
+   "label": "Keeps the number type",
+   "pattern": ":\\s*number",
+   "min": 1,
+   "message": "Keep the number type and fix the value."
+  }
+ ]
+}

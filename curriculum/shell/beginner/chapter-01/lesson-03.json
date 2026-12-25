@@ -1,0 +1,48 @@
+{
+ "id": "shell.beginner.c01.l03",
+ "title": "Running commands",
+ "description": "Count the words in the text with `wc -w` and print `Words: 3`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Count the words in the text with `wc -w` and print `Words: 3`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`$(...)` captures the output of a command."
+  },
+  {
+   "type": "code",
+   "text": "n=$(echo 3)\necho \"n is $n\""
+  }
+ ],
+ "steps": [
+  "Count the words in the text with `wc -w` and print `Words: 3`.",
+  "Press **Check answer**."
+ ],
+ "starter": "text=\"a b c\"\necho \"Words:\"\n",
+ "solution": "text=\"a b c\"\ncount=$(echo \"$text\" | wc -w)\necho \"Words: $((count))\"\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Pipe the text into `wc -w`.",
+  "Store it with `$(...)`.",
+  "`$((count))` trims spaces."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Words: 3"
+  },
+  {
+   "type": "source",
+   "label": "Captures a command",
+   "pattern": "\\$\\(",
+   "min": 1,
+   "message": "Capture the count with $(...)."
+  }
+ ]
+}

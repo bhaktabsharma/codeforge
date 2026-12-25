@@ -1,0 +1,48 @@
+{
+ "id": "bash.beginner.c01.l03",
+ "title": "Viewing and searching text",
+ "description": "Print only the lines containing `FAIL`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print only the lines containing `FAIL`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`grep` keeps matching lines. A pipe `|` passes output to the next command."
+  },
+  {
+   "type": "code",
+   "text": "printf \"a\\nb\\n\" | grep b"
+  }
+ ],
+ "steps": [
+  "Print only the lines containing `FAIL`.",
+  "Press **Check answer**."
+ ],
+ "starter": "printf \"OK a\\nFAIL b\\nOK c\\nFAIL d\\n\" > log.txt\ncat log.txt\n",
+ "solution": "printf \"OK a\\nFAIL b\\nOK c\\nFAIL d\\n\" > log.txt\ngrep FAIL log.txt\n",
+ "mistakes": [
+  "Changing several things before testing again."
+ ],
+ "hints": [
+  "Which command searches?",
+  "`grep word file`",
+  "Search `log.txt` for FAIL."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "FAIL b\nFAIL d"
+  },
+  {
+   "type": "source",
+   "label": "Uses grep",
+   "pattern": "grep",
+   "min": 1,
+   "message": "Search with grep."
+  }
+ ]
+}

@@ -29,7 +29,7 @@ export default function Handbook() {
     <div className="max-w-3xl space-y-8">
       <h1 className="text-3xl font-semibold tracking-tight">Developer handbook</h1>
       <section><h2 className="text-lg font-semibold">Shortcuts</h2><ul className="mt-2 list-disc pl-5 text-sm"><li>Ctrl+K: search and jump anywhere.</li><li>Ctrl+Enter: run the code in the editor.</li><li>Ctrl+M: let Tab move focus out of the editor.</li></ul></section>
-      <section className="space-y-4"><h2 className="text-lg font-semibold">Error reference</h2><Errors title="Python" rules={RULES} /><Errors title="JavaScript and SQL" rules={JS_RULES} /></section>
+      <section className="space-y-4"><h2 className="text-lg font-semibold">Error reference</h2><Errors title="Python" rules={RULES} /><Errors title="Other languages" rules={JS_RULES} /></section>
       <section><h2 className="text-lg font-semibold">Terms</h2><dl className="mt-2 space-y-1 text-sm">{TERMS.map(([t, d]) => <div key={t}><dt className="inline font-medium">{t}: </dt><dd className="inline text-muted">{d}</dd></div>)}</dl></section>
     </div>
   );

@@ -1,7 +1,7 @@
 {
   "name": "codeforge",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "description": "Free, open-source, browser-based platform for learning programming and cybersecurity by writing real code.",
   "license": "MIT",
@@ -38,12 +38,16 @@
     "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.3.0",
+    "just-bash": "^3.6.5",
     "playwright-core": "^1.66.1",
     "pyodide": "314.0.8",
     "sql.js": "^1.17.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
+    "typescript5": "npm:typescript@^5.9.3",
     "vite": "^8.4.5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wabt": "^1.0.39",
+    "wasmoon": "^1.16.0"
   }
 }
