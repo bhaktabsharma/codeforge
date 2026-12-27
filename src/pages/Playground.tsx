@@ -21,13 +21,15 @@ const MODES: Record<Mode, { label: string; files: Files }> = {
   typescript: { label: 'TypeScript', files: { 'main.ts': 'const name: string = "CODEFORGE";\nconsole.log(`Hello, ${name}`);\n' } },
   sql: { label: 'SQL', files: { 'query.sql': "CREATE TABLE t (name TEXT);\nINSERT INTO t VALUES ('Asha');\nSELECT * FROM t;\n" } },
   lua: { label: 'Lua', files: { 'main.lua': 'print("Hello")\n' } },
+  ruby: { label: 'Ruby', files: { 'main.rb': 'puts "Hello"\n' } },
+  php: { label: 'PHP', files: { 'main.php': '<?php\necho "Hello\\n";\n' } },
   bash: { label: 'Bash (simulated shell)', files: { 'script.sh': 'echo "Hello"\nls /\n' } },
   shell: { label: 'Shell script (simulated)', files: { 'script.sh': 'echo "Hello"\n' } },
   assembly: { label: 'Assembly (teaching CPU)', files: { 'program.asm': 'mov r0, 42\nout r0\n' } },
   webassembly: { label: 'WebAssembly text', files: { 'module.wat': '(module\n  (import "env" "log" (func $log (param i32)))\n  (func $main i32.const 7 call $log)\n  (export "main" (func $main)))\n' } },
   json: { label: 'JSON', files: { 'data.json': '{"b": 2, "a": [1, true, null]}\n' } },
 };
-const EXTENSIONS: Record<string, EditorLanguage> = { py: 'python', js: 'javascript', ts: 'typescript', sql: 'sql', html: 'html', css: 'css', lua: 'lua', sh: 'shell', asm: 'assembly', wat: 'webassembly', json: 'json' };
+const EXTENSIONS: Record<string, EditorLanguage> = { py: 'python', js: 'javascript', ts: 'typescript', sql: 'sql', html: 'html', css: 'css', lua: 'lua', rb: 'ruby', php: 'php', sh: 'shell', asm: 'assembly', wat: 'webassembly', json: 'json' };
 const button = 'inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface2 disabled:opacity-50';
 
 export default function PlaygroundRoute() {

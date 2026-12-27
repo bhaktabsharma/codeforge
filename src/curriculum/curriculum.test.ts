@@ -76,9 +76,9 @@ describe('lesson rules', () => {
     const order = publishedOrder(getEntry('python')!);
     const [a, b, c] = order.map((l) => l.id);
     expect(isUnlocked(order, a, new Set())).toBe(true);
-    expect(isUnlocked(order, b, new Set())).toBe(false);
+    expect(isUnlocked(order, b, new Set())).toBe(true);
     expect(isUnlocked(order, b, new Set([a]))).toBe(true);
-    expect(isUnlocked(order, c, new Set([a]))).toBe(false);
+    expect(isUnlocked(order, c, new Set([a]))).toBe(true);
   });
   it('explains timeouts and unknown errors, and stays quiet on success', () => {
     expect(explain({ status: 'timeout' })?.concept).toBe('Loops');

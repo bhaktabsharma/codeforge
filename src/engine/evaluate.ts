@@ -7,7 +7,7 @@ export interface Evaluation { passed: boolean; run: RunResult; outcomes: CheckOu
 export const normalizeOutput = (s: string) => s.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n+$/, '');
 const diff = (expected: string, got: string) => `Expected:\n${normalizeOutput(expected)}\n\nYour output:\n${normalizeOutput(got) || '(nothing)'}`;
 
-const COMMENTS = { python: /^\s*#.*$/gm, html: /<!--[\s\S]*?-->/g, css: /\/\*[\s\S]*?\*\//g, javascript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, sql: /--.*$|\/\*[\s\S]*?\*\//gm, typescript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, lua: /^\s*--.*$/gm, bash: /^\s*#.*$/gm, shell: /^\s*#.*$/gm, assembly: /;.*$/gm, webassembly: /;;.*$/gm, json: /(?!)/g };
+const COMMENTS = { python: /^\s*#.*$/gm, html: /<!--[\s\S]*?-->/g, css: /\/\*[\s\S]*?\*\//g, javascript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, sql: /--.*$|\/\*[\s\S]*?\*\//gm, typescript: /^\s*\/\/.*$|\/\*[\s\S]*?\*\//gm, php: /^\s*(\/\/|#).*$|\/\*[\s\S]*?\*\//gm, ruby: /^\s*#.*$/gm, lua: /^\s*--.*$/gm, bash: /^\s*#.*$/gm, shell: /^\s*#.*$/gm, assembly: /;.*$/gm, webassembly: /;;.*$/gm, json: /(?!)/g };
 export type SourceKind = keyof typeof COMMENTS;
 
 export function sourceCheck(check: Extract<Check, { type: 'source' }>, code: string, kind: keyof typeof COMMENTS = 'python'): boolean {

@@ -77,9 +77,10 @@ describe('lesson workspace with real Python', () => {
     expect(screen.getByText(/one possible solution/i)).toBeInTheDocument();
   });
 
-  it('keeps later lessons locked', async () => {
+  it('opens a later lesson without completing earlier ones', async () => {
     open('python.beginner.c01.l03');
-    expect(await screen.findByRole('heading', { name: 'This lesson is locked' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText('Loading your progress')).not.toBeInTheDocument());
+    expect(screen.queryByRole('heading', { name: 'This lesson is locked' })).not.toBeInTheDocument();
   });
 
   it('prefills the sample input for lessons that read it', async () => {

@@ -25,7 +25,7 @@ import { usePrefs } from '../lib/prefs';
 import { useToast } from '../lib/toast';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
-const FILES: Record<EditorLanguage, string> = { python: 'main.py', javascript: 'main.js', typescript: 'main.ts', sql: 'query.sql', html: 'index.html', css: 'styles.css', lua: 'main.lua', bash: 'script.sh', shell: 'script.sh', assembly: 'program.asm', webassembly: 'module.wat', json: 'data.json', xml: 'data.xml' };
+const FILES: Record<EditorLanguage, string> = { python: 'main.py', javascript: 'main.js', typescript: 'main.ts', sql: 'query.sql', html: 'index.html', css: 'styles.css', lua: 'main.lua', ruby: 'main.rb', php: 'main.php', bash: 'script.sh', shell: 'script.sh', assembly: 'program.asm', webassembly: 'module.wat', json: 'data.json', xml: 'data.xml' };
 /** Code that reads input gets a box to type it in. */
 const READS = /input\(|readLine\(|io\.read\(|^\s*read |^\s*in /m;
 
