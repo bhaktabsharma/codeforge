@@ -1,7 +1,7 @@
 {
   "name": "codeforge",
   "private": true,
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "description": "Free, open-source, browser-based platform for learning programming and cybersecurity by writing real code.",
   "license": "MIT",
@@ -14,14 +14,18 @@
     "test:watch": "vitest",
     "predev": "node scripts/copy-pyodide.mjs",
     "prebuild": "node scripts/copy-pyodide.mjs",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node scripts/e2e.mjs && node scripts/security-e2e.mjs",
+    "local": "node scripts/run-local.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@ruby/3.4-wasm-wasi": "^2.11.1",
+    "@ruby/wasm-wasi": "^2.11.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
     "monaco-editor": "^0.58.0",
+    "php-wasm": "^0.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8"

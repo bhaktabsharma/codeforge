@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0
+- All published lessons are open in any order.
+- Ruby and PHP in the Playground (no lessons yet).
+- JavaScript and TypeScript isolated in an opaque-origin frame. Python, Ruby and PHP are not isolated.
+- `npm run local -- <file>` runs other languages with your installed compilers (unsandboxed).
+- Deployment waits for browser tests.
+
 ## 0.10.0 (unreleased)
 
 - Step-through Python visualizer and HTML page tree.

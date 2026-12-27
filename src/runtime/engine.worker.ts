@@ -7,7 +7,7 @@ let run: Engine;
 scope.onmessage = async ({ data: m }) => {
   if (m.type === 'init') {
     try {
-      run = (await ENGINES[m.engine as EngineId]()).run;
+      run = m.engine === 'tsc' ? (await import('./engines/typescript')).compileOnly : (await ENGINES[m.engine as EngineId]()).run;
       scope.postMessage({ type: 'ready' });
     } catch (err) {
       scope.postMessage({ type: 'init-error', message: `This language engine could not be loaded: ${(err as Error).message}` });

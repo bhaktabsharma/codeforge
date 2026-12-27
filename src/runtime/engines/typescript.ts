@@ -6,8 +6,8 @@ const LIBS = import.meta.glob<string>('/node_modules/typescript5/lib/lib.{es5,es
 const GLOBALS = 'declare const console: { log(...a: unknown[]): void; info(...a: unknown[]): void; warn(...a: unknown[]): void; error(...a: unknown[]): void };\ndeclare function readLine(): string | null;';
 const libs = new Map(Object.entries(LIBS).map(([path, text]) => [path.split('/').pop()!, text]));
 
-/** Type-checks with the real TypeScript compiler, then runs the emitted JavaScript. */
-export const run: Engine = async (request, emit) => {
+/** Type-checks with the real TypeScript compiler. Returns the emitted JavaScript, or the first error. */
+function compile(request: Parameters<Engine>[0]) {
   const files = new Map([...libs, ['main.ts', request.code], ['globals.d.ts', GLOBALS]]);
   const read = (name: string) => files.get(name.split('/').pop()!);
   let output = '';
@@ -22,8 +22,19 @@ export const run: Engine = async (request, emit) => {
   const [problem] = ts.getPreEmitDiagnostics(program);
   if (problem) {
     const line = problem.file && problem.start !== undefined ? problem.file.getLineAndCharacterOfPosition(problem.start).line + 1 : undefined;
-    return failure('TypeScriptError', ts.flattenDiagnosticMessageText(problem.messageText, '\n'), line);
+    return { problem: failure('TypeScriptError', ts.flattenDiagnosticMessageText(problem.messageText, '\n'), line) };
   }
   program.emit();
-  return runJavaScript({ ...request, code: output }, emit);
+  return { js: output };
+}
+export const run: Engine = async (request, emit) => {
+  const { js, problem } = compile(request);
+  return problem ?? runJavaScript({ ...request, code: js! }, emit);
+};
+/** For the browser: the output is run by the sandboxed JavaScript runtime, never here. */
+export const compileOnly: Engine = async (request, emit) => {
+  const { js, problem } = compile(request);
+  if (problem) return problem;
+  emit('stdout', js!);
+  return { ok: true, callResults: [] };
 };

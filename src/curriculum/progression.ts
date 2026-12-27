@@ -9,9 +9,7 @@ export function publishedOrder(entry: CatalogueEntry, published: ReadonlySet<str
     c.lessons.filter((l) => published.has(l.id)).map((l) => ({ id: l.id, title: l.title, chapterId: c.id, chapterTitle: c.title }))));
 }
 
-/** The first lesson is open; each later one opens when the lesson before it is completed. */
-export function isUnlocked(order: LessonRef[], id: string, completed: ReadonlySet<string>): boolean {
-  const i = order.findIndex((l) => l.id === id);
-  if (i < 0) return false;
-  return i === 0 || completed.has(id) || completed.has(order[i - 1].id);
+/** Every published lesson is open: learners start and switch wherever they like. */
+export function isUnlocked(order: LessonRef[], id: string, _completed: ReadonlySet<string>): boolean {
+  return order.some((l) => l.id === id);
 }
