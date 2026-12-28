@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c06.l02",
+ "title": "Arrays and lists",
+ "description": "Add 30 to the list so it prints 3 items.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Add 30 to the list so it prints 3 items."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "An array keeps values in order. Appending adds one at the end and increases its length."
+  },
+  {
+   "type": "code",
+   "text": "list.push(5);"
+  }
+ ],
+ "steps": [
+  "Add 30 to the list so it prints 3 items.",
+  "Press **Check answer**."
+ ],
+ "starter": "const a = [10, 20];\nconsole.log(a.length);\n",
+ "solution": "const a = [10, 20];\na.push(30);\nconsole.log(a.length);\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "3"
+  }
+ ]
+}

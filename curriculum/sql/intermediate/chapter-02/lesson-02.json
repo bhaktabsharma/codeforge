@@ -1,0 +1,42 @@
+{
+ "id": "sql.intermediate.c02.l02",
+ "title": "Constraints and keys",
+ "description": "Create tags(name TEXT UNIQUE), insert `a` twice using INSERT OR IGNORE, then count the rows AS total.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Create tags(name TEXT UNIQUE), insert `a` twice using INSERT OR IGNORE, then count the rows AS total."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Constraints make the database reject bad data."
+  },
+  {
+   "type": "code",
+   "text": "CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT NOT NULL);"
+  }
+ ],
+ "steps": [
+  "Create tags(name TEXT UNIQUE), insert `a` twice using INSERT OR IGNORE, then count the rows AS total.",
+  "Press **Check answer**."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "CREATE TABLE tags (name TEXT UNIQUE);\nINSERT OR IGNORE INTO tags VALUES ('a');\nINSERT OR IGNORE INTO tags VALUES ('a');\nSELECT COUNT(*) AS total FROM tags;\n",
+ "mistakes": [
+  "Forgetting the constraint."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Add `UNIQUE` to the column.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "total\n1"
+  }
+ ],
+ "setup": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users VALUES (1,'Asha'),(2,'Ben'),(3,'Chi'); CREATE TABLE orders (user_id INTEGER, item TEXT); INSERT INTO orders VALUES (1,'pen'),(2,'book'); CREATE TABLE staff (id INTEGER, name TEXT, boss INTEGER); INSERT INTO staff VALUES (1,'Asha',NULL),(2,'Ben',1);"
+}

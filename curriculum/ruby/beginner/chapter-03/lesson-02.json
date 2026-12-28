@@ -1,0 +1,41 @@
+{
+ "id": "ruby.beginner.c03.l02",
+ "title": "Conditional statements",
+ "description": "The pass mark is 50. Fix the condition so it prints `pass`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The pass mark is 50. Fix the condition so it prints `pass`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`if` runs one branch when a condition is true, `else` the other."
+  },
+  {
+   "type": "code",
+   "text": "x = 3\nif x > 1\n  puts \"big\"\nend"
+  }
+ ],
+ "steps": [
+  "The pass mark is 50. Fix the condition so it prints `pass`.",
+  "Press **Check answer**."
+ ],
+ "starter": "score = 72\nif score > 90\n  puts \"pass\"\nelse\n  puts \"fail\"\nend\n",
+ "solution": "score = 72\nif score >= 50\n  puts \"pass\"\nelse\n  puts \"fail\"\nend\n",
+ "mistakes": [
+  "Changing the score instead of the rule."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Compare with 50.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "pass"
+  }
+ ]
+}

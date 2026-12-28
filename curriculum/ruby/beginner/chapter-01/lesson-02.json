@@ -1,0 +1,41 @@
+{
+ "id": "ruby.beginner.c01.l02",
+ "title": "How Ruby code runs",
+ "description": "Reorder the lines so it prints 6.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Reorder the lines so it prints 6."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Ruby runs lines from top to bottom."
+  },
+  {
+   "type": "code",
+   "text": "a = 2\nputs a + 1"
+  }
+ ],
+ "steps": [
+  "Reorder the lines so it prints 6.",
+  "Press **Check answer**."
+ ],
+ "starter": "total = 0\nputs total\ntotal += 6\n",
+ "solution": "total = 0\ntotal += 6\nputs total\n",
+ "mistakes": [
+  "Printing before the value changes."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Add first, then print.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "6"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c04.l03",
+ "title": "Loop control and nested loops",
+ "description": "Stop the loop when it reaches 4, so it prints 1 to 3.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Stop the loop when it reaches 4, so it prints 1 to 3."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`break` leaves a loop immediately."
+  },
+  {
+   "type": "code",
+   "text": "<?php\nfor ($i = 1; $i < 9; $i++) { if ($i == 2) break; }"
+  }
+ ],
+ "steps": [
+  "Stop the loop when it reaches 4, so it prints 1 to 3.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\nfor ($i = 1; $i <= 5; $i++) { if ($i == 3) break; echo $i, PHP_EOL; }\n",
+ "solution": "<?php\nfor ($i = 1; $i <= 5; $i++) { if ($i == 4) break; echo $i, PHP_EOL; }\n",
+ "mistakes": [
+  "Putting `break` after the print."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Check the number that triggers `break`.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "1\n2\n3"
+  }
+ ]
+}

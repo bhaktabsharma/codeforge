@@ -1,0 +1,37 @@
+{
+ "id": "javascript.intermediate.c04.l02",
+ "title": "Unit tests",
+ "description": "The test fails. Fix add so the program prints ok.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The test fails. Fix add so the program prints ok."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A unit test calls one small piece of code with known input and checks the result. When it fails, fix the code, not the expectation."
+  }
+ ],
+ "steps": [
+  "The test fails. Fix add so the program prints ok.",
+  "Press **Check answer**."
+ ],
+ "starter": "function add(a, b) { return a - b; }\nif (add(2, 3) !== 5) throw new Error(\"failed\");\nconsole.log(\"ok\");\n",
+ "solution": "function add(a, b) { return a + b; }\nif (add(2, 3) !== 5) throw new Error(\"failed\");\nconsole.log(\"ok\");\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "ok"
+  }
+ ]
+}

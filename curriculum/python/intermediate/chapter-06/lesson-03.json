@@ -1,0 +1,37 @@
+{
+ "id": "python.intermediate.c06.l03",
+ "title": "Decorators",
+ "description": "Apply the decorator so the greeting prints in capitals.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Apply the decorator so the greeting prints in capitals."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A decorator wraps a function to add behaviour. `@name` above a definition applies it."
+  }
+ ],
+ "steps": [
+  "Apply the decorator so the greeting prints in capitals.",
+  "Press **Check answer**."
+ ],
+ "starter": "def loud(f):\n    def wrapper():\n        return f().upper()\n    return wrapper\n\ndef hello():\n    return \"hi\"\n\nprint(hello())\n",
+ "solution": "def loud(f):\n    def wrapper():\n        return f().upper()\n    return wrapper\n\n@loud\ndef hello():\n    return \"hi\"\n\nprint(hello())\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "HI"
+  }
+ ]
+}

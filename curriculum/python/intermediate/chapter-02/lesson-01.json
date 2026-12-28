@@ -1,0 +1,37 @@
+{
+ "id": "python.intermediate.c02.l01",
+ "title": "Recursion",
+ "description": "Print the factorial of 5.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the factorial of 5."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A recursive function calls itself on a smaller input and stops at a base case."
+  }
+ ],
+ "steps": [
+  "Print the factorial of 5.",
+  "Press **Check answer**."
+ ],
+ "starter": "def fact(n):\n    return 1 if n <= 1 else n + fact(n - 1)\nprint(fact(5))\n",
+ "solution": "def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(fact(5))\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "120"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "ruby.beginner.c05.l02",
+ "title": "Parameters and return values",
+ "description": "Make `square` return the number times itself.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Make `square` return the number times itself."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Parameters are inputs; `return` sends a result back."
+  },
+  {
+   "type": "code",
+   "text": "def difference(n)\n  return n - n\nend\nputs square(6)"
+  }
+ ],
+ "steps": [
+  "Make `square` return the number times itself.",
+  "Press **Check answer**."
+ ],
+ "starter": "def square(n)\n  return n + n\nend\nputs square(6)\n",
+ "solution": "def square(n)\n  return n * n\nend\nputs square(6)\n",
+ "mistakes": [
+  "Printing inside instead of returning."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Multiply, do not add.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "36"
+  }
+ ]
+}

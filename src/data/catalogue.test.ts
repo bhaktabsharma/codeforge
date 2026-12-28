@@ -40,7 +40,7 @@ describe('language catalogue', () => {
   });
 
   it('presents only languages with content as in development, and nothing as available', () => {
-    expect(statusCounts()).toEqual({ available: 0, 'in-development': 13, planned: 17 });
+    expect(statusCounts()).toEqual({ available: 0, 'in-development': 15, planned: 15 });
   });
 });
 

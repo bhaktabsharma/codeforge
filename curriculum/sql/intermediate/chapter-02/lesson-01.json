@@ -1,0 +1,42 @@
+{
+ "id": "sql.intermediate.c02.l01",
+ "title": "Normalization",
+ "description": "Store each city once: select the distinct values of city from visits, sorted.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Store each city once: select the distinct values of city from visits, sorted."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Normalization stores each fact once. `DISTINCT` shows the unique facts to move into their own table."
+  },
+  {
+   "type": "code",
+   "text": "SELECT DISTINCT item FROM orders;"
+  }
+ ],
+ "steps": [
+  "Store each city once: select the distinct values of city from visits, sorted.",
+  "Press **Check answer**."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "CREATE TABLE visits (city TEXT);\nINSERT INTO visits VALUES ('Pune'),('Goa'),('Pune');\nSELECT DISTINCT city FROM visits ORDER BY city;\n",
+ "mistakes": [
+  "Keeping duplicate facts."
+ ],
+ "hints": [
+  "Study the example above.",
+  "First create visits with Pune, Goa, Pune.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "city\nGoa\nPune"
+  }
+ ],
+ "setup": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users VALUES (1,'Asha'),(2,'Ben'),(3,'Chi'); CREATE TABLE orders (user_id INTEGER, item TEXT); INSERT INTO orders VALUES (1,'pen'),(2,'book'); CREATE TABLE staff (id INTEGER, name TEXT, boss INTEGER); INSERT INTO staff VALUES (1,'Asha',NULL),(2,'Ben',1);"
+}

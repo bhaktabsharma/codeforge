@@ -1,0 +1,37 @@
+{
+ "id": "typescript.intermediate.c02.l04",
+ "title": "Estimating cost",
+ "description": "A nested loop over 4 items should take 16 steps.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "A nested loop over 4 items should take 16 steps."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Cost describes how work grows with input size. A loop over n items inside another loop over n items does n times n steps, written O(n\u00b2)."
+  }
+ ],
+ "steps": [
+  "A nested loop over 4 items should take 16 steps.",
+  "Press **Check answer**."
+ ],
+ "starter": "let steps = 0;\nfor (let i = 0; i < 4; i++)\n  for (let j = 0; j < 1; j++) steps++;\nconsole.log(steps);\n",
+ "solution": "let steps = 0;\nfor (let i = 0; i < 4; i++)\n  for (let j = 0; j < 4; j++) steps++;\nconsole.log(steps);\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Trace the starter line by line and note what it prints.",
+  "Exactly one line or expression is wrong.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "16"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c06.l04",
+ "title": "Iterating over collections",
+ "description": "Print the total of 4, 5 and 6.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the total of 4, 5 and 6."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Looping over a collection visits each item once. A running total must add to its previous value."
+  },
+  {
+   "type": "code",
+   "text": "<?php\nforeach ($list as $n) { }"
+  }
+ ],
+ "steps": [
+  "Print the total of 4, 5 and 6.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\n$total = 0;\nforeach ([4, 5, 6] as $n) { $total = $n; }\necho $total;\n",
+ "solution": "<?php\n$total = 0;\nforeach ([4, 5, 6] as $n) { $total += $n; }\necho $total;\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "15"
+  }
+ ]
+}

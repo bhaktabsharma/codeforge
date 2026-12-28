@@ -1,0 +1,37 @@
+{
+ "id": "python.intermediate.c01.l02",
+ "title": "Linked structures",
+ "description": "Visit every node and print 1, 2, 3.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Visit every node and print 1, 2, 3."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "In a linked structure each node holds a value and a reference to the next node. Traversal starts at the first node and continues until there is no node left."
+  }
+ ],
+ "steps": [
+  "Visit every node and print 1, 2, 3.",
+  "Press **Check answer**."
+ ],
+ "starter": "node = {\"v\": 1, \"next\": {\"v\": 2, \"next\": {\"v\": 3, \"next\": None}}}\nwhile node[\"next\"]:\n    print(node[\"v\"])\n    node = node[\"next\"]\n",
+ "solution": "node = {\"v\": 1, \"next\": {\"v\": 2, \"next\": {\"v\": 3, \"next\": None}}}\nwhile node:\n    print(node[\"v\"])\n    node = node[\"next\"]\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Trace the starter line by line and note what it prints.",
+  "Exactly one line or expression is wrong.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "1\n2\n3"
+  }
+ ]
+}

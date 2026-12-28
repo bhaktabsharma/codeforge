@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c03.l02",
+ "title": "Conditional statements",
+ "description": "The pass mark is 50. Fix the condition so it prints `pass`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The pass mark is 50. Fix the condition so it prints `pass`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`if` runs one branch when a condition is true, `else` the other."
+  },
+  {
+   "type": "code",
+   "text": "local x = 3\nif x > 1 then print(\"big\") end"
+  }
+ ],
+ "steps": [
+  "The pass mark is 50. Fix the condition so it prints `pass`.",
+  "Press **Check answer**."
+ ],
+ "starter": "local score = 72\nif score > 90 then print(\"pass\") else print(\"fail\") end\n",
+ "solution": "local score = 72\nif score >= 50 then print(\"pass\") else print(\"fail\") end\n",
+ "mistakes": [
+  "Changing the score instead of the rule."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Compare with 50.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "pass"
+  }
+ ]
+}

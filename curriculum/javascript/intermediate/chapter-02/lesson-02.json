@@ -1,0 +1,41 @@
+{
+ "id": "javascript.intermediate.c02.l02",
+ "title": "Searching",
+ "description": "The program looks for the wrong number. Search for 7.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The program looks for the wrong number. Search for 7."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A linear search checks items one by one until it finds the target or runs out."
+  },
+  {
+   "type": "code",
+   "text": "list.includes(1);"
+  }
+ ],
+ "steps": [
+  "The program looks for the wrong number. Search for 7.",
+  "Press **Check answer**."
+ ],
+ "starter": "const a = [3, 7, 9];\nconsole.log(a.includes(8) ? \"found\" : \"missing\");\n",
+ "solution": "const a = [3, 7, 9];\nconsole.log(a.includes(7) ? \"found\" : \"missing\");\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "found"
+  }
+ ]
+}

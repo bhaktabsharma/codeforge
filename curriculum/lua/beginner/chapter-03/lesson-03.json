@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c03.l03",
+ "title": "Combining conditions",
+ "description": "Entry needs age 18 AND a ticket. Make it print `no`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Entry needs age 18 AND a ticket. Make it print `no`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "\"and\" needs both conditions true; \"or\" needs just one."
+  },
+  {
+   "type": "code",
+   "text": "print(true and true)"
+  }
+ ],
+ "steps": [
+  "Entry needs age 18 AND a ticket. Make it print `no`.",
+  "Press **Check answer**."
+ ],
+ "starter": "local age, ticket = 20, false\nprint((age >= 18 or ticket) and \"yes\" or \"no\")\n",
+ "solution": "local age, ticket = 20, false\nprint((age >= 18 and ticket) and \"yes\" or \"no\")\n",
+ "mistakes": [
+  "Using \"or\" when both are required."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Change how the two conditions are joined.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "no"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ruby.intermediate.c01.l04",
+ "title": "Trees and graphs",
+ "description": "Add up every value in the tree.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Add up every value in the tree."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A tree is a node with child nodes, each of which is a smaller tree. Recursion adds a node to the totals of its children. A graph generalises this, allowing any node to link to any other."
+  }
+ ],
+ "steps": [
+  "Add up every value in the tree.",
+  "Press **Check answer**."
+ ],
+ "starter": "def total(n) = n[:kids].sum { |c| total(c) }\ntree = {v: 1, kids: [{v: 2, kids: []}, {v: 3, kids: []}]}\nputs total(tree)\n",
+ "solution": "def total(n) = n[:v] + n[:kids].sum { |c| total(c) }\ntree = {v: 1, kids: [{v: 2, kids: []}, {v: 3, kids: []}]}\nputs total(tree)\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "6"
+  }
+ ]
+}

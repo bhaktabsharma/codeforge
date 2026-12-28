@@ -1,0 +1,41 @@
+{
+ "id": "typescript.intermediate.c02.l03",
+ "title": "Sorting",
+ "description": "Print the numbers from smallest to largest.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the numbers from smallest to largest."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Sorting arranges values in order, which makes them easier to read and to search."
+  },
+  {
+   "type": "code",
+   "text": "list.sort((x, y) => x - y);"
+  }
+ ],
+ "steps": [
+  "Print the numbers from smallest to largest.",
+  "Press **Check answer**."
+ ],
+ "starter": "const a = [3, 1, 2];\nconsole.log(a.join(\" \"));\n",
+ "solution": "const a = [3, 1, 2];\na.sort((x, y) => x - y);\nconsole.log(a.join(\" \"));\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "1 2 3"
+  }
+ ]
+}

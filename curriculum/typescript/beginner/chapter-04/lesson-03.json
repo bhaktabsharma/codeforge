@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c04.l03",
+ "title": "Loop control and nested loops",
+ "description": "Stop at 4 so that 1 to 3 are printed.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Stop at 4 so that 1 to 3 are printed."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`break` leaves a loop immediately."
+  },
+  {
+   "type": "code",
+   "text": "for (const i of [1, 2]) {\n  if (i === 2) break;\n}"
+  }
+ ],
+ "steps": [
+  "Stop at 4 so that 1 to 3 are printed.",
+  "Press **Check answer**."
+ ],
+ "starter": "for (const i of [1, 2, 3, 4, 5]) {\n  if (i === 3) break;\n  console.log(i);\n}\n",
+ "solution": "for (const i of [1, 2, 3, 4, 5]) {\n  if (i === 4) break;\n  console.log(i);\n}\n",
+ "mistakes": [
+  "Breaking one item early."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Check the number that triggers `break`.",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "1\n2\n3"
+  }
+ ]
+}

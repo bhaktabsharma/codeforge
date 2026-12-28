@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c07.l03",
+ "title": "Debugging a small program",
+ "description": "The average of 2, 4 and 6 should be 4. Fix the bug.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The average of 2, 4 and 6 should be 4. Fix the bug."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Compare the expected and actual output, then check each value the result depends on."
+  },
+  {
+   "type": "code",
+   "text": "<?php\ncount($list);"
+  }
+ ],
+ "steps": [
+  "The average of 2, 4 and 6 should be 4. Fix the bug.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\n$a = [2, 4, 6];\necho array_sum($a) / 2;\n",
+ "solution": "<?php\n$a = [2, 4, 6];\necho array_sum($a) / count($a);\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "4"
+  }
+ ]
+}

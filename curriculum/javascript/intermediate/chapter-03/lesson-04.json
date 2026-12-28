@@ -1,0 +1,37 @@
+{
+ "id": "javascript.intermediate.c03.l04",
+ "title": "Polymorphism",
+ "description": "Each shape has its own area. Print 9, then 12.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Each shape has its own area. Print 9, then 12."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Polymorphism lets different types answer the same method call in their own way. The loop does not need to know which shape it holds."
+  }
+ ],
+ "steps": [
+  "Each shape has its own area. Print 9, then 12.",
+  "Press **Check answer**."
+ ],
+ "starter": "class Square { area() { return 3 * 3; } }\nclass Rect { area() { return 3 + 4; } }\nfor (const s of [new Square(), new Rect()]) console.log(s.area());\n",
+ "solution": "class Square { area() { return 3 * 3; } }\nclass Rect { area() { return 3 * 4; } }\nfor (const s of [new Square(), new Rect()]) console.log(s.area());\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Trace the starter line by line and note what it prints.",
+  "Exactly one line or expression is wrong.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "9\n12"
+  }
+ ]
+}

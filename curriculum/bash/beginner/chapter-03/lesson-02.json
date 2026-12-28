@@ -1,0 +1,41 @@
+{
+ "id": "bash.beginner.c03.l02",
+ "title": "Loops",
+ "description": "Print 1, 2 and 3.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print 1, 2 and 3."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`for` repeats once per item in the list."
+  },
+  {
+   "type": "code",
+   "text": "for c in a b; do echo \"$c\"; done"
+  }
+ ],
+ "steps": [
+  "Print 1, 2 and 3.",
+  "Press **Check answer**."
+ ],
+ "starter": "for i in 1 2; do echo \"$i\"; done\n",
+ "solution": "for i in 1 2 3; do echo \"$i\"; done\n",
+ "mistakes": [
+  "Forgetting `done`."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Add to the list.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "1\n2\n3"
+  }
+ ]
+}

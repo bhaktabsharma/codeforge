@@ -1,0 +1,41 @@
+{
+ "id": "bash.beginner.c02.l01",
+ "title": "Script files and permissions",
+ "description": "Write `echo Hi` into hello.sh, then run it.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Write `echo Hi` into hello.sh, then run it."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A script is a file of commands. `chmod +x` marks it executable."
+  },
+  {
+   "type": "code",
+   "text": "echo 'date' > d.sh\nchmod +x d.sh"
+  }
+ ],
+ "steps": [
+  "Write `echo Hi` into hello.sh, then run it.",
+  "Press **Check answer**."
+ ],
+ "starter": "echo 'echo Hi' > hello.sh\n",
+ "solution": "echo 'echo Hi' > hello.sh\nchmod +x hello.sh\nbash hello.sh\n",
+ "mistakes": [
+  "Writing a script but not running it."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Run it with `bash hello.sh`.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi"
+  }
+ ]
+}

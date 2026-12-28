@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c04.l01",
+ "title": "Counting loops",
+ "description": "Print every score in the array.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print every score in the array."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`number[]` is an array of numbers. `for...of` visits each item."
+  },
+  {
+   "type": "code",
+   "text": "for (const x of [5, 6]) console.log(x);"
+  }
+ ],
+ "steps": [
+  "Print every score in the array.",
+  "Press **Check answer**."
+ ],
+ "starter": "const scores: number[] = [1, 2, 3];\nfor (let i = 0; i < 2; i++) console.log(scores[i]);\n",
+ "solution": "const scores: number[] = [1, 2, 3];\nfor (const score of scores) console.log(score);\n",
+ "mistakes": [
+  "Stopping one item early."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Use `for...of`.",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "1\n2\n3"
+  }
+ ]
+}

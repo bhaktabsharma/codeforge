@@ -1,0 +1,37 @@
+{
+ "id": "php.intermediate.c06.l03",
+ "title": "Templates",
+ "description": "Escape the name so it cannot inject HTML.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Escape the name so it cannot inject HTML."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Output encoding turns characters such as < into entities, which prevents cross-site scripting (XSS)."
+  }
+ ],
+ "steps": [
+  "Escape the name so it cannot inject HTML.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\n$name = \"<b>Asha</b>\";\necho \"<p>\", $name, \"</p>\";\n",
+ "solution": "<?php\n$name = \"<b>Asha</b>\";\necho \"<p>\", htmlspecialchars($name), \"</p>\";\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "<p>&lt;b&gt;Asha&lt;/b&gt;</p>"
+  }
+ ]
+}

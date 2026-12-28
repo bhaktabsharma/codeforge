@@ -1,0 +1,41 @@
+{
+ "id": "javascript.beginner.c03.l02",
+ "title": "Conditional statements",
+ "description": "The pass mark is 50. Fix the condition so it prints `pass`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The pass mark is 50. Fix the condition so it prints `pass`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`if` runs one branch when a condition is true, `else` the other."
+  },
+  {
+   "type": "code",
+   "text": "let x = 3;\nif (x > 1) console.log(\"big\");"
+  }
+ ],
+ "steps": [
+  "The pass mark is 50. Fix the condition so it prints `pass`.",
+  "Press **Check answer**."
+ ],
+ "starter": "let score = 72;\nif (score > 90) console.log(\"pass\"); else console.log(\"fail\");\n",
+ "solution": "let score = 72;\nif (score >= 50) console.log(\"pass\"); else console.log(\"fail\");\n",
+ "mistakes": [
+  "Changing the score instead of the rule."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Compare with 50.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "pass"
+  }
+ ]
+}

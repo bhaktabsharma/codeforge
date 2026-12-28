@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c01.l03",
+ "title": "Reading error messages",
+ "description": "Fix the misspelled name so it prints 10.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Fix the misspelled name so it prints 10."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "PHP warns about an undefined variable and names the line."
+  },
+  {
+   "type": "code",
+   "text": "<?php\n$price = 5;\necho $price * 2;"
+  }
+ ],
+ "steps": [
+  "Fix the misspelled name so it prints 10.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\n$price = 5;\necho $prise * 2;\n",
+ "solution": "<?php\n$price = 5;\necho $price * 2;\n",
+ "mistakes": [
+  "Leaving out the `$` sign."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Compare the two spellings.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "10"
+  }
+ ]
+}

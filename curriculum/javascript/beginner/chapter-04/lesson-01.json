@@ -1,0 +1,41 @@
+{
+ "id": "javascript.beginner.c04.l01",
+ "title": "Counting loops",
+ "description": "Print 1, 2 and 3 on separate lines.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print 1, 2 and 3 on separate lines."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A counting loop repeats over a range of numbers."
+  },
+  {
+   "type": "code",
+   "text": "for (let i = 5; i <= 6; i++) console.log(i);"
+  }
+ ],
+ "steps": [
+  "Print 1, 2 and 3 on separate lines.",
+  "Press **Check answer**."
+ ],
+ "starter": "for (let i = 1; i <= 2; i++) console.log(i);\n",
+ "solution": "for (let i = 1; i <= 3; i++) console.log(i);\n",
+ "mistakes": [
+  "Stopping one number early."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Change where the range ends.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "1\n2\n3"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c03.l02",
+ "title": "Conditional statements",
+ "description": "The pass mark is 50. Fix the condition so it prints `pass`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The pass mark is 50. Fix the condition so it prints `pass`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A union type such as `\"pass\" | \"fail\"` allows only those values."
+  },
+  {
+   "type": "code",
+   "text": "let light: \"red\" | \"green\" = \"red\";"
+  }
+ ],
+ "steps": [
+  "The pass mark is 50. Fix the condition so it prints `pass`.",
+  "Press **Check answer**."
+ ],
+ "starter": "const score: number = 72;\nlet result: \"pass\" | \"fail\" = \"fail\";\nif (score > 90) result = \"pass\";\nconsole.log(result);\n",
+ "solution": "const score: number = 72;\nlet result: \"pass\" | \"fail\" = \"fail\";\nif (score >= 50) result = \"pass\";\nconsole.log(result);\n",
+ "mistakes": [
+  "Changing the score instead of the rule."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Compare with 50.",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "pass"
+  }
+ ]
+}

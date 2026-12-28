@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c02.l01",
+ "title": "Variables and constants",
+ "description": "Let `count` change so the program prints 30.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Let `count` change so the program prints 30."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A `const` cannot be reassigned; `let` can. TypeScript reports the mistake before the code runs."
+  },
+  {
+   "type": "code",
+   "text": "let lives: number = 3;\nlives = 2;"
+  }
+ ],
+ "steps": [
+  "Let `count` change so the program prints 30.",
+  "Press **Check answer**."
+ ],
+ "starter": "const size: number = 10;\nconst count: number = 1;\ncount = 3;\nconsole.log(size * count);\n",
+ "solution": "const size: number = 10;\nlet count: number = 1;\ncount = 3;\nconsole.log(size * count);\n",
+ "mistakes": [
+  "Reassigning a `const`."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Which keyword allows reassignment?",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "30"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c02.l01",
+ "title": "Variables and constants",
+ "description": "Change `count` to 3 so it prints 30.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Change `count` to 3 so it prints 30."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`local` creates a variable. Capital names mark fixed values by convention."
+  },
+  {
+   "type": "code",
+   "text": "local SIZE = 2\nprint(SIZE * 4)"
+  }
+ ],
+ "steps": [
+  "Change `count` to 3 so it prints 30.",
+  "Press **Check answer**."
+ ],
+ "starter": "local SIZE = 10\nlocal count = 1\nprint(SIZE * count)\n",
+ "solution": "local SIZE = 10\nlocal count = 3\nprint(SIZE * count)\n",
+ "mistakes": [
+  "Forgetting `local`."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Change only `count`.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "30"
+  }
+ ]
+}

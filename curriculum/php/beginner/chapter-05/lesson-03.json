@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c05.l03",
+ "title": "Scope and lifetime",
+ "description": "Keep the outer total at 5 by giving the function its own variable.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Keep the outer total at 5 by giving the function its own variable."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A variable made inside a function disappears when the function ends."
+  },
+  {
+   "type": "code",
+   "text": "<?php\nfunction f() { $x = 1; }"
+  }
+ ],
+ "steps": [
+  "Keep the outer total at 5 by giving the function its own variable.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\n$total = 5;\nfunction clear_total() { global $total; $total = 1; }\nclear_total();\necho $total;\n",
+ "solution": "<?php\n$total = 5;\nfunction clear_total() { $total = 1; }\nclear_total();\necho $total;\n",
+ "mistakes": [
+  "Changing outer data by accident."
+ ],
+ "hints": [
+  "Study the example above.",
+  "The function should not reach outside.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "5"
+  }
+ ]
+}

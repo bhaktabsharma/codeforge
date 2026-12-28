@@ -1,0 +1,37 @@
+{
+ "id": "python.intermediate.c02.l02",
+ "title": "Searching",
+ "description": "Search the list for 7.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Search the list for 7."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "The `in` operator checks items one by one until it finds the target or runs out."
+  }
+ ],
+ "steps": [
+  "Search the list for 7.",
+  "Press **Check answer**."
+ ],
+ "starter": "a = [3, 7, 9]\nprint(\"found\" if 8 in a else \"missing\")\n",
+ "solution": "a = [3, 7, 9]\nprint(\"found\" if 7 in a else \"missing\")\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "found"
+  }
+ ]
+}

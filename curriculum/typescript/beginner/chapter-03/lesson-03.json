@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c03.l03",
+ "title": "Combining conditions",
+ "description": "Entry needs age 18 and a ticket. Make it print `no`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Entry needs age 18 and a ticket. Make it print `no`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`&&` needs both booleans true; `||` needs one."
+  },
+  {
+   "type": "code",
+   "text": "const ok: boolean = true && false;"
+  }
+ ],
+ "steps": [
+  "Entry needs age 18 and a ticket. Make it print `no`.",
+  "Press **Check answer**."
+ ],
+ "starter": "const age: number = 20;\nconst ticket: boolean = false;\nconsole.log(age >= 18 || ticket ? \"yes\" : \"no\");\n",
+ "solution": "const age: number = 20;\nconst ticket: boolean = false;\nconsole.log(age >= 18 && ticket ? \"yes\" : \"no\");\n",
+ "mistakes": [
+  "Using `||` when both are required."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Change how the conditions are joined.",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "no"
+  }
+ ]
+}

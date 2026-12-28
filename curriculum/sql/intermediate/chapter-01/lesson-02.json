@@ -1,0 +1,42 @@
+{
+ "id": "sql.intermediate.c01.l02",
+ "title": "Outer joins",
+ "description": "List every user with their item, or `none`. Select name and COALESCE(item, 'none') AS item, sorted by name.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "List every user with their item, or `none`. Select name and COALESCE(item, 'none') AS item, sorted by name."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A left join keeps every row of the left table."
+  },
+  {
+   "type": "code",
+   "text": "SELECT name, item FROM users LEFT JOIN orders ON orders.user_id = users.id;"
+  }
+ ],
+ "steps": [
+  "List every user with their item, or `none`. Select name and COALESCE(item, 'none') AS item, sorted by name.",
+  "Press **Check answer**."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "SELECT name, COALESCE(item, 'none') AS item FROM users LEFT JOIN orders ON orders.user_id = users.id ORDER BY name;\n",
+ "mistakes": [
+  "Using an inner join, which drops users with no order."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Use `LEFT JOIN`.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "name | item\nAsha | pen\nBen | book\nChi | none"
+  }
+ ],
+ "setup": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users VALUES (1,'Asha'),(2,'Ben'),(3,'Chi'); CREATE TABLE orders (user_id INTEGER, item TEXT); INSERT INTO orders VALUES (1,'pen'),(2,'book'); CREATE TABLE staff (id INTEGER, name TEXT, boss INTEGER); INSERT INTO staff VALUES (1,'Asha',NULL),(2,'Ben',1);"
+}

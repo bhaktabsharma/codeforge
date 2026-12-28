@@ -1,0 +1,44 @@
+{
+ "id": "php.beginner.c02.l04",
+ "title": "Input and output",
+ "description": "Read a name and print `Hi, ` followed by it.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Read a name and print `Hi, ` followed by it."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Read a line from `php://stdin`; `trim` removes the newline."
+  },
+  {
+   "type": "code",
+   "text": "<?php\n$in = fopen(\"php://stdin\", \"r\");\necho trim(fgets($in));"
+  }
+ ],
+ "steps": [
+  "Read a name and print `Hi, ` followed by it.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\n$in = fopen(\"php://stdin\", \"r\");\n$name = trim(fgets($in));\necho $name;\n",
+ "solution": "<?php\n$in = fopen(\"php://stdin\", \"r\");\n$name = trim(fgets($in));\necho \"Hi, $name\";\n",
+ "mistakes": [
+  "Using single quotes, which skip variables."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Put `$name` inside double quotes.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi, Ada"
+  }
+ ],
+ "stdin": [
+  "Ada"
+ ]
+}

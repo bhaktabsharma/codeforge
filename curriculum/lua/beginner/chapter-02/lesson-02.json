@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c02.l02",
+ "title": "Data types",
+ "description": "Print the type of `42`, then of `\"42\"`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the type of `42`, then of `\"42\"`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`type()` names the type of a value."
+  },
+  {
+   "type": "code",
+   "text": "print(type(true))"
+  }
+ ],
+ "steps": [
+  "Print the type of `42`, then of `\"42\"`.",
+  "Press **Check answer**."
+ ],
+ "starter": "print(42)\n",
+ "solution": "print(type(42))\nprint(type(\"42\"))\n",
+ "mistakes": [
+  "Treating `\"42\"` as a number."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Call `type` on each.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "number\nstring"
+  }
+ ]
+}

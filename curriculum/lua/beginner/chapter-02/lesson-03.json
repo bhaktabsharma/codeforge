@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c02.l03",
+ "title": "Type conversion",
+ "description": "Add the two texts as numbers to print 12.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Add the two texts as numbers to print 12."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`tonumber()` turns text into a number; `..` joins text."
+  },
+  {
+   "type": "code",
+   "text": "print(tonumber(\"3\") + 1)"
+  }
+ ],
+ "steps": [
+  "Add the two texts as numbers to print 12.",
+  "Press **Check answer**."
+ ],
+ "starter": "print(\"5\" .. \"7\")\n",
+ "solution": "print(tonumber(\"5\") + tonumber(\"7\"))\n",
+ "mistakes": [
+  "Joining instead of adding."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Convert both values.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "12"
+  }
+ ]
+}

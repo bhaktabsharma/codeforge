@@ -1,0 +1,37 @@
+{
+ "id": "typescript.intermediate.c06.l02",
+ "title": "Generics",
+ "description": "Make first keep the item type so the program prints 6.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Make first keep the item type so the program prints 6."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A type parameter such as T links the input type to the output type, so nothing is lost."
+  }
+ ],
+ "steps": [
+  "Make first keep the item type so the program prints 6.",
+  "Press **Check answer**."
+ ],
+ "starter": "function first(items: unknown[]): unknown { return items[0]!; }\nconst n: number = first([5, 6]);\nconsole.log(n + 1);\n",
+ "solution": "function first<T>(items: T[]): T { return items[0]!; }\nconst n: number = first([5, 6]);\nconsole.log(n + 1);\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "6"
+  }
+ ]
+}

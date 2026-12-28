@@ -1,0 +1,41 @@
+{
+ "id": "ruby.beginner.c01.l01",
+ "title": "Set up and run your first Ruby program",
+ "description": "Print `Hello, CODEFORGE!`",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print `Hello, CODEFORGE!`"
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`puts` prints a line. Text goes in quotes."
+  },
+  {
+   "type": "code",
+   "text": "puts \"Good morning\""
+  }
+ ],
+ "steps": [
+  "Print `Hello, CODEFORGE!`",
+  "Press **Check answer**."
+ ],
+ "starter": "puts \"Hello\"\n",
+ "solution": "puts \"Hello, CODEFORGE!\"\n",
+ "mistakes": [
+  "Dropping a closing quote."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Change the text inside the quotes.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hello, CODEFORGE!"
+  }
+ ]
+}
