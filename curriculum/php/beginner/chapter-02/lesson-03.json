@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c02.l03",
+ "title": "Type conversion",
+ "description": "Join the two numbers as text to print 57.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Join the two numbers as text to print 57."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`+` adds numbers. `.` joins text."
+  },
+  {
+   "type": "code",
+   "text": "<?php\necho 1 . 2;"
+  }
+ ],
+ "steps": [
+  "Join the two numbers as text to print 57.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\necho 5 + 7;\n",
+ "solution": "<?php\necho 5 . 7;\n",
+ "mistakes": [
+  "Using `+` to join text."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Use the dot operator with spaces around it.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "57"
+  }
+ ]
+}

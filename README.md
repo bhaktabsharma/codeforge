@@ -26,10 +26,11 @@ The site lists 30 languages and technologies with a status derived from the repo
 | JavaScript | Two chapters (7) |
 | TypeScript, Lua, Bash, Shell, Assembly, WebAssembly, JSON, XML | First chapter (3 each) |
 
-All of these are **In development**. The other 17 are outlines only:
+All of these are **In development**. The other 15 are outlines only:
 
 - Java, C#, Go, Rust, Kotlin, Swift, Dart, PowerShell and Node.js have no practical browser runtime to bundle, so they would need a server.
-- C, C++, PHP, Ruby, R, Perl, React and Web APIs may be possible later; several runtimes are very large.
+- PHP and Ruby have two beginner chapters each and are not isolated from the site.
+- C, C++, R, Perl, React and Web APIs may be possible later; several runtimes are very large.
 
 Bash and shell lessons use a simulated shell. Assembly uses a small teaching CPU, not a real instruction set. Also included: 14 quizzes, 3 projects, 4 challenges and 9 security exercises.
 
@@ -72,3 +73,7 @@ Progress stays in your browser. There is no sync. Learner code is run in workers
 ## Maintainer and license
 
 [@bhaktabsharma](https://github.com/bhaktabsharma). MIT, see [LICENSE](LICENSE).
+
+## Run other languages locally
+
+`npm run local -- path/to/file.c` runs a file with the compiler installed on your machine (C, C++, Java, Go, Rust, C# and more). It has no sandbox: run only code you trust.

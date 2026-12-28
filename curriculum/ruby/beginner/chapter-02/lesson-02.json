@@ -1,0 +1,41 @@
+{
+ "id": "ruby.beginner.c02.l02",
+ "title": "Data types",
+ "description": "Print the class of `42` and of `\"42\"`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the class of `42` and of `\"42\"`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Every value has a class, shown by `.class`."
+  },
+  {
+   "type": "code",
+   "text": "puts 1.5.class"
+  }
+ ],
+ "steps": [
+  "Print the class of `42` and of `\"42\"`.",
+  "Press **Check answer**."
+ ],
+ "starter": "puts 42\n",
+ "solution": "puts 42.class\nputs \"42\".class\n",
+ "mistakes": [
+  "Treating `\"42\"` as a number."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Add `.class` to each value.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Integer\nString"
+  }
+ ]
+}

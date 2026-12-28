@@ -1,0 +1,44 @@
+{
+ "id": "bash.beginner.c02.l03",
+ "title": "Reading input",
+ "description": "Read a name and print `Hi, ` followed by it.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Read a name and print `Hi, ` followed by it."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`read` stores one line of input in a variable."
+  },
+  {
+   "type": "code",
+   "text": "read city\necho \"$city\""
+  }
+ ],
+ "steps": [
+  "Read a name and print `Hi, ` followed by it.",
+  "Press **Check answer**."
+ ],
+ "starter": "read name\necho \"$name\"\n",
+ "solution": "read name\necho \"Hi, $name\"\n",
+ "mistakes": [
+  "Writing `read $name`."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Add text before the variable.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi, Ada"
+  }
+ ],
+ "stdin": [
+  "Ada"
+ ]
+}

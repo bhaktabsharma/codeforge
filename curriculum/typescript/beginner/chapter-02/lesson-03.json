@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c02.l03",
+ "title": "Type conversion",
+ "description": "Convert both strings so `total` is the number 12.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Convert both strings so `total` is the number 12."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`Number()` turns a string into a number. `+` on two strings joins them."
+  },
+  {
+   "type": "code",
+   "text": "const n: number = Number(\"8\");"
+  }
+ ],
+ "steps": [
+  "Convert both strings so `total` is the number 12.",
+  "Press **Check answer**."
+ ],
+ "starter": "const a: string = \"5\";\nconst b: string = \"7\";\nconst total: number = a + b;\nconsole.log(total);\n",
+ "solution": "const a: string = \"5\";\nconst b: string = \"7\";\nconst total: number = Number(a) + Number(b);\nconsole.log(total);\n",
+ "mistakes": [
+  "Converting after joining."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Wrap each string in `Number()`.",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "12"
+  }
+ ]
+}

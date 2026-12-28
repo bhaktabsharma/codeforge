@@ -1,0 +1,41 @@
+{
+ "id": "ruby.beginner.c05.l01",
+ "title": "Defining and calling functions",
+ "description": "Call `greet` twice so `Hi` prints twice.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Call `greet` twice so `Hi` prints twice."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Define a function once, then call it whenever you need it."
+  },
+  {
+   "type": "code",
+   "text": "def wave\n  puts \"Hi\"\nend"
+  }
+ ],
+ "steps": [
+  "Call `greet` twice so `Hi` prints twice.",
+  "Press **Check answer**."
+ ],
+ "starter": "def greet\n  puts \"Hi\"\nend\ngreet\n",
+ "solution": "def greet\n  puts \"Hi\"\nend\ngreet\ngreet\n",
+ "mistakes": [
+  "Defining a function but never calling it."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Add a second call.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi\nHi"
+  }
+ ]
+}

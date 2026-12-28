@@ -1,0 +1,41 @@
+{
+ "id": "lua.intermediate.c02.l02",
+ "title": "Searching",
+ "description": "The program looks for the wrong number. Search for 7.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "The program looks for the wrong number. Search for 7."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A linear search checks items one by one until it finds the target or runs out."
+  },
+  {
+   "type": "code",
+   "text": "for _, n in ipairs(list) do end"
+  }
+ ],
+ "steps": [
+  "The program looks for the wrong number. Search for 7.",
+  "Press **Check answer**."
+ ],
+ "starter": "local r = \"missing\"\nfor _, n in ipairs({3, 7, 9}) do if n == 8 then r = \"found\" end end\nprint(r)\n",
+ "solution": "local r = \"missing\"\nfor _, n in ipairs({3, 7, 9}) do if n == 7 then r = \"found\" end end\nprint(r)\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "found"
+  }
+ ]
+}

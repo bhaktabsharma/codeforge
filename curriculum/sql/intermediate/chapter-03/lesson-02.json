@@ -1,0 +1,42 @@
+{
+ "id": "sql.intermediate.c03.l02",
+ "title": "Views",
+ "description": "Create a view `buyers` of users who ordered, then select its names sorted.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Create a view `buyers` of users who ordered, then select its names sorted."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A view is a saved query that you can select from."
+  },
+  {
+   "type": "code",
+   "text": "CREATE VIEW ids AS SELECT id FROM users;"
+  }
+ ],
+ "steps": [
+  "Create a view `buyers` of users who ordered, then select its names sorted.",
+  "Press **Check answer**."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "CREATE VIEW buyers AS SELECT name FROM users WHERE id IN (SELECT user_id FROM orders);\nSELECT name FROM buyers ORDER BY name;\n",
+ "mistakes": [
+  "Creating the view but never selecting from it."
+ ],
+ "hints": [
+  "Study the example above.",
+  "`CREATE VIEW buyers AS SELECT ...`",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "name\nAsha\nBen"
+  }
+ ],
+ "setup": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users VALUES (1,'Asha'),(2,'Ben'),(3,'Chi'); CREATE TABLE orders (user_id INTEGER, item TEXT); INSERT INTO orders VALUES (1,'pen'),(2,'book'); CREATE TABLE staff (id INTEGER, name TEXT, boss INTEGER); INSERT INTO staff VALUES (1,'Asha',NULL),(2,'Ben',1);"
+}

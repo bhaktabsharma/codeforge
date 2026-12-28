@@ -1,0 +1,42 @@
+{
+ "id": "sql.intermediate.c02.l03",
+ "title": "Creating tables",
+ "description": "Create pets(name TEXT, age INTEGER), add Bo aged 3, and select everything.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Create pets(name TEXT, age INTEGER), add Bo aged 3, and select everything."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`CREATE TABLE` lists each column with its type."
+  },
+  {
+   "type": "code",
+   "text": "CREATE TABLE cars (model TEXT, year INTEGER);"
+  }
+ ],
+ "steps": [
+  "Create pets(name TEXT, age INTEGER), add Bo aged 3, and select everything.",
+  "Press **Check answer**."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "CREATE TABLE pets (name TEXT, age INTEGER);\nINSERT INTO pets VALUES ('Bo', 3);\nSELECT * FROM pets;\n",
+ "mistakes": [
+  "Wrong column order."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Create, insert, then select.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "name | age\nBo | 3"
+  }
+ ],
+ "setup": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users VALUES (1,'Asha'),(2,'Ben'),(3,'Chi'); CREATE TABLE orders (user_id INTEGER, item TEXT); INSERT INTO orders VALUES (1,'pen'),(2,'book'); CREATE TABLE staff (id INTEGER, name TEXT, boss INTEGER); INSERT INTO staff VALUES (1,'Asha',NULL),(2,'Ben',1);"
+}

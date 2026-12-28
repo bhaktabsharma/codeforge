@@ -1,0 +1,37 @@
+{
+ "id": "ruby.intermediate.c06.l02",
+ "title": "Modules and mixins",
+ "description": "Give Dog the method from Greet.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Give Dog the method from Greet."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`include` mixes a module\u2019s methods into a class without inheritance."
+  }
+ ],
+ "steps": [
+  "Give Dog the method from Greet.",
+  "Press **Check answer**."
+ ],
+ "starter": "module Greet\n  def hi = puts(\"hi\")\nend\nclass Dog\nend\nDog.new.hi\n",
+ "solution": "module Greet\n  def hi = puts(\"hi\")\nend\nclass Dog\n  include Greet\nend\nDog.new.hi\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "hi"
+  }
+ ]
+}

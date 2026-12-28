@@ -1,0 +1,44 @@
+{
+ "id": "typescript.beginner.c02.l04",
+ "title": "Input and output",
+ "description": "Read a name and print `Hi, ` followed by it.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Read a name and print `Hi, ` followed by it."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`readLine()` may have nothing to return. `??` supplies a fallback."
+  },
+  {
+   "type": "code",
+   "text": "const city: string = readLine() ?? \"unknown\";"
+  }
+ ],
+ "steps": [
+  "Read a name and print `Hi, ` followed by it.",
+  "Press **Check answer**."
+ ],
+ "starter": "const name: string = readLine();\nconsole.log(name);\n",
+ "solution": "const name: string = readLine() ?? \"\";\nconsole.log(`Hi, ${name}`);\n",
+ "mistakes": [
+  "Ignoring that input can be missing."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Add `?? \"\"` and use a template string.",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi, Ada"
+  }
+ ],
+ "stdin": [
+  "Ada"
+ ]
+}

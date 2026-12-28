@@ -1,0 +1,41 @@
+{
+ "id": "bash.intermediate.c01.l02",
+ "title": "grep, sed and awk basics",
+ "description": "Change `cat` to `cow` with sed.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Change `cat` to `cow` with sed."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`sed s/old/new/` replaces text."
+  },
+  {
+   "type": "code",
+   "text": "echo \"red pen\" | sed \"s/red/blue/\""
+  }
+ ],
+ "steps": [
+  "Change `cat` to `cow` with sed.",
+  "Press **Check answer**."
+ ],
+ "starter": "echo \"cat dog\"\n",
+ "solution": "echo \"cat dog\" | sed \"s/cat/cow/\"\n",
+ "mistakes": [
+  "Forgetting the final slash."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Pipe into `sed`.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "cow dog"
+  }
+ ]
+}

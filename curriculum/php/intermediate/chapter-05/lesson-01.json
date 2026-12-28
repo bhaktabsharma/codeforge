@@ -1,0 +1,37 @@
+{
+ "id": "php.intermediate.c05.l01",
+ "title": "Regular expressions",
+ "description": "Extract the whole number from the text and print 42.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Extract the whole number from the text and print 42."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A pattern describes the text to find. A digit class matches one digit; adding + matches one or more. Lua has its own simpler patterns, written with %."
+  }
+ ],
+ "steps": [
+  "Extract the whole number from the text and print 42.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\npreg_match('/\\d/', 'order 42 shipped', $m);\necho $m[0];\n",
+ "solution": "<?php\npreg_match('/\\d+/', 'order 42 shipped', $m);\necho $m[0];\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "42"
+  }
+ ]
+}

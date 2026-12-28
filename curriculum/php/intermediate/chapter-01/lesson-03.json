@@ -1,0 +1,37 @@
+{
+ "id": "php.intermediate.c01.l03",
+ "title": "Hash tables and sets",
+ "description": "Print how many different values the list holds.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print how many different values the list holds."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A set keeps each value once and finds it by hashing, so membership checks stay fast as it grows. Its size is the number of distinct values."
+  }
+ ],
+ "steps": [
+  "Print how many different values the list holds.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\n$a = [1, 2, 2, 3, 3, 3];\necho count($a);\n",
+ "solution": "<?php\n$a = [1, 2, 2, 3, 3, 3];\necho count(array_unique($a));\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Trace the starter line by line and note what it prints.",
+  "Exactly one line or expression is wrong.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "3"
+  }
+ ]
+}

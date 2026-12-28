@@ -1,0 +1,41 @@
+{
+ "id": "bash.beginner.c03.l01",
+ "title": "Conditionals and tests",
+ "description": "Make 7 count as big: compare with 5.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Make 7 count as big: compare with 5."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`[ ]` tests a condition; `-gt` means greater than."
+  },
+  {
+   "type": "code",
+   "text": "if [ 2 -gt 1 ]; then echo yes; fi"
+  }
+ ],
+ "steps": [
+  "Make 7 count as big: compare with 5.",
+  "Press **Check answer**."
+ ],
+ "starter": "n=7\nif [ \"$n\" -gt 10 ]; then echo big; else echo small; fi\n",
+ "solution": "n=7\nif [ \"$n\" -gt 5 ]; then echo big; else echo small; fi\n",
+ "mistakes": [
+  "Missing spaces inside `[ ]`."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Change the number.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "big"
+  }
+ ]
+}

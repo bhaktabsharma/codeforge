@@ -1,0 +1,42 @@
+{
+ "id": "sql.intermediate.c03.l01",
+ "title": "Subqueries",
+ "description": "List names of users who have no order, using a subquery.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "List names of users who have no order, using a subquery."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A query inside another query can supply a list of values."
+  },
+  {
+   "type": "code",
+   "text": "SELECT name FROM users WHERE id IN (SELECT user_id FROM orders);"
+  }
+ ],
+ "steps": [
+  "List names of users who have no order, using a subquery.",
+  "Press **Check answer**."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM orders);\n",
+ "mistakes": [
+  "Using `IN`, which gives the opposite."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Use `NOT IN`.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "name\nChi"
+  }
+ ],
+ "setup": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users VALUES (1,'Asha'),(2,'Ben'),(3,'Chi'); CREATE TABLE orders (user_id INTEGER, item TEXT); INSERT INTO orders VALUES (1,'pen'),(2,'book'); CREATE TABLE staff (id INTEGER, name TEXT, boss INTEGER); INSERT INTO staff VALUES (1,'Asha',NULL),(2,'Ben',1);"
+}

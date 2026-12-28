@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c07.l02",
+ "title": "Handling errors",
+ "description": "Handle the error and print `caught`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Handle the error and print `caught`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "An error stops the program unless code catches it. Catch it where you can respond sensibly."
+  },
+  {
+   "type": "code",
+   "text": "<?php\ntry { } catch (Exception $e) { }"
+  }
+ ],
+ "steps": [
+  "Handle the error and print `caught`.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\nthrow new Exception(\"boom\");\n",
+ "solution": "<?php\ntry { throw new Exception(\"boom\"); } catch (Exception $e) { echo \"caught\"; }\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "caught"
+  }
+ ]
+}

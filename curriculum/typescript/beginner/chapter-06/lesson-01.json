@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c06.l01",
+ "title": "Working with strings",
+ "description": "Print `codeforge` in capital letters.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print `codeforge` in capital letters."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A string is a sequence of characters. String methods return a new value, so print or store the result."
+  },
+  {
+   "type": "code",
+   "text": "\"hi\".toUpperCase();"
+  }
+ ],
+ "steps": [
+  "Print `codeforge` in capital letters.",
+  "Press **Check answer**."
+ ],
+ "starter": "const word = \"codeforge\";\nconsole.log(word);\n",
+ "solution": "const word = \"codeforge\";\nconsole.log(word.toUpperCase());\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "CODEFORGE"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "bash.beginner.c02.l02",
+ "title": "Variables and quoting",
+ "description": "Print `Hi, Ada` using the variable.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print `Hi, Ada` using the variable."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Double quotes expand `$name`; single quotes do not."
+  },
+  {
+   "type": "code",
+   "text": "city=\"Pune\"\necho \"$city\""
+  }
+ ],
+ "steps": [
+  "Print `Hi, Ada` using the variable.",
+  "Press **Check answer**."
+ ],
+ "starter": "name=\"Ada\"\necho 'Hi, $name'\n",
+ "solution": "name=\"Ada\"\necho \"Hi, $name\"\n",
+ "mistakes": [
+  "Adding spaces around `=`."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Change the quotes.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi, Ada"
+  }
+ ]
+}

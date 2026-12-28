@@ -1,0 +1,41 @@
+{
+ "id": "typescript.intermediate.c01.l01",
+ "title": "Stacks and queues",
+ "description": "A stack removes the newest item first. Print the item it removes.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "A stack removes the newest item first. Print the item it removes."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A stack removes the newest item first; a queue removes the oldest first."
+  },
+  {
+   "type": "code",
+   "text": "stack.pop();"
+  }
+ ],
+ "steps": [
+  "A stack removes the newest item first. Print the item it removes.",
+  "Press **Check answer**."
+ ],
+ "starter": "const s = [1, 2, 3];\nconsole.log(s.shift());\n",
+ "solution": "const s = [1, 2, 3];\nconsole.log(s.pop());\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "3"
+  }
+ ]
+}

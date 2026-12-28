@@ -1,0 +1,44 @@
+{
+ "id": "ruby.beginner.c02.l04",
+ "title": "Input and output",
+ "description": "Read a name and print `Hi, ` followed by it.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Read a name and print `Hi, ` followed by it."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`gets` reads a line; `.chomp` removes the newline."
+  },
+  {
+   "type": "code",
+   "text": "colour = gets.chomp\nputs colour"
+  }
+ ],
+ "steps": [
+  "Read a name and print `Hi, ` followed by it.",
+  "Press **Check answer**."
+ ],
+ "starter": "name = gets.chomp\nputs name\n",
+ "solution": "name = gets.chomp\nputs \"Hi, #{name}\"\n",
+ "mistakes": [
+  "Using single quotes, which skip interpolation."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Use `#{name}` inside double quotes.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi, Ada"
+  }
+ ],
+ "stdin": [
+  "Ada"
+ ]
+}

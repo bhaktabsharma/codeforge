@@ -1,0 +1,41 @@
+{
+ "id": "ruby.beginner.c02.l03",
+ "title": "Type conversion",
+ "description": "Add the two texts as numbers to print 12.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Add the two texts as numbers to print 12."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`.to_i` turns text into a whole number."
+  },
+  {
+   "type": "code",
+   "text": "puts \"3\".to_i + 1"
+  }
+ ],
+ "steps": [
+  "Add the two texts as numbers to print 12.",
+  "Press **Check answer**."
+ ],
+ "starter": "puts \"5\" + \"7\"\n",
+ "solution": "puts \"5\".to_i + \"7\".to_i\n",
+ "mistakes": [
+  "Joining text instead of adding."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Convert both values.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "12"
+  }
+ ]
+}

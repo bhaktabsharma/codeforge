@@ -1,0 +1,41 @@
+{
+ "id": "typescript.beginner.c05.l01",
+ "title": "Defining and calling functions",
+ "description": "Call `greet` twice so `Hi` prints twice.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Call `greet` twice so `Hi` prints twice."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`void` means a function returns no value."
+  },
+  {
+   "type": "code",
+   "text": "function wave(): void {\n  console.log(\"Hello\");\n}\nwave();"
+  }
+ ],
+ "steps": [
+  "Call `greet` twice so `Hi` prints twice.",
+  "Press **Check answer**."
+ ],
+ "starter": "function greet(): void {\n  console.log(\"Hi\");\n}\ngreet();\n",
+ "solution": "function greet(): void {\n  console.log(\"Hi\");\n}\ngreet();\ngreet();\n",
+ "mistakes": [
+  "Defining a function but not calling it."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Add a second call.",
+  "Read the first error message and its line number."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi\nHi"
+  }
+ ]
+}

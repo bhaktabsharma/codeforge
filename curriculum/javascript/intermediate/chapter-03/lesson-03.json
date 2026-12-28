@@ -1,0 +1,37 @@
+{
+ "id": "javascript.intermediate.c03.l03",
+ "title": "Encapsulation",
+ "description": "Deposit 50 so the balance prints 150.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Deposit 50 so the balance prints 150."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Encapsulation hides data behind methods, which can enforce rules. Here a deposit is accepted only when the amount is positive."
+  }
+ ],
+ "steps": [
+  "Deposit 50 so the balance prints 150.",
+  "Press **Check answer**."
+ ],
+ "starter": "class Account {\n  #balance = 100;\n  deposit(n) { if (n > 0) this.#balance += n; }\n  get balance() { return this.#balance; }\n}\nconst a = new Account();\na.deposit(-50);\nconsole.log(a.balance);\n",
+ "solution": "class Account {\n  #balance = 100;\n  deposit(n) { if (n > 0) this.#balance += n; }\n  get balance() { return this.#balance; }\n}\nconst a = new Account();\na.deposit(50);\nconsole.log(a.balance);\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Trace the starter line by line and note what it prints.",
+  "Exactly one line or expression is wrong.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "150"
+  }
+ ]
+}

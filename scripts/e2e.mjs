@@ -1,19 +1,20 @@
 // Browser smoke test of the production build. Run `npm run build` first.
 // Setup once: npx playwright-core install chromium   (or set CHROMIUM_PATH to an existing binary)
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 
-const read = (language) => {
-  const root = new URL(`../curriculum/${language}/beginner/`, import.meta.url);
+const read = (language) => ['beginner', 'intermediate', 'advanced'].flatMap((level) => {
+  const root = new URL(`../curriculum/${language}/${level}/`, import.meta.url);
+  if (!existsSync(root)) return [];
   return readdirSync(root).sort().flatMap((chapter) => readdirSync(new URL(`${chapter}/`, root)).sort()
     .map((file) => JSON.parse(readFileSync(new URL(`${chapter}/${file}`, root), 'utf8'))));
-};
+});
 const setsDir = new URL('../curriculum/sets/', import.meta.url);
 const sets = readdirSync(setsDir).sort().flatMap((f) => JSON.parse(readFileSync(new URL(f, setsDir), 'utf8')).steps);
 // E2E_LANGS=lua,bash runs only the lesson walk-through for those languages.
 const only = process.env.E2E_LANGS?.split(',');
-const lessons = only ? only.flatMap((l) => (l === 'sets' ? sets : read(l))) : [...['python', 'html', 'css', 'javascript', 'sql', 'typescript', 'lua', 'bash', 'shell', 'assembly', 'webassembly', 'json', 'xml'].flatMap(read), ...sets];
+const lessons = only ? only.flatMap((l) => (l === 'sets' ? sets : read(l))) : [...['python', 'html', 'css', 'javascript', 'sql', 'typescript', 'lua', 'bash', 'shell', 'assembly', 'webassembly', 'json', 'xml', 'ruby', 'php'].flatMap(read), ...sets];
 
 const server = await preview({ preview: { port: 4173, strictPort: true } });
 const BASE = 'http://localhost:4173/codeforge/';

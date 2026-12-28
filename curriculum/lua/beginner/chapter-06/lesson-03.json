@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c06.l03",
+ "title": "Key-value collections",
+ "description": "Print the age stored for `ada`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the age stored for `ada`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A key-value collection looks values up by name instead of position."
+  },
+  {
+   "type": "code",
+   "text": "t.key"
+  }
+ ],
+ "steps": [
+  "Print the age stored for `ada`.",
+  "Press **Check answer**."
+ ],
+ "starter": "local ages = { ada = 36, bob = 20 }\nprint(ages.bob)\n",
+ "solution": "local ages = { ada = 36, bob = 20 }\nprint(ages.ada)\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "36"
+  }
+ ]
+}

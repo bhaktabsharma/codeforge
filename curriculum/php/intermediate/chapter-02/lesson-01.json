@@ -1,0 +1,41 @@
+{
+ "id": "php.intermediate.c02.l01",
+ "title": "Recursion",
+ "description": "Print the factorial of 5.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the factorial of 5."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A recursive function calls itself on a smaller input and stops at a base case."
+  },
+  {
+   "type": "code",
+   "text": "<?php\nfunction f($n) { return f($n - 1); }"
+  }
+ ],
+ "steps": [
+  "Print the factorial of 5.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\nfunction fact($n) { return $n <= 1 ? 1 : $n + fact($n - 1); }\necho fact(5);\n",
+ "solution": "<?php\nfunction fact($n) { return $n <= 1 ? 1 : $n * fact($n - 1); }\necho fact(5);\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "120"
+  }
+ ]
+}

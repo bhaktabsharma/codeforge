@@ -122,7 +122,7 @@ describe('lesson workspace with real Python', () => {
   }, 30_000);
 
   it('rejects unpublished lessons', async () => {
-    open('python.intermediate.c01.l01');
+    open('python.intermediate.c05.l03');
     expect(await screen.findByRole('heading', { name: 'Lesson not found' })).toBeInTheDocument();
   });
 });

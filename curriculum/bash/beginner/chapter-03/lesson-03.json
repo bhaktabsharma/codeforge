@@ -1,0 +1,41 @@
+{
+ "id": "bash.beginner.c03.l03",
+ "title": "Functions",
+ "description": "Call `greet` with `Ada` to print `Hi Ada`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Call `greet` with `Ada` to print `Hi Ada`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Inside a function, `$1` is the first argument."
+  },
+  {
+   "type": "code",
+   "text": "say() { echo \"$1\"; }\nsay yo"
+  }
+ ],
+ "steps": [
+  "Call `greet` with `Ada` to print `Hi Ada`.",
+  "Press **Check answer**."
+ ],
+ "starter": "greet() { echo \"Hi $1\"; }\ngreet\n",
+ "solution": "greet() { echo \"Hi $1\"; }\ngreet Ada\n",
+ "mistakes": [
+  "Calling with parentheses."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Pass the name after the function name.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi Ada"
+  }
+ ]
+}

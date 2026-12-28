@@ -1,0 +1,37 @@
+{
+ "id": "python.intermediate.c06.l04",
+ "title": "Context managers",
+ "description": "Use the manager so open, work and close all print.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Use the manager so open, work and close all print."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A context manager runs setup when a `with` block starts and cleanup when it ends."
+  }
+ ],
+ "steps": [
+  "Use the manager so open, work and close all print.",
+  "Press **Check answer**."
+ ],
+ "starter": "from contextlib import contextmanager\n\n@contextmanager\ndef tag():\n    print(\"open\")\n    yield\n    print(\"close\")\n\nif tag():\n    print(\"work\")\n",
+ "solution": "from contextlib import contextmanager\n\n@contextmanager\ndef tag():\n    print(\"open\")\n    yield\n    print(\"close\")\n\nwith tag():\n    print(\"work\")\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and read the output or error carefully.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "open\nwork\nclose"
+  }
+ ]
+}

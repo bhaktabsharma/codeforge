@@ -1,0 +1,42 @@
+{
+ "id": "sql.intermediate.c03.l03",
+ "title": "Common table expressions",
+ "description": "Using WITH, count the orders AS total.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Using WITH, count the orders AS total."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A common table expression names a temporary result for one query."
+  },
+  {
+   "type": "code",
+   "text": "WITH a AS (SELECT 1 AS n) SELECT n FROM a;"
+  }
+ ],
+ "steps": [
+  "Using WITH, count the orders AS total.",
+  "Press **Check answer**."
+ ],
+ "starter": "-- write your statements here\n",
+ "solution": "WITH o AS (SELECT * FROM orders) SELECT COUNT(*) AS total FROM o;\n",
+ "mistakes": [
+  "Forgetting the alias `total`."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Start with `WITH name AS (...)`.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "total\n2"
+  }
+ ],
+ "setup": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO users VALUES (1,'Asha'),(2,'Ben'),(3,'Chi'); CREATE TABLE orders (user_id INTEGER, item TEXT); INSERT INTO orders VALUES (1,'pen'),(2,'book'); CREATE TABLE staff (id INTEGER, name TEXT, boss INTEGER); INSERT INTO staff VALUES (1,'Asha',NULL),(2,'Ben',1);"
+}

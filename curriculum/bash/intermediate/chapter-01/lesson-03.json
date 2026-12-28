@@ -1,0 +1,41 @@
+{
+ "id": "bash.intermediate.c01.l03",
+ "title": "Regular expressions",
+ "description": "Keep only lines that contain a digit.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Keep only lines that contain a digit."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`[0-9]` matches any one digit."
+  },
+  {
+   "type": "code",
+   "text": "printf 'x\\ny\\n' | grep 'x'"
+  }
+ ],
+ "steps": [
+  "Keep only lines that contain a digit.",
+  "Press **Check answer**."
+ ],
+ "starter": "printf 'a1\\nbb\\nc3\\n'\n",
+ "solution": "printf 'a1\\nbb\\nc3\\n' | grep '[0-9]'\n",
+ "mistakes": [
+  "Leaving the pattern unquoted."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Pipe into `grep` with a character class.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "a1\nc3"
+  }
+ ]
+}

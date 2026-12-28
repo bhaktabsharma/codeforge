@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c02.l01",
+ "title": "Variables and constants",
+ "description": "Change `$count` to 3 so it prints 30.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Change `$count` to 3 so it prints 30."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Variables start with `$`. `const` makes a fixed value."
+  },
+  {
+   "type": "code",
+   "text": "<?php\nconst SIZE = 10;\necho SIZE;"
+  }
+ ],
+ "steps": [
+  "Change `$count` to 3 so it prints 30.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\nconst SIZE = 10;\n$count = 1;\necho SIZE * $count;\n",
+ "solution": "<?php\nconst SIZE = 10;\n$count = 3;\necho SIZE * $count;\n",
+ "mistakes": [
+  "Writing `$` before a constant."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Only the variable should change.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "30"
+  }
+ ]
+}

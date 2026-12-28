@@ -1,0 +1,37 @@
+{
+ "id": "lua.intermediate.c03.l03",
+ "title": "Simple object patterns",
+ "description": "Deposit 50 so the balance prints 150.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Deposit 50 so the balance prints 150."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A closure can hide data inside an object. Only the returned functions can reach it, so they can enforce rules."
+  }
+ ],
+ "steps": [
+  "Deposit 50 so the balance prints 150.",
+  "Press **Check answer**."
+ ],
+ "starter": "local function account()\n  local balance = 100\n  return {\n    deposit = function(n) if n > 0 then balance = balance + n end end,\n    get = function() return balance end\n  }\nend\nlocal a = account()\na.deposit(-50)\nprint(a.get())\n",
+ "solution": "local function account()\n  local balance = 100\n  return {\n    deposit = function(n) if n > 0 then balance = balance + n end end,\n    get = function() return balance end\n  }\nend\nlocal a = account()\na.deposit(50)\nprint(a.get())\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Trace the starter line by line and note what it prints.",
+  "Exactly one line or expression is wrong.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "150"
+  }
+ ]
+}

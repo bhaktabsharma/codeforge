@@ -1,0 +1,41 @@
+{
+ "id": "lua.beginner.c03.l01",
+ "title": "Operators and expressions",
+ "description": "Print the remainder of 17 divided by 5.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the remainder of 17 divided by 5."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`%` gives the remainder after division."
+  },
+  {
+   "type": "code",
+   "text": "print(10 % 3)"
+  }
+ ],
+ "steps": [
+  "Print the remainder of 17 divided by 5.",
+  "Press **Check answer**."
+ ],
+ "starter": "print(17 + 5)\n",
+ "solution": "print(17 % 5)\n",
+ "mistakes": [
+  "Using `/`, which divides."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Replace the operator.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "2"
+  }
+ ]
+}

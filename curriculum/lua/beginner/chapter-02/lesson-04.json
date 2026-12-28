@@ -1,0 +1,44 @@
+{
+ "id": "lua.beginner.c02.l04",
+ "title": "Input and output",
+ "description": "Read a name and print `Hi, ` followed by it.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Read a name and print `Hi, ` followed by it."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`io.read()` reads one line of input."
+  },
+  {
+   "type": "code",
+   "text": "local c = io.read()\nprint(c)"
+  }
+ ],
+ "steps": [
+  "Read a name and print `Hi, ` followed by it.",
+  "Press **Check answer**."
+ ],
+ "starter": "local name = io.read()\nprint(name)\n",
+ "solution": "local name = io.read()\nprint(\"Hi, \" .. name)\n",
+ "mistakes": [
+  "Printing the variable name in quotes."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Join with `..`.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "Hi, Ada"
+  }
+ ],
+ "stdin": [
+  "Ada"
+ ]
+}

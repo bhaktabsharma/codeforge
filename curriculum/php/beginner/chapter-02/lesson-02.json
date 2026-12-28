@@ -1,0 +1,41 @@
+{
+ "id": "php.beginner.c02.l02",
+ "title": "Data types",
+ "description": "Print the type of `42`, a space, then the type of `\"42\"`.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the type of `42`, a space, then the type of `\"42\"`."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "`gettype()` names the type of a value."
+  },
+  {
+   "type": "code",
+   "text": "<?php\necho gettype(1.5);"
+  }
+ ],
+ "steps": [
+  "Print the type of `42`, a space, then the type of `\"42\"`.",
+  "Press **Check answer**."
+ ],
+ "starter": "<?php\necho 42;\n",
+ "solution": "<?php\necho gettype(42), \" \", gettype(\"42\");\n",
+ "mistakes": [
+  "Treating `\"42\"` as a number."
+ ],
+ "hints": [
+  "Read the example above.",
+  "Call `gettype` twice.",
+  "Run it and compare your output with the task."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "integer string"
+  }
+ ]
+}

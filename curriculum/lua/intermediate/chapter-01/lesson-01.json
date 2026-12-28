@@ -1,0 +1,41 @@
+{
+ "id": "lua.intermediate.c01.l01",
+ "title": "Stacks and queues",
+ "description": "A stack removes the newest item first. Print the item it removes.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "A stack removes the newest item first. Print the item it removes."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A stack removes the newest item first; a queue removes the oldest first."
+  },
+  {
+   "type": "code",
+   "text": "table.remove(stack)"
+  }
+ ],
+ "steps": [
+  "A stack removes the newest item first. Print the item it removes.",
+  "Press **Check answer**."
+ ],
+ "starter": "local s = {1, 2, 3}\nprint(table.remove(s, 1))\n",
+ "solution": "local s = {1, 2, 3}\nprint(table.remove(s))\n",
+ "mistakes": [
+  "Changing the expected output instead of fixing the logic."
+ ],
+ "hints": [
+  "Compare the starter with the syntax example.",
+  "Work out what the program prints now.",
+  "Change one line, then run it again."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "3"
+  }
+ ]
+}

@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.18.0
+- Intermediate gaps and language-specific topics (24 lessons). 314 of 571 published.
+
+## 0.17.0
+- Intermediate modules, unit tests, debugging, regular expressions and JSON in six languages (30 lessons). 290 of 571 published.
+
+## 0.16.0
+- 41 lessons: data structures, cost and objects in six languages. Explanations added to the 0.15.0 lessons. 260 of 571 published.
+- Sidebar version label updated; test added that lesson titles match the roadmap.
+
+## 0.15.0
+- Ruby, PHP, Lua, JavaScript, TypeScript: 50 lessons (text, collections, errors, stacks, algorithms). 219 of 571 published.
+
+## 0.14.0
+- SQL intermediate (9 lessons) and Bash (9 lessons). 169 of 571 lessons published for in-development languages.
+
+## 0.13.0
+- TypeScript: beginner chapters 2–5, focused on types. 151 lessons in total.
+
+## 0.12.0
+- Ruby, PHP, Lua and JavaScript: beginner chapters 1–5 (16 lessons each). 138 lessons in total.
+
+## 0.11.1
+- Ruby and PHP: 7 beginner lessons each, with statuses updated.
+
 ## 0.11.0
 - All published lessons are open in any order.
 - Ruby and PHP in the Playground (no lessons yet).

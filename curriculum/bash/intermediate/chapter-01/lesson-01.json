@@ -1,0 +1,41 @@
+{
+ "id": "bash.intermediate.c01.l01",
+ "title": "Pipes and redirection",
+ "description": "Print the two letters in sorted order.",
+ "minutes": 10,
+ "xp": 10,
+ "objectives": [
+  "Print the two letters in sorted order."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "A pipe `|` sends one command\u2019s output into another."
+  },
+  {
+   "type": "code",
+   "text": "echo hi | wc -c"
+  }
+ ],
+ "steps": [
+  "Print the two letters in sorted order.",
+  "Press **Check answer**."
+ ],
+ "starter": "printf 'b\\na\\n'\n",
+ "solution": "printf 'b\\na\\n' | sort\n",
+ "mistakes": [
+  "Using `>` where `|` is needed."
+ ],
+ "hints": [
+  "Study the example above.",
+  "Pipe into `sort`.",
+  "Compare your output with the task, line by line."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "a\nb"
+  }
+ ]
+}
