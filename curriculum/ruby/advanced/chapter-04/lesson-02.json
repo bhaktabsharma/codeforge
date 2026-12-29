@@ -1,0 +1,37 @@
+{
+ "id": "ruby.advanced.c04.l02",
+ "title": "Performance optimization",
+ "description": "Reuse stored results so fib(15) needs only 16 computations.",
+ "minutes": 15,
+ "xp": 15,
+ "objectives": [
+  "Reuse stored results so fib(15) needs only 16 computations."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Measure before optimising. Memoisation stores results already computed, trading memory for far fewer calls."
+  }
+ ],
+ "steps": [
+  "Reuse stored results so fib(15) needs only 16 computations.",
+  "Press **Check answer**."
+ ],
+ "starter": "$memo = {}\n$calls = 0\ndef fib(n)\n  return $memo[n] if false\n  $calls += 1\n  $memo[n] = n < 2 ? n : fib(n - 1) + fib(n - 2)\nend\nputs \"#{fib(15)} #{$calls}\"\n",
+ "solution": "$memo = {}\n$calls = 0\ndef fib(n)\n  return $memo[n] if $memo[n]\n  $calls += 1\n  $memo[n] = n < 2 ? n : fib(n - 1) + fib(n - 2)\nend\nputs \"#{fib(15)} #{$calls}\"\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and compare its output with the task.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "610 16"
+  }
+ ]
+}

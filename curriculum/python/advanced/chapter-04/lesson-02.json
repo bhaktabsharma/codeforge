@@ -1,0 +1,37 @@
+{
+ "id": "python.advanced.c04.l02",
+ "title": "Performance optimization",
+ "description": "Reuse stored results so fib(15) needs only 16 computations.",
+ "minutes": 15,
+ "xp": 15,
+ "objectives": [
+  "Reuse stored results so fib(15) needs only 16 computations."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Measure before optimising. Memoisation stores results already computed, trading memory for far fewer calls."
+  }
+ ],
+ "steps": [
+  "Reuse stored results so fib(15) needs only 16 computations.",
+  "Press **Check answer**."
+ ],
+ "starter": "memo = {}\ncalls = 0\ndef fib(n):\n    global calls\n    if False:\n        return memo[n]\n    calls += 1\n    memo[n] = n if n < 2 else fib(n - 1) + fib(n - 2)\n    return memo[n]\nprint(fib(15), calls)\n",
+ "solution": "memo = {}\ncalls = 0\ndef fib(n):\n    global calls\n    if n in memo:\n        return memo[n]\n    calls += 1\n    memo[n] = n if n < 2 else fib(n - 1) + fib(n - 2)\n    return memo[n]\nprint(fib(15), calls)\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and compare its output with the task.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "610 16"
+  }
+ ]
+}

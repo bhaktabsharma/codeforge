@@ -1,0 +1,37 @@
+{
+ "id": "lua.advanced.c01.l03",
+ "title": "Memory-related bugs",
+ "description": "Keep only the newest 2 entries in the cache.",
+ "minutes": 15,
+ "xp": 15,
+ "objectives": [
+  "Keep only the newest 2 entries in the cache."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Garbage collection cannot free data that is still referenced. A cache with no limit is a common memory leak."
+  }
+ ],
+ "steps": [
+  "Keep only the newest 2 entries in the cache.",
+  "Press **Check answer**."
+ ],
+ "starter": "local cache = {}\nfor _, x in ipairs({1, 2, 3}) do\n  cache[#cache + 1] = x\n  if #cache > 3 then table.remove(cache, 1) end\nend\nprint(#cache)\n",
+ "solution": "local cache = {}\nfor _, x in ipairs({1, 2, 3}) do\n  cache[#cache + 1] = x\n  if #cache > 2 then table.remove(cache, 1) end\nend\nprint(#cache)\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and compare its output with the task.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "2"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "typescript.advanced.c04.l01",
+ "title": "Design patterns",
+ "description": "Apply the discount rule so the total prints 90.",
+ "minutes": 15,
+ "xp": 15,
+ "objectives": [
+  "Apply the discount rule so the total prints 90."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "The strategy pattern passes behaviour in as a value, so a new rule needs no change to the code that uses it."
+  }
+ ],
+ "steps": [
+  "Apply the discount rule so the total prints 90.",
+  "Press **Check answer**."
+ ],
+ "starter": "type Rule = (p: number) => number;\nconst full: Rule = (p) => p;\nconst ten_off: Rule = (p) => p - 10;\nconst checkout = (p: number, rule: Rule) => rule(p);\nconsole.log(checkout(100, full));\n",
+ "solution": "type Rule = (p: number) => number;\nconst full: Rule = (p) => p;\nconst ten_off: Rule = (p) => p - 10;\nconst checkout = (p: number, rule: Rule) => rule(p);\nconsole.log(checkout(100, ten_off));\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and compare its output with the task.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "90"
+  }
+ ]
+}

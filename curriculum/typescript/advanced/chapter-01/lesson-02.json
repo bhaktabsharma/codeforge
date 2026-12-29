@@ -1,0 +1,37 @@
+{
+ "id": "typescript.advanced.c01.l02",
+ "title": "References and object lifetime",
+ "description": "Change only the copy, so the original still has 2 items.",
+ "minutes": 15,
+ "xp": 15,
+ "objectives": [
+  "Change only the copy, so the original still has 2 items."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Assigning an object usually copies the reference, not the data. An object lives while something still refers to it."
+  }
+ ],
+ "steps": [
+  "Change only the copy, so the original still has 2 items.",
+  "Press **Check answer**."
+ ],
+ "starter": "const a: number[] = [1, 2];\nconst b = a;\nb.push(3);\nconsole.log(a.length);\n",
+ "solution": "const a: number[] = [1, 2];\nconst b = [...a];\nb.push(3);\nconsole.log(a.length);\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and compare its output with the task.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "2"
+  }
+ ]
+}

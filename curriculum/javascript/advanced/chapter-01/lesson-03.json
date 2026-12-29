@@ -1,0 +1,37 @@
+{
+ "id": "javascript.advanced.c01.l03",
+ "title": "Memory-related bugs",
+ "description": "Keep only the newest 2 entries in the cache.",
+ "minutes": 15,
+ "xp": 15,
+ "objectives": [
+  "Keep only the newest 2 entries in the cache."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Garbage collection cannot free data that is still referenced. A cache with no limit is a common memory leak."
+  }
+ ],
+ "steps": [
+  "Keep only the newest 2 entries in the cache.",
+  "Press **Check answer**."
+ ],
+ "starter": "const cache = [];\nfor (const x of [1, 2, 3]) {\n  cache.push(x);\n  if (cache.length > 3) cache.shift();\n}\nconsole.log(cache.length);\n",
+ "solution": "const cache = [];\nfor (const x of [1, 2, 3]) {\n  cache.push(x);\n  if (cache.length > 2) cache.shift();\n}\nconsole.log(cache.length);\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and compare its output with the task.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "2"
+  }
+ ]
+}

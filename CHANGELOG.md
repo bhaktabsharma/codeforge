@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.0
+- Advanced memory, design, performance and secure coding in six languages (36 lessons). 350 of 571 published.
+
 ## 0.18.0
 - Intermediate gaps and language-specific topics (24 lessons). 314 of 571 published.
 

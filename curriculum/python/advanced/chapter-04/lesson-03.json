@@ -1,0 +1,37 @@
+{
+ "id": "python.advanced.c04.l03",
+ "title": "Secure coding",
+ "description": "Validate the whole username so this one is rejected.",
+ "minutes": 15,
+ "xp": 15,
+ "objectives": [
+  "Validate the whole username so this one is rejected."
+ ],
+ "concepts": [
+  {
+   "type": "p",
+   "text": "Validate input against an allowlist, and match the entire value. A partial match lets dangerous characters through."
+  }
+ ],
+ "steps": [
+  "Validate the whole username so this one is rejected.",
+  "Press **Check answer**."
+ ],
+ "starter": "import re\nname = \"bob<script>\"\nprint(\"accepted\" if re.match(r\"[a-z0-9]+\", name) else \"rejected\")\n",
+ "solution": "import re\nname = \"bob<script>\"\nprint(\"accepted\" if re.fullmatch(r\"[a-z0-9]+\", name) else \"rejected\")\n",
+ "mistakes": [
+  "Printing the expected answer directly instead of fixing the logic."
+ ],
+ "hints": [
+  "Run the starter and compare its output with the task.",
+  "Only one line or expression needs to change.",
+  "Re-read the explanation, then compare it with the code."
+ ],
+ "checks": [
+  {
+   "type": "stdout",
+   "label": "Produces the expected output",
+   "equals": "rejected"
+  }
+ ]
+}
